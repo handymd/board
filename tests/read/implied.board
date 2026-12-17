@@ -1,0 +1,5 @@
+a -> b
+b -> c "label"
+c -> a
+rect d "Declared"
+d -> e

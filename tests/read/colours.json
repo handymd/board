@@ -1,0 +1,142 @@
+{
+  "items": [
+    {
+      "line": 1,
+      "node": {
+        "fill": "card",
+        "kind": "rect",
+        "name": "a",
+        "text": "A"
+      },
+      "written": "rect a \"A\" fill=card"
+    },
+    {
+      "line": 2,
+      "node": {
+        "fill": "gray-soft",
+        "kind": "rect",
+        "name": "b",
+        "text": "B"
+      },
+      "written": "rect b \"B\" fill=gray-soft"
+    },
+    {
+      "line": 3,
+      "node": {
+        "fill": "gray-mid",
+        "kind": "rect",
+        "name": "c",
+        "text": "C"
+      },
+      "written": "rect c \"C\" fill=gray-mid"
+    },
+    {
+      "line": 4,
+      "node": {
+        "fill": "gray",
+        "kind": "rect",
+        "name": "d",
+        "text": "D"
+      },
+      "written": "rect d \"D\" fill=gray"
+    },
+    {
+      "line": 5,
+      "node": {
+        "fill": "text",
+        "kind": "rect",
+        "name": "e",
+        "text": "E"
+      },
+      "written": "rect e \"E\" fill=text"
+    },
+    {
+      "line": 6,
+      "node": {
+        "fill": "yellow",
+        "kind": "rect",
+        "name": "f",
+        "text": "F"
+      },
+      "written": "rect f \"F\" fill=yellow"
+    },
+    {
+      "line": 7,
+      "node": {
+        "fill": "yellow-soft",
+        "kind": "rect",
+        "name": "g",
+        "text": "G"
+      },
+      "written": "rect g \"G\" fill=yellow-soft"
+    },
+    {
+      "line": 8,
+      "node": {
+        "fill": "indigo",
+        "kind": "rect",
+        "name": "h",
+        "text": "H"
+      },
+      "written": "rect h \"H\" fill=indigo"
+    },
+    {
+      "line": 9,
+      "node": {
+        "fill": "none",
+        "kind": "rect",
+        "name": "i",
+        "text": "I"
+      },
+      "written": "rect i \"I\" fill=none"
+    },
+    {
+      "line": 10,
+      "node": {
+        "fill": "mint",
+        "kind": "note",
+        "name": "j",
+        "text": "J"
+      },
+      "written": "note j \"J\" fill=mint"
+    },
+    {
+      "line": 11,
+      "node": {
+        "fill": "cyan",
+        "kind": "rect",
+        "name": "k",
+        "text": "K"
+      },
+      "written": "rect k \"K\" fill=cyan"
+    },
+    {
+      "ignored": 1,
+      "line": 12,
+      "node": {
+        "fill": "lightblue",
+        "kind": "rect",
+        "name": "l",
+        "text": "L"
+      },
+      "written": "rect l \"L\" fill=lightblue"
+    },
+    {
+      "edge": {
+        "color": "teal",
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "ignored": 1,
+      "line": 13,
+      "written": "a -> b color=teal"
+    }
+  ]
+}

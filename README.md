@@ -4,7 +4,7 @@
 
 You say what there is and what joins what. Whatever draws the board works out where things go. Once you move things by hand, their positions are written into the same text.
 
-> **Status: draft.** The format is in use in [handy.md](https://handy.md), a Markdown notes app. The specification is being written, and details can still change before version 1. There is no standalone parser or renderer yet.
+> **Status: draft of version 1.** The format is in use in [handy.md](https://handy.md), a Markdown notes app. Read the [specification](SPEC.md). Details can still change until version 1 is published. There is no standalone parser or renderer yet.
 
 ## An example
 
@@ -64,6 +64,12 @@ Colors are names, so that a board can follow a light or a dark page.
 
 **Positions** are optional. A node that was placed has its top left corner and its size after its name: `rect a 40,20 150x56 "Text"`.
 
+**Habits are welcome.** A reader also takes Mermaid's `-->` and `a -->|yes| b`, `a->b`, `a -> b: yes`, chains such as `a -> b -> c`, other names for kinds (`box`, `db`, `circle`) and `direction LR`.
+
+**Nothing is lost.** A kind, an option or a color that a reader doesn't know is kept in the line, and the rest of the line is drawn. A line that can't be read is kept as it is. A board that nobody changed is written back byte for byte.
+
+The [specification](SPEC.md) has the rest.
+
 ## More examples
 
 | Board | Text |
@@ -74,19 +80,17 @@ Colors are names, so that a board can follow a light or a dark page.
 
 The pictures were drawn by handy.md.
 
-## What is planned
+## What there is
 
-1. **The specification**, version 1: a small core that is easy to implement, and extensions such as handwriting.
-2. **Test files**, so that an implementation can check itself.
-3. **A parser and a renderer** in TypeScript, for web pages and plugins.
-
-Questions still open:
-
-- What a reader does with a shape or an option it doesn't know. The aim is to keep the line and draw the rest.
-- Which other spellings a reader accepts, such as `-->`.
-- Which shapes belong to the core.
+- **[The specification](SPEC.md)**, version 1. It has a core of 16 kinds that is quick to implement, and extensions: 63 more kinds, mind maps, handwriting and sequence diagrams.
+- **[Test files](tests)**: 22 boards with the answer a reader gives for each, so that an implementation can check itself.
 
 Automatic layout is left to each renderer: two of them should show the same nodes and lines, not the same pixels.
+
+## What is planned
+
+- **A parser and a renderer** in TypeScript, for web pages and plugins.
+- Tests for renderers.
 
 ## Taking part
 

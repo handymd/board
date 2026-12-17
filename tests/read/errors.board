@@ -1,0 +1,22 @@
+rect a 0,0 10x10
+rect b here 10x10
+rect c 0,0 10
+rect d 0,0 big
+rect e 0,0 10x10 "open
+rect a 5,5 10x10
+a -> b.middle
+a.top@1 -> c
+group g a
+group: a
+layout sideways
+layout down right
+[x] y
+"rect" z
+rect "Login" w
+rect my.node "x"
+a
+ink s d=M0,0l10,10
+ink t 0,0 12x12
+ink u 0,0 12x12 d=1,1
+a -> b
+b -> nobody

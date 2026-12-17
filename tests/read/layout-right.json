@@ -1,0 +1,28 @@
+{
+  "implied": [
+    "a",
+    "b"
+  ],
+  "items": [
+    {
+      "layout": "right",
+      "line": 1,
+      "written": "layout right"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 2,
+      "written": "a -> b"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+a -> b -> c
+a->b->c
+a --> b --> c --> d
+a -> b <- c dashed
+a -> b -> c: yes
+a -->|yes| b -->|no| c
+a -> b: x -> y

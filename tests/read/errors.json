@@ -1,0 +1,129 @@
+{
+  "implied": [
+    "nobody"
+  ],
+  "items": [
+    {
+      "line": 1,
+      "node": {
+        "at": [
+          0,
+          0
+        ],
+        "kind": "rect",
+        "name": "a",
+        "size": [
+          10,
+          10
+        ]
+      },
+      "written": "rect a 0,0 10x10"
+    },
+    {
+      "error": true,
+      "line": 2
+    },
+    {
+      "error": true,
+      "line": 3
+    },
+    {
+      "error": true,
+      "line": 4
+    },
+    {
+      "error": true,
+      "line": 5
+    },
+    {
+      "error": true,
+      "line": 6
+    },
+    {
+      "error": true,
+      "line": 7
+    },
+    {
+      "error": true,
+      "line": 8
+    },
+    {
+      "error": true,
+      "line": 9
+    },
+    {
+      "error": true,
+      "line": 10
+    },
+    {
+      "error": true,
+      "line": 11
+    },
+    {
+      "error": true,
+      "line": 12
+    },
+    {
+      "error": true,
+      "line": 13
+    },
+    {
+      "error": true,
+      "line": 14
+    },
+    {
+      "error": true,
+      "line": 15
+    },
+    {
+      "error": true,
+      "line": 16
+    },
+    {
+      "error": true,
+      "line": 17
+    },
+    {
+      "error": true,
+      "line": 18
+    },
+    {
+      "error": true,
+      "line": 19
+    },
+    {
+      "error": true,
+      "line": 20
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 21,
+      "written": "a -> b"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "b"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "nobody"
+        }
+      },
+      "line": 22,
+      "written": "b -> nobody"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+rect a "Two\nlines"
+rect b "Quotes \"inside\" and a \\ backslash"
+rect c "Carriage\rreturn"
+rect d ""

@@ -1,0 +1,13 @@
+rect a "A"
+hologram b "Unknown kind"
+rect c "C" shadow
+rect d "D" align=middle
+rect e "E" fill=#12
+rect f "F" size=0 width=-1
+rect g "G" "second text"
+rect h bold "text after an option"
+rect i "I" d=M0,0l1,1
+a -> c "l" bounce label2="z"
+a -> c via=1
+a -> c start=hook
+a -> b "x" -> c

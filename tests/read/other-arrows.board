@@ -1,0 +1,13 @@
+a --> b
+a <-- b
+a <--> b
+a --- b
+a -.-> b
+a <-.- b
+a <-.-> b
+a -.- b
+a->b
+a-b->c-d
+甲->乙
+a-->|yes|b
+a -.->|maybe| b

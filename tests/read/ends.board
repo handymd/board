@@ -1,0 +1,9 @@
+rect a 0,0 80x40
+rect b 200,0 80x40
+a.top -> b.bottom
+a.right -> b.left
+a.top@0.25 -> b.bottom@0.75
+a -> 300,100
+10,10 -> 20.5,-30
+mindmap m 0,200 "- root\n  - one\n  - two"
+m/2.right -> b

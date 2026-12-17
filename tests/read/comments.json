@@ -1,0 +1,13 @@
+{
+  "items": [
+    {
+      "line": 6,
+      "node": {
+        "kind": "rect",
+        "name": "a",
+        "text": "A"
+      },
+      "written": "rect a \"A\""
+    }
+  ]
+}

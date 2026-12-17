@@ -1,0 +1,5 @@
+rect a "A"
+rect b "B"
+group g: a b
+group h : g
+group e:

@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "line": 1,
+      "node": {
+        "kind": "rect",
+        "name": "a",
+        "text": "A"
+      },
+      "written": "rect a \"A\""
+    },
+    {
+      "line": 2,
+      "node": {
+        "kind": "rect",
+        "name": "b",
+        "text": "B"
+      },
+      "written": "rect b \"B\""
+    },
+    {
+      "group": {
+        "members": [
+          "a",
+          "b"
+        ],
+        "name": "g"
+      },
+      "line": 3,
+      "written": "group g: a b"
+    },
+    {
+      "group": {
+        "members": [
+          "g"
+        ],
+        "name": "h"
+      },
+      "line": 4,
+      "written": "group h: g"
+    },
+    {
+      "group": {
+        "members": [],
+        "name": "e"
+      },
+      "line": 5,
+      "written": "group e:"
+    }
+  ]
+}

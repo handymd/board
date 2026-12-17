@@ -1,0 +1,7 @@
+rect a "A" fill=blue-soft stroke=blue color=text size=18 align=left valign=top
+rect b "B" dashed width=2 bold italic underline strike
+rect c "C" dotted flip=h locked
+triangle d "D" flip=hv
+rect e "E" fill=#a1b2c3 stroke=none
+rect f "F" fill=#F80
+rect g "G" fill="#ff0000" color=Red

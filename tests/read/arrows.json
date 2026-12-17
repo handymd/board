@@ -1,0 +1,156 @@
+{
+  "items": [
+    {
+      "line": 1,
+      "node": {
+        "at": [
+          0,
+          0
+        ],
+        "kind": "rect",
+        "name": "a",
+        "size": [
+          80,
+          40
+        ]
+      },
+      "written": "rect a 0,0 80x40"
+    },
+    {
+      "line": 2,
+      "node": {
+        "at": [
+          200,
+          0
+        ],
+        "kind": "rect",
+        "name": "b",
+        "size": [
+          80,
+          40
+        ]
+      },
+      "written": "rect b 200,0 80x40"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 3,
+      "written": "a -> b"
+    },
+    {
+      "edge": {
+        "end": "none",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "arrow",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 4,
+      "written": "a <- b"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "arrow",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 5,
+      "written": "a <-> b"
+    },
+    {
+      "edge": {
+        "end": "none",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 6,
+      "written": "a -- b"
+    },
+    {
+      "edge": {
+        "end": "triangle",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 7,
+      "written": "a -> b end=triangle"
+    },
+    {
+      "edge": {
+        "end": "diamond",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "circle-open",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 8,
+      "written": "a <-> b start=circle-open end=diamond"
+    },
+    {
+      "edge": {
+        "end": "diamond-open",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "triangle-open",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 9,
+      "written": "a <-> b start=triangle-open end=diamond-open"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "arrow",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 10,
+      "written": "a <-> b"
+    }
+  ]
+}

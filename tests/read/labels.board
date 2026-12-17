@@ -1,0 +1,10 @@
+a -> b "yes"
+a -> b: yes
+a -> b : not yet
+a -> b: "yes"
+a -> b label="yes"
+a -> b label=yes
+a -->|yes| b
+a -->|not yet| b
+a -->|"not yet"| b
+a -->|x| b "y"
