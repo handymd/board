@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "line": 1,
+      "node": {
+        "at": [
+          40,
+          40
+        ],
+        "kind": "mindmap",
+        "name": "m",
+        "text": "- Trip\n  - Tickets\n  - Hotel\n    - Kyoto"
+      },
+      "written": "mindmap m 40,40 \"- Trip\\n  - Tickets\\n  - Hotel\\n    - Kyoto\""
+    },
+    {
+      "line": 2,
+      "node": {
+        "kind": "mindmap",
+        "name": "n",
+        "text": "- Unplaced"
+      },
+      "written": "mindmap n \"- Unplaced\""
+    },
+    {
+      "line": 3,
+      "node": {
+        "kind": "rect",
+        "name": "a",
+        "text": "A"
+      },
+      "written": "rect a \"A\""
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "m",
+          "part": 3
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "a"
+        }
+      },
+      "line": 4,
+      "written": "m/3 -> a"
+    }
+  ]
+}

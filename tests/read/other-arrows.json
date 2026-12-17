@@ -1,0 +1,214 @@
+{
+  "implied": [
+    "a",
+    "b",
+    "a-b",
+    "c-d",
+    "甲",
+    "乙"
+  ],
+  "items": [
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 1,
+      "written": "a -> b"
+    },
+    {
+      "edge": {
+        "end": "none",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "arrow",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 2,
+      "written": "a <- b"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "arrow",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 3,
+      "written": "a <-> b"
+    },
+    {
+      "edge": {
+        "end": "none",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 4,
+      "written": "a -- b"
+    },
+    {
+      "edge": {
+        "dash": "dashed",
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 5,
+      "written": "a -> b dashed"
+    },
+    {
+      "edge": {
+        "dash": "dashed",
+        "end": "none",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "arrow",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 6,
+      "written": "a <- b dashed"
+    },
+    {
+      "edge": {
+        "dash": "dashed",
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "arrow",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 7,
+      "written": "a <-> b dashed"
+    },
+    {
+      "edge": {
+        "dash": "dashed",
+        "end": "none",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 8,
+      "written": "a -- b dashed"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 9,
+      "written": "a -> b"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a-b"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "c-d"
+        }
+      },
+      "line": 10,
+      "written": "a-b -> c-d"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "甲"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "乙"
+        }
+      },
+      "line": 11,
+      "written": "甲 -> 乙"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "label": "yes",
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 12,
+      "written": "a -> b \"yes\""
+    },
+    {
+      "edge": {
+        "dash": "dashed",
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "label": "maybe",
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 13,
+      "written": "a -> b \"maybe\" dashed"
+    }
+  ]
+}

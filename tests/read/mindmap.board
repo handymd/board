@@ -1,0 +1,4 @@
+mindmap m 40,40 "- Trip\n  - Tickets\n  - Hotel\n    - Kyoto"
+mindmap n "- Unplaced"
+rect a "A"
+m/3 -> a

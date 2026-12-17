@@ -1,0 +1,9 @@
+rect a
+rect b "B"
+rect c 40,20
+rect d 40,20 150x56
+rect e 150x56 "E"
+rect f -10.5,0 0.5x2 "F"
+rect 甲 "Any script"
+rect a-1_b "Hyphens and underscores"
+rect group "A node may be named group"

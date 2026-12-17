@@ -1,0 +1,9 @@
+rect a 0,0 80x40
+rect b 200,0 80x40
+a -> b elbow
+a -> b sharp
+a -> b straight
+a -> b curve
+a -> b "label" color=blue dashed width=3
+a -> b dotted
+a -> b via=100,100 via=150,100

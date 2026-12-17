@@ -1,0 +1,76 @@
+{
+  "items": [
+    {
+      "line": 1,
+      "node": {
+        "at": [
+          1.23,
+          5.68
+        ],
+        "kind": "rect",
+        "name": "a",
+        "size": [
+          10.01,
+          20
+        ],
+        "text": "A"
+      },
+      "written": "rect a 1.23,5.68 10.01x20 \"A\""
+    },
+    {
+      "line": 2,
+      "node": {
+        "at": [
+          0,
+          0
+        ],
+        "kind": "rect",
+        "name": "b",
+        "size": [
+          1,
+          1
+        ],
+        "text": "B"
+      },
+      "written": "rect b 0,0 1x1 \"B\""
+    },
+    {
+      "line": 3,
+      "node": {
+        "at": [
+          100.1,
+          2.5
+        ],
+        "kind": "rect",
+        "name": "c",
+        "size": [
+          3,
+          4
+        ],
+        "text": "C"
+      },
+      "written": "rect c 100.1,2.5 3x4 \"C\""
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        },
+        "via": [
+          [
+            1,
+            2.01
+          ]
+        ]
+      },
+      "line": 4,
+      "written": "a -> b via=1,2.01"
+    }
+  ]
+}

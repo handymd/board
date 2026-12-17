@@ -1,0 +1,170 @@
+{
+  "implied": [
+    "a",
+    "b"
+  ],
+  "items": [
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "label": "yes",
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 1,
+      "written": "a -> b \"yes\""
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "label": "yes",
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 2,
+      "written": "a -> b \"yes\""
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "label": "not yet",
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 3,
+      "written": "a -> b \"not yet\""
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "label": "yes",
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 4,
+      "written": "a -> b \"yes\""
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "label": "yes",
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 5,
+      "written": "a -> b \"yes\""
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "label": "yes",
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 6,
+      "written": "a -> b \"yes\""
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "label": "yes",
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 7,
+      "written": "a -> b \"yes\""
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "label": "not yet",
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 8,
+      "written": "a -> b \"not yet\""
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "label": "not yet",
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 9,
+      "written": "a -> b \"not yet\""
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "extra": "\"y\"",
+        "from": {
+          "node": "a"
+        },
+        "label": "x",
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "ignored": 1,
+      "line": 10,
+      "written": "a -> b \"x\" \"y\""
+    }
+  ]
+}

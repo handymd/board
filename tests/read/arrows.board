@@ -1,0 +1,10 @@
+rect a 0,0 80x40
+rect b 200,0 80x40
+a -> b
+a <- b
+a <-> b
+a -- b
+a -- b end=triangle
+a -> b start=circle-open end=diamond
+a <-> b start=triangle-open end=diamond-open
+a -> b start=arrow

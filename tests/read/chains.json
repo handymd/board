@@ -1,0 +1,227 @@
+{
+  "implied": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "items": [
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 1,
+      "written": "a -> b"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "b"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "c"
+        }
+      },
+      "line": 1,
+      "written": "b -> c"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 2,
+      "written": "a -> b"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "b"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "c"
+        }
+      },
+      "line": 2,
+      "written": "b -> c"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 3,
+      "written": "a -> b"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "b"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "c"
+        }
+      },
+      "line": 3,
+      "written": "b -> c"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "c"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "d"
+        }
+      },
+      "line": 3,
+      "written": "c -> d"
+    },
+    {
+      "edge": {
+        "dash": "dashed",
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 4,
+      "written": "a -> b dashed"
+    },
+    {
+      "edge": {
+        "dash": "dashed",
+        "end": "none",
+        "from": {
+          "node": "b"
+        },
+        "route": "elbow",
+        "start": "arrow",
+        "to": {
+          "node": "c"
+        }
+      },
+      "line": 4,
+      "written": "b <- c dashed"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "label": "yes",
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 5,
+      "written": "a -> b \"yes\""
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "b"
+        },
+        "label": "yes",
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "c"
+        }
+      },
+      "line": 5,
+      "written": "b -> c \"yes\""
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "label": "yes",
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 6,
+      "written": "a -> b \"yes\""
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "b"
+        },
+        "label": "no",
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "c"
+        }
+      },
+      "line": 6,
+      "written": "b -> c \"no\""
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "label": "x -> y",
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 7,
+      "written": "a -> b \"x -> y\""
+    }
+  ]
+}

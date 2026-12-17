@@ -1,0 +1,107 @@
+{
+  "items": [
+    {
+      "line": 1,
+      "node": {
+        "kind": "rect",
+        "name": "a",
+        "text": "a"
+      },
+      "written": "rect a \"a\""
+    },
+    {
+      "line": 2,
+      "node": {
+        "kind": "rect",
+        "name": "b",
+        "text": "B"
+      },
+      "written": "rect b \"B\""
+    },
+    {
+      "line": 3,
+      "node": {
+        "at": [
+          40,
+          20
+        ],
+        "kind": "rect",
+        "name": "c"
+      },
+      "written": "rect c 40,20"
+    },
+    {
+      "line": 4,
+      "node": {
+        "at": [
+          40,
+          20
+        ],
+        "kind": "rect",
+        "name": "d",
+        "size": [
+          150,
+          56
+        ]
+      },
+      "written": "rect d 40,20 150x56"
+    },
+    {
+      "line": 5,
+      "node": {
+        "kind": "rect",
+        "name": "e",
+        "size": [
+          150,
+          56
+        ],
+        "text": "E"
+      },
+      "written": "rect e 150x56 \"E\""
+    },
+    {
+      "line": 6,
+      "node": {
+        "at": [
+          -10.5,
+          0
+        ],
+        "kind": "rect",
+        "name": "f",
+        "size": [
+          0.5,
+          2
+        ],
+        "text": "F"
+      },
+      "written": "rect f -10.5,0 0.5x2 \"F\""
+    },
+    {
+      "line": 7,
+      "node": {
+        "kind": "rect",
+        "name": "甲",
+        "text": "Any script"
+      },
+      "written": "rect 甲 \"Any script\""
+    },
+    {
+      "line": 8,
+      "node": {
+        "kind": "rect",
+        "name": "a-1_b",
+        "text": "Hyphens and underscores"
+      },
+      "written": "rect a-1_b \"Hyphens and underscores\""
+    },
+    {
+      "line": 9,
+      "node": {
+        "kind": "rect",
+        "name": "group",
+        "text": "A node may be named group"
+      },
+      "written": "rect group \"A node may be named group\""
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+ink a 0,0 12x12 d=M1,1l2,2
+ink b 10,10 80x60 color=blue width=4 d=M0,0c10,0,20,10,30,20l5,5
+ink c 0,0 12x12 highlight color=yellow width=12 d=M0,0l10,0
+ink d 0,0 12x12 w=50,100,100,50 d=M0,0c1,1,2,2,3,3
+ink e 0,0 4x4 d=M2,2
+ink f 0,0 12x12 fill=red d=M1,1l2,2
+ink g 0,0 12x12 d=M0,0l10,10 w=50

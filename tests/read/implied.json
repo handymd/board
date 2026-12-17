@@ -1,0 +1,80 @@
+{
+  "implied": [
+    "a",
+    "b",
+    "c",
+    "e"
+  ],
+  "items": [
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 1,
+      "written": "a -> b"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "b"
+        },
+        "label": "label",
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "c"
+        }
+      },
+      "line": 2,
+      "written": "b -> c \"label\""
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "c"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "a"
+        }
+      },
+      "line": 3,
+      "written": "c -> a"
+    },
+    {
+      "line": 4,
+      "node": {
+        "kind": "rect",
+        "name": "d",
+        "text": "Declared"
+      },
+      "written": "rect d \"Declared\""
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "d"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "e"
+        }
+      },
+      "line": 5,
+      "written": "d -> e"
+    }
+  ]
+}

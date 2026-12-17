@@ -1,0 +1,171 @@
+{
+  "items": [
+    {
+      "line": 1,
+      "node": {
+        "kind": "rect",
+        "name": "a",
+        "text": "A"
+      },
+      "written": "rect a \"A\""
+    },
+    {
+      "ignored": 1,
+      "line": 2,
+      "node": {
+        "kind": "hologram",
+        "name": "b",
+        "text": "Unknown kind"
+      },
+      "written": "hologram b \"Unknown kind\""
+    },
+    {
+      "ignored": 1,
+      "line": 3,
+      "node": {
+        "extra": "shadow",
+        "kind": "rect",
+        "name": "c",
+        "text": "C"
+      },
+      "written": "rect c \"C\" shadow"
+    },
+    {
+      "ignored": 1,
+      "line": 4,
+      "node": {
+        "extra": "align=middle",
+        "kind": "rect",
+        "name": "d",
+        "text": "D"
+      },
+      "written": "rect d \"D\" align=middle"
+    },
+    {
+      "ignored": 1,
+      "line": 5,
+      "node": {
+        "extra": "fill=#12",
+        "kind": "rect",
+        "name": "e",
+        "text": "E"
+      },
+      "written": "rect e \"E\" fill=#12"
+    },
+    {
+      "ignored": 2,
+      "line": 6,
+      "node": {
+        "extra": "size=0 width=-1",
+        "kind": "rect",
+        "name": "f",
+        "text": "F"
+      },
+      "written": "rect f \"F\" size=0 width=-1"
+    },
+    {
+      "ignored": 1,
+      "line": 7,
+      "node": {
+        "extra": "\"second text\"",
+        "kind": "rect",
+        "name": "g",
+        "text": "G"
+      },
+      "written": "rect g \"G\" \"second text\""
+    },
+    {
+      "ignored": 1,
+      "line": 8,
+      "node": {
+        "bold": true,
+        "extra": "\"text after an option\"",
+        "kind": "rect",
+        "name": "h",
+        "text": "h"
+      },
+      "written": "rect h \"h\" bold \"text after an option\""
+    },
+    {
+      "ignored": 1,
+      "line": 9,
+      "node": {
+        "extra": "d=M0,0l1,1",
+        "kind": "rect",
+        "name": "i",
+        "text": "I"
+      },
+      "written": "rect i \"I\" d=M0,0l1,1"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "extra": "bounce label2=\"z\"",
+        "from": {
+          "node": "a"
+        },
+        "label": "l",
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "c"
+        }
+      },
+      "ignored": 2,
+      "line": 10,
+      "written": "a -> c \"l\" bounce label2=\"z\""
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "extra": "via=1",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "c"
+        }
+      },
+      "ignored": 1,
+      "line": 11,
+      "written": "a -> c via=1"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "extra": "start=hook",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "c"
+        }
+      },
+      "ignored": 1,
+      "line": 12,
+      "written": "a -> c start=hook"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "extra": "-> c",
+        "from": {
+          "node": "a"
+        },
+        "label": "x",
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "ignored": 2,
+      "line": 13,
+      "written": "a -> b \"x\" -> c"
+    }
+  ]
+}

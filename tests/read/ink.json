@@ -1,0 +1,118 @@
+{
+  "items": [
+    {
+      "line": 1,
+      "node": {
+        "at": [
+          0,
+          0
+        ],
+        "d": "M1,1l2,2",
+        "kind": "ink",
+        "name": "a",
+        "size": [
+          12,
+          12
+        ]
+      },
+      "written": "ink a 0,0 12x12 d=M1,1l2,2"
+    },
+    {
+      "line": 2,
+      "node": {
+        "at": [
+          10,
+          10
+        ],
+        "color": "blue",
+        "d": "M0,0c10,0,20,10,30,20l5,5",
+        "kind": "ink",
+        "name": "b",
+        "size": [
+          80,
+          60
+        ],
+        "width": 4
+      },
+      "written": "ink b 10,10 80x60 color=blue width=4 d=M0,0c10,0,20,10,30,20l5,5"
+    },
+    {
+      "line": 3,
+      "node": {
+        "at": [
+          0,
+          0
+        ],
+        "color": "yellow",
+        "d": "M0,0l10,0",
+        "highlight": true,
+        "kind": "ink",
+        "name": "c",
+        "size": [
+          12,
+          12
+        ],
+        "width": 12
+      },
+      "written": "ink c 0,0 12x12 highlight color=yellow width=12 d=M0,0l10,0"
+    },
+    {
+      "line": 4,
+      "node": {
+        "at": [
+          0,
+          0
+        ],
+        "d": "M0,0c1,1,2,2,3,3",
+        "kind": "ink",
+        "name": "d",
+        "size": [
+          12,
+          12
+        ],
+        "w": "50,100,100,50"
+      },
+      "written": "ink d 0,0 12x12 w=50,100,100,50 d=M0,0c1,1,2,2,3,3"
+    },
+    {
+      "line": 5,
+      "node": {
+        "at": [
+          0,
+          0
+        ],
+        "d": "M2,2",
+        "kind": "ink",
+        "name": "e",
+        "size": [
+          4,
+          4
+        ]
+      },
+      "written": "ink e 0,0 4x4 d=M2,2"
+    },
+    {
+      "ignored": 1,
+      "line": 6,
+      "node": {
+        "at": [
+          0,
+          0
+        ],
+        "d": "M1,1l2,2",
+        "extra": "fill=red",
+        "kind": "ink",
+        "name": "f",
+        "size": [
+          12,
+          12
+        ]
+      },
+      "written": "ink f 0,0 12x12 fill=red d=M1,1l2,2"
+    },
+    {
+      "error": true,
+      "line": 7
+    }
+  ]
+}

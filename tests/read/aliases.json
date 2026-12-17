@@ -1,0 +1,202 @@
+{
+  "items": [
+    {
+      "line": 1,
+      "node": {
+        "kind": "round-rect-2",
+        "name": "a",
+        "text": "a"
+      },
+      "written": "round-rect-2 a \"a\""
+    },
+    {
+      "line": 2,
+      "node": {
+        "kind": "round-rect-2",
+        "name": "b",
+        "text": "b"
+      },
+      "written": "round-rect-2 b \"b\""
+    },
+    {
+      "line": 3,
+      "node": {
+        "kind": "round-rect-2",
+        "name": "c",
+        "text": "c"
+      },
+      "written": "round-rect-2 c \"c\""
+    },
+    {
+      "line": 4,
+      "node": {
+        "kind": "ellipse",
+        "name": "d",
+        "text": "d"
+      },
+      "written": "circle d \"d\""
+    },
+    {
+      "line": 5,
+      "node": {
+        "kind": "ellipse",
+        "name": "e",
+        "text": "e"
+      },
+      "written": "ellipse e \"e\""
+    },
+    {
+      "line": 6,
+      "node": {
+        "kind": "document-shape",
+        "name": "f",
+        "text": "f"
+      },
+      "written": "document-shape f \"f\""
+    },
+    {
+      "line": 7,
+      "node": {
+        "kind": "cylinder",
+        "name": "g",
+        "text": "g"
+      },
+      "written": "cylinder g \"g\""
+    },
+    {
+      "line": 8,
+      "node": {
+        "kind": "cylinder",
+        "name": "h",
+        "text": "h"
+      },
+      "written": "cylinder h \"h\""
+    },
+    {
+      "line": 9,
+      "node": {
+        "kind": "diamond",
+        "name": "i",
+        "text": "i"
+      },
+      "written": "diamond i \"i\""
+    },
+    {
+      "line": 10,
+      "node": {
+        "kind": "diamond",
+        "name": "j",
+        "text": "j"
+      },
+      "written": "diamond j \"j\""
+    },
+    {
+      "line": 11,
+      "node": {
+        "kind": "state-start",
+        "name": "k",
+        "text": "k"
+      },
+      "written": "state-start k \"k\""
+    },
+    {
+      "line": 12,
+      "node": {
+        "kind": "state-end",
+        "name": "l",
+        "text": "l"
+      },
+      "written": "state-end l \"l\""
+    },
+    {
+      "line": 13,
+      "node": {
+        "kind": "rect",
+        "name": "m",
+        "text": "m"
+      },
+      "written": "rect m \"m\""
+    },
+    {
+      "line": 14,
+      "node": {
+        "kind": "rect",
+        "name": "n",
+        "text": "n"
+      },
+      "written": "rect n \"n\""
+    },
+    {
+      "line": 15,
+      "node": {
+        "kind": "rect",
+        "name": "o",
+        "text": "o"
+      },
+      "written": "rect o \"o\""
+    },
+    {
+      "line": 16,
+      "node": {
+        "kind": "round-rect",
+        "name": "p",
+        "text": "p"
+      },
+      "written": "round-rect p \"p\""
+    },
+    {
+      "line": 17,
+      "node": {
+        "kind": "round-rect",
+        "name": "q",
+        "text": "q"
+      },
+      "written": "round-rect q \"q\""
+    },
+    {
+      "line": 18,
+      "node": {
+        "kind": "actor",
+        "name": "r",
+        "text": "r"
+      },
+      "written": "actor r \"r\""
+    },
+    {
+      "line": 19,
+      "node": {
+        "kind": "actor",
+        "name": "s",
+        "text": "s"
+      },
+      "written": "actor s \"s\""
+    },
+    {
+      "line": 20,
+      "node": {
+        "kind": "note",
+        "name": "t",
+        "text": "t"
+      },
+      "written": "note t \"t\""
+    },
+    {
+      "line": 21,
+      "node": {
+        "kind": "rect",
+        "name": "u",
+        "text": "u"
+      },
+      "written": "rect u \"u\""
+    },
+    {
+      "line": 22,
+      "node": {
+        "kind": "diamond",
+        "name": "v",
+        "text": "v"
+      },
+      "written": "diamond v \"v\""
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "line": 1,
+      "node": {
+        "kind": "rect",
+        "name": "a",
+        "text": "Two\nlines"
+      },
+      "written": "rect a \"Two\\nlines\""
+    },
+    {
+      "line": 2,
+      "node": {
+        "kind": "rect",
+        "name": "b",
+        "text": "Quotes \"inside\" and a \\ backslash"
+      },
+      "written": "rect b \"Quotes \\\"inside\\\" and a \\\\ backslash\""
+    },
+    {
+      "line": 3,
+      "node": {
+        "kind": "rect",
+        "name": "c",
+        "text": "Carriage\rreturn"
+      },
+      "written": "rect c \"Carriage\\rreturn\""
+    },
+    {
+      "line": 4,
+      "node": {
+        "kind": "rect",
+        "name": "d",
+        "text": "d"
+      },
+      "written": "rect d \"d\""
+    }
+  ]
+}

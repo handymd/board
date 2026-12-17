@@ -1,0 +1,762 @@
+# The Board format, version 1
+
+**Status:** draft of version 1, 2026-12-17. It describes what [handy.md](https://handy.md) reads and writes. Details can change until version 1 is published.
+
+**Contents**
+
+1. [Introduction](#1-introduction)
+2. [Conventions](#2-conventions)
+3. [Where a board is written](#3-where-a-board-is-written)
+4. [Lines and words](#4-lines-and-words)
+5. [What a line is](#5-what-a-line-is)
+6. [Nodes](#6-nodes)
+7. [Kinds](#7-kinds)
+8. [Lines between nodes](#8-lines-between-nodes)
+9. [Groups](#9-groups)
+10. [The layout line](#10-the-layout-line)
+11. [Colors](#11-colors)
+12. [Placing and sizing](#12-placing-and-sizing)
+13. [Mistakes](#13-mistakes)
+14. [Writing a board back](#14-writing-a-board-back)
+15. [Extensions](#15-extensions)
+16. [Conformance](#16-conformance)
+- [Appendix A. Grammar](#appendix-a-grammar)
+- [Appendix B. Color values](#appendix-b-color-values)
+
+## 1. Introduction
+
+A board is a diagram written as text: shapes, text boxes, sticky notes and the lines between them, one item a line.
+
+```board
+layout right
+capsule start "Feedback arrives"
+diamond ok "Can we reproduce it?"
+start -> ok
+ok -> fix "yes"
+ok -> ask "no"
+```
+
+A board can be written without positions. A renderer places the nodes by following the lines between them. Once someone arranges the board by hand, each node's line records its position and size, and the board keeps that arrangement.
+
+The format has three aims:
+
+1. **Easy to write**, for a person or a language model, without working out coordinates.
+2. **Nothing is lost.** A reader keeps every line, including the lines it can't read and the parts of lines it doesn't know.
+3. **Readable as text.** A board reads, searches and compares well in any text editor.
+
+## 2. Conventions
+
+The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be read as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119).
+
+- A **reader** turns the text of a board into items.
+- A **writer** turns items back into text: for example, an editor that saves a board after someone moves a shape.
+- A **renderer** draws the items.
+
+One program is often all three.
+
+In examples, `⏎` is the end of a line where it matters.
+
+## 3. Where a board is written
+
+**In Markdown**, a board is the content of a fenced code block whose info string is `board`:
+
+````markdown
+```board
+a -> b
+```
+````
+
+An app that doesn't know the format shows the block as code, so the text stays readable.
+
+**As a file**, a board has the extension `.board`. The text is UTF-8.
+
+## 4. Lines and words
+
+### 4.1 Lines
+
+A line ends with LF or CRLF. A final line ending is optional and isn't part of the board.
+
+Each line is one of these:
+
+- **Blank:** empty, or only white space.
+- **A comment:** its first characters other than white space are `#`, `%%` or `//`.
+- **An item:** a node, a line between nodes, a group, or a layout line (section 5).
+
+Comments and blank lines mean nothing, but a writer keeps them (section 14).
+
+Items are drawn in the order of their lines, so a later item is drawn on top of an earlier one.
+
+### 4.2 Words
+
+A reader splits an item's line into words.
+
+- Words are separated by white space (Unicode `White_Space`).
+- A **quoted word** starts with `"` and ends at the next `"` that isn't escaped. It may contain white space. Inside it:
+  - `\"` is a quote
+  - `\\` is a backslash
+  - `\n` is a line feed
+  - `\r` is a carriage return
+  - a backslash before any other character stands for that character
+- A quote also ends a word that isn't quoted: `a"b"` is the two words `a` and `"b"`.
+- A quoted word that isn't closed before the end of the line makes the line an error (section 13).
+
+### 4.3 Names
+
+A node or a group has a **name**: one or more Unicode letters (category L), decimal digits (category Nd), `-` and `_`. Combining marks (category M) are not allowed, so a word such as `नमस्ते` is not a name.
+
+- `a`, `api-1`, `user_db` and `甲` are names.
+- `my.node`, `a b` and `"a"` are not.
+- Names are case-sensitive: `A` and `a` are different nodes.
+
+### 4.4 Numbers
+
+A number is written in decimal: an optional `-`, digits, and an optional fraction, as in `12`, `-3.5` and `0.25`.
+
+- A reader MUST accept this form. It MAY also accept others, such as `+5`, `.5`, `5.` and `1e3`. A writer writes only this form.
+- A number MUST be finite.
+- Positions and sizes are in **board units**, which are CSS pixels at 100%. `y` grows downward.
+
+### 4.5 Values that are words
+
+Values written as words (directions, routes, heads, alignments and the like) are lowercase, and a reader MUST accept them in lowercase. A reader MAY accept other cases.
+
+Kinds and color names are read in any case (sections 7 and 11).
+
+## 5. What a line is
+
+A reader decides what an item's line is in this order:
+
+1. **A line between nodes** (section 8), if the second word is an arrow and the third word is not quoted. This comes first so that a node named `group` or `layout` can start a line: `group -> b` joins the node `group` to `b`.
+   Before deciding, the reader splits words written without spaces (section 8.6).
+2. **A group** (section 9), if the first word is `group`.
+3. **A layout line** (section 10), if the first word is `layout`, or the line is `direction` followed by a single word.
+4. **A node** (section 6), otherwise.
+
+## 6. Nodes
+
+```
+kind name [x,y] [WxH] ["text"] [option ...]
+```
+
+```board
+rect a
+rect b "Some text"
+rect c 40,20 150x56 "Placed and sized"
+note d "A sticky note" fill=pink
+```
+
+### 6.1 The parts in order
+
+1. **The kind**: what the node is (section 7). It MUST NOT be quoted, and MUST be made of the characters a name is made of (section 4.3). Otherwise the line is an error.
+2. **The name** (section 4.3). Nodes and groups share one set of names. A second line that uses a name already used is an error. The first line keeps the name.
+3. **The position**, `x,y`, optional: the top left corner of the node's box.
+4. **The size**, `WxH`, optional: the box's width and height. Both MUST be greater than 0.
+5. **The text**, optional: one quoted word. It may hold several lines (`\n`).
+6. **Options**, in any order (section 6.3).
+
+The position and the size can each be left out:
+
+- `rect a 40,20` is placed and sized to its text.
+- `rect a 150x56` is sized and placed by the renderer.
+
+The renderer finds whatever is left out (section 12).
+
+After the name, and the position and size if any, the next word must be one of these:
+
+- the text, quoted
+- an option with `=`
+- one of the flags `dashed`, `dotted`, `bold`, `italic`, `underline`, `strike`, `locked` or `highlight`
+
+Any other word there makes the line an error when the line gives no size, as the word was meant as a position or a size. A mind map with a position is the exception, since its size isn't written (section 15.3).
+
+- `rect a here 10x10`, `rect a 0,0 big`, `rect a shadow` and `rect a Login` are errors. A text must be quoted.
+- `rect a 0,0 10x10 shadow` is not an error. The word is an option that isn't read (section 13.2).
+
+### 6.2 Text
+
+A node shows its text. **A node with no position and no text shows its name.** So `rect a` shows `a`, and a board can be written as names alone.
+
+The text comes before the options. A quoted word after an option, or a second quoted word, is not read (section 13.2): `rect a bold "x"` shows `a`.
+
+Alignment:
+
+- **Horizontal:** centered, except in a text box (`text`), where it is left-aligned.
+- **Vertical:** middle.
+
+### 6.3 Options
+
+| Option | Values | Meaning |
+|---|---|---|
+| `fill=C` | a color (section 11) | the fill |
+| `stroke=C` | a color | the outline |
+| `color=C` | a color | the text's color |
+| `size=N` | a number > 0 | the font size, in board units |
+| `width=N` | a number > 0 | the outline's width |
+| `align=` | `left`, `center`, `right` | horizontal alignment of the text |
+| `valign=` | `top`, `middle`, `bottom` | vertical alignment of the text |
+| `dashed`, `dotted` | — | the outline's dash |
+| `bold`, `italic`, `underline`, `strike` | — | the style of all the text |
+| `flip=` | `h`, `v`, `hv` | the shape mirrored across, down, or both; its text is not mirrored |
+| `locked` | — | an editor SHOULD NOT let the node be moved, resized, restyled or deleted by hand until it is unlocked |
+
+- A value MAY be quoted: `fill="#ff0000"` is `fill=#ff0000`.
+- An option a reader doesn't know, or a value it can't use, is not an error. It is left out of the drawing, kept in the line and reported (section 13.2).
+
+Defaults:
+
+- **Font size:** the renderer's choice. handy.md uses 14, and 24 on sticky notes.
+- **Outline width:** the renderer's choice.
+- **Fill and outline:** see the kind (section 7) and section 11.
+
+## 7. Kinds
+
+A kind says what a node is: a shape's outline, a text box, or a sticky note.
+
+### 7.1 Core kinds
+
+A renderer MUST draw these, each as the shape its name says:
+
+| Kind | Default fill | Shape |
+|---|---|---|
+| `text` | `none`, no outline | a text box |
+| `note` | `yellow` (note colors) | a sticky note, no outline |
+| `rect` | `card` | a rectangle |
+| `round-rect` | `card` | a rectangle with rounded corners |
+| `round-rect-2` | `gray-soft` | a capsule: fully rounded ends |
+| `ellipse` | `gray-soft` | an ellipse |
+| `diamond` | `card` | a diamond: a decision |
+| `parallelogram` | `card` | a parallelogram: input or output |
+| `trapezoid` | `card` | a trapezoid, wider at the top |
+| `hexagon` | `card` | a hexagon |
+| `triangle` | `card` | a triangle, pointing up |
+| `cylinder` | `gray-soft` | a cylinder: a database |
+| `queue` | `gray-soft` | a cylinder on its side: a queue |
+| `document-shape` | `card` | a page with a wavy bottom edge |
+| `cloud` | `gray-soft` | a cloud: something outside |
+| `actor` | `gray-soft` | a person |
+
+### 7.2 Other kinds
+
+These kinds are an extension (section 15). A renderer that doesn't draw one MUST draw it as a `rect` of the same box. The names come from [Feishu's whiteboard](https://www.feishu.cn) shape types, kebab-cased.
+
+| Default fill | Kinds |
+|---|---|
+| `gray-soft` | `flow-chart-round-rect-2`, `data-flow-ellipse`, `flow-chart-cylinder`, `data-base`, `horiz-cylinder`, `actor-life-line` |
+| `text` | `state-start`, `state-end`, `state-concurrence` |
+| `none` | `data-store`, `brace`, `brace-reverse` |
+| `card` | `step`, `step-2`, `star`, `star-2`, `star-3`, `star-4`, `bubble`, `rect-bubble`, `pentagon`, `octagon`, `cross`, `forward-arrow`, `backward-arrow`, `double-arrow`, `condition-shape`, `condition-shape-2`, `predefined-process`, `delay-shape`, `off-page-connector`, `note-shape`, `data-process`, `data-store-2`, `data-store-3`, `manual-input`, `flow-chart-round-rect`, `flow-chart-diamond`, `flow-chart-parallelogram`, `flow-chart-trapezoid`, `flow-chart-hexagon`, `flow-chart-mq`, `data-flow-round-rect`, `data-flow-round-rect-3`, `class-interface`, `classifier`, `circular-ring`, `pie`, `right-triangle`, `mind-node-full-round-rect`, `mind-node-round-rect`, `mind-node-text`, `component-shape`, `component-shape-2`, `component-interface`, `component-required-interface`, `component-assembly`, `cube`, `boundary`, `control`, `entity`, `collection`, `object-life-line` |
+
+`circular-ring`, `pie`, `state-start`, `state-end`, `state-concurrence`, `component-interface`, `component-required-interface` and `component-assembly` show no text.
+
+This is how handy.md draws every kind (informative):
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="spec/kinds-dark.png">
+  <img src="spec/kinds-light.png" width="760" alt="Every kind of node, drawn by handy.md, each with its name under it.">
+</picture>
+
+### 7.3 Other names for kinds
+
+A reader MUST read a kind in any case: `Rect` is `rect`. It MUST also read these names as the kinds they stand for:
+
+| Written | Read as |
+|---|---|
+| `capsule`, `stadium`, `pill` | `round-rect-2` |
+| `circle` | `ellipse`, as high as it is wide when sized to its text |
+| `oval` | `ellipse` |
+| `rectangle`, `box`, `square` | `rect` |
+| `rounded`, `roundrect` | `round-rect` |
+| `decision`, `rhombus` | `diamond` |
+| `database`, `db` | `cylinder` |
+| `document` | `document-shape` |
+| `person`, `user` | `actor` |
+| `sticky` | `note` |
+| `start` | `state-start` |
+| `end` | `state-end` |
+
+### 7.4 Kinds nobody knows
+
+A kind a reader doesn't know is not an error.
+
+- The node is drawn as a `rect`.
+- The line keeps the kind's name, so a later version that knows it draws it.
+- The reader reports the unknown kind (section 13.2).
+
+## 8. Lines between nodes
+
+```
+end arrow end ["label"] [option ...]
+```
+
+```board
+a -> b
+a.right -> b.left "yes" dashed
+a <-> 300,100
+```
+
+### 8.1 Ends
+
+| End | Meaning |
+|---|---|
+| `a` | the node `a`; the renderer chooses the side, the one facing the other end |
+| `a.top`, `a.right`, `a.bottom`, `a.left` | that side's anchor, its middle for most kinds |
+| `a.top@0.25` | a point on that side: from 0 to 1, left to right on the top and bottom, top to bottom on the left and right. The number MUST be greater than 0 and less than 1 |
+| `x,y` | a free point on the board |
+| `m/2`, `m/2.right` | the second node of the mind map `m`, the root being 0 (section 15.1) |
+
+### 8.2 Arrows
+
+| Arrow | Heads |
+|---|---|
+| `->` | at the end |
+| `<-` | at the start |
+| `<->` | at both |
+| `--` | none |
+
+A reader MUST also read these spellings, which Mermaid uses:
+
+| Written | Read as |
+|---|---|
+| `-->` | `->` |
+| `<--` | `<-` |
+| `<-->` | `<->` |
+| `---` | `--` |
+| `-.->` | `->` `dashed` |
+| `<-.-` | `<-` `dashed` |
+| `<-.->` | `<->` `dashed` |
+| `-.-` | `--` `dashed` |
+
+### 8.3 Heads
+
+The arrow puts an `arrow` head on each end it points to. The options `start=H` and `end=H` set the head at each end, and take precedence over the arrow.
+
+The heads are:
+
+- `none`
+- `arrow`
+- `triangle`, `triangle-open`
+- `circle`, `circle-open`
+- `diamond`, `diamond-open`
+
+So these three lines are the same line between nodes:
+
+- `a -- b end=triangle`
+- `a -> b end=triangle`
+- `a <- b start=none end=triangle`
+
+### 8.4 Labels
+
+A line between nodes has at most one label. A reader MUST read each of these as the label `yes`:
+
+| Written | Origin |
+|---|---|
+| `a -> b "yes"` | the board's own form |
+| `a -> b: yes` | D2 and PlantUML |
+| `a -> b : yes` | |
+| `a -> b label="yes"` | an option |
+| `a -> b label=yes` | |
+| `a -->\|yes\| b` | Mermaid |
+
+- **After a colon**, the whole rest of the line is the label. Its words are joined by single spaces, and a quoted word adds its content. So `a -> b: not yet` is labelled `not yet`, and `a -> b: say "hi there"` is labelled `say hi there`.
+- **In pipes**, the label may hold spaces: `a -->|not yet| b`. It may also be quoted: `a -->|"not yet"| b`.
+- **A label in pipes is the line's own.** Another label after the line, as in `a -->|x| b "y"` or `a -->|x| b: y`, is a second label, which is not read (section 13.2).
+
+### 8.5 Options
+
+| Option | Values | Meaning |
+|---|---|---|
+| `elbow` | — | right angles with rounded corners (the default) |
+| `sharp` | — | right angles |
+| `straight` | — | a straight line |
+| `curve` | — | a curve |
+| `via=x,y` | a point | a point the line passes through. Repeat it for each turn, in order. Editors write it to keep a route made by hand |
+| `start=H`, `end=H` | a head (section 8.3) | the heads |
+| `color=C` | a color (section 11) | the line's color |
+| `width=N` | a number > 0 | the line's width |
+| `dashed`, `dotted` | — | the line's dash |
+| `label=` | text | the label (section 8.4) |
+
+As on a node, an option a reader doesn't know, or a value it can't use, is left out of the drawing, kept and reported (section 13.2).
+
+### 8.6 Written without spaces
+
+A reader MUST split the ends and arrows of a line written without spaces:
+
+- `a->b` is `a -> b`
+- `a-->|yes|b` is `a -> b "yes"`
+
+It splits only words that contain `<` or `>` (or `|` after an arrow), and only where an end is due. A name can hold hyphens, so `a-b->c-d` is `a-b -> c-d`, and `a--b` is a name, not a line.
+
+### 8.7 Chains
+
+A chain is a line with more than two ends: `a -> b -> c`. It is one line between each two neighbouring ends:
+
+- `a -> b -> c` is `a -> b` and `b -> c`.
+- The label and the options after the last end go with every line of the chain, as in D2: `a -> b -> c dashed` dashes both.
+- A label in pipes goes with the line it follows: `a -->|yes| b -->|no| c`.
+- A chain ends at a quoted word or at a colon. `a -> b: x -> y` is one line, labelled `x -> y`.
+
+### 8.8 Names no node has
+
+An end may name a node that no line declares.
+
+- The board then has a `round-rect` of that name, showing its name, placed and sized by the renderer. So `a -> b` alone is a board of two nodes.
+- No node is made for a group's name.
+- No node is made when the name belongs to a node whose line is an error (section 13.1). The line between nodes then isn't drawn, and a renderer SHOULD say so.
+- An `m/N` end with N greater than 0 never makes a node. `m/0` is `m`.
+
+## 9. Groups
+
+```
+group name: member member ...
+```
+
+- A group names its members: nodes or other groups. They are selected and moved as one.
+- The colon may stand apart: `group g : a b`.
+- A group may have no members yet: `group g:`.
+- A group's name is in the same set as the nodes' names (section 6.1).
+
+A group draws nothing.
+
+## 10. The layout line
+
+```
+layout down | right | up | left | sequence
+```
+
+It says which way the renderer lays out the nodes it places (section 12).
+
+- `layout` alone is `layout down`.
+- Only the first layout line of a board counts.
+
+A reader MUST also read these, in any case, as Mermaid writes them:
+
+| Written | Read as |
+|---|---|
+| `TD`, `TB`, `vertical` | `down` |
+| `LR`, `horizontal` | `right` |
+| `BT` | `up` |
+| `RL` | `left` |
+| `direction LR` (and so on) | `layout right` |
+
+`layout sequence` is a sequence diagram (section 15.4).
+
+Without a layout line, the renderer chooses. handy.md lays a board out downward, or to the right when that fits the page better.
+
+## 11. Colors
+
+Colors are names, so that a board follows a light or a dark page. Every name has a value in each appearance.
+
+| Name | Meaning |
+|---|---|
+| `card` | raised paper, outlined. The default fill of most shapes |
+| `gray-soft` | a quiet gray, outlined |
+| `gray-mid` | a middle gray |
+| `gray` | a strong gray, with white text |
+| `text` | the ink, with page-colored text |
+| `purple`, `blue`, `indigo`, `green`, `yellow`, `orange`, `red` | a strong hue |
+| `purple-soft`, `blue-soft`, `indigo-soft`, `green-soft`, `yellow-soft`, `orange-soft`, `red-soft` | the hue faintly over the page, outlined in the hue |
+| `mint`, `cyan`, `pink` | sticky-note colors; elsewhere the same pale colors |
+| `none` | nothing: no fill, no outline |
+
+Other forms:
+
+- **`#rrggbb`** is a fixed color, the same in both appearances.
+  - Text on it is white or the ink, whichever contrasts more. In the dark appearance, it is white or black.
+  - A shape filled with it is outlined in black at 15% opacity.
+- **`#rgb`** is read as `#rrggbb`: `#f80` is `#ff8800`.
+
+Reading:
+
+- A reader MUST read names and hex digits in any case, and writes them in lowercase.
+- A name no color has, such as `lightblue`, is kept and drawn in the default color, and the reader reports it (section 13.2).
+
+**Sticky notes** have their own pale colors: `yellow` (the default), `orange`, `green`, `mint`, `cyan`, `blue`, `purple`, `pink`, `red`. Their text is the ink in both appearances. On a note, a `-soft` name, and `indigo`, take the note color of their hue.
+
+**Defaults:**
+
+- A node's fill is its kind's (section 7).
+- A node's outline goes with its fill (the "Outline" column of appendix B), and a strong fill has none. A named `stroke=` is drawn in the name's "Line" value.
+- Text is the color that reads on the fill.
+- A line between nodes with no color is a muted ink.
+
+A renderer SHOULD use the values in appendix B, which are handy.md's, so that boards look alike between apps. It MAY use its own values when it keeps what each name means.
+
+## 12. Placing and sizing
+
+A renderer finds what a node's line leaves out:
+
+- **A node without a size** is as large as its text needs. A `circle` is as high as it is wide.
+- **A node without a position** is placed by the renderer. It lays out the nodes along the lines between them, the way the layout line says (section 10). Nodes that have a position stay where they are.
+
+The method is up to each renderer. Two renderers SHOULD show the same nodes, lines and order, not the same pixels. A renderer SHOULD NOT let the nodes it places overlap each other or the placed ones.
+
+Once a board is arranged by hand (a node moved, resized or added in an editor), a writer writes everything the layout decided, so that the board looks the same in any renderer:
+
+- Every node's position and size. This includes the nodes that names made (section 8.8): they are written as node lines after the source's own lines.
+- For a line between nodes that the layout routed back against the flow, the sides it leaves and enters by: `c -> a` may become `c.right -> a.right`.
+- For a sequence diagram, what section 15.4 says.
+
+These lines change, so section 14's rule for unchanged lines doesn't keep them.
+
+## 13. Mistakes
+
+A reader MUST NOT drop anything a board's text holds. A mistake is one of two things.
+
+### 13.1 Errors
+
+A line that can't be read as an item is an **error**. The reader keeps the line exactly as written and draws nothing for it. A renderer SHOULD say how many lines are wrong, and why, with the line number.
+
+These are errors:
+
+- A quote that isn't closed.
+- A node line with fewer than two words.
+- A node line whose kind is quoted, or isn't a word of letters, digits, `-` and `_` (such as `[x]`).
+- A name that isn't a name, such as `my.node`.
+- A word where the position or the size belongs (section 6.1).
+- A name used by an earlier node or group.
+- An end that isn't an end, a side that isn't a side (`a.middle`), or an `@` number that isn't between 0 and 1.
+- A group without a colon, or with a member that isn't a name.
+- A layout line with a direction it doesn't know, or with more than one word after `layout`.
+- An `ink` node without a position and a size, or with a path that can't be drawn (section 15.2).
+
+### 13.2 Parts not read
+
+A line that can be read, but holds something the reader doesn't know or can't use, is drawn without that part. The part is kept in the line, so a board written by a later version, or by a language model, loses nothing. These parts are:
+
+| Part | What is drawn |
+|---|---|
+| A kind the reader doesn't know | a `rect` |
+| An option it doesn't know (`shadow`) | the node or line without it |
+| A value it can't use (`align=middle`, `size=0`, `fill=#12`) | the default |
+| A color name no color has (`fill=lightblue`) | the default color |
+| A second text, or a text after an option | the first text |
+| An option of `ink` on a shape (`d=`, `w=`, `highlight`), or a shape's option on `ink` | the node without it |
+
+A reader SHOULD report each of these. It is not an error, and a renderer SHOULD NOT show it as one. It matters most to whoever wrote the line, such as a language model writing a board through a tool.
+
+**Line numbers** in reports count the board's lines from 1, from the first line inside the fence. A chain (section 8.7) is one line.
+
+## 14. Writing a board back
+
+When a writer writes a board back:
+
+1. **A line whose item hasn't changed MUST be written exactly as it was**, byte for byte. This includes:
+   - comments, blank lines and errors
+   - other spellings (section 8, section 7.3)
+   - parts that weren't read (section 13.2)
+   So a board that nobody changed is written back identical.
+2. **A line whose item changed** is written in the board's own form (section 14.1). Parts that weren't read are written after the rest of the line, as they were written. A color name no color has is the exception: it stays in its option, as in `fill=lightblue`.
+3. **A chain** is written back as the one line it was while none of its lines between nodes has changed. Once one changes or is deleted, each of its lines is written on a line of its own.
+4. **New items** are written after the last line, unless the editor puts them elsewhere.
+
+### 14.1 The board's own form
+
+The board's own form is:
+
+- **A node:** `kind name x,y WxH "text"`, then its options in this order:
+  1. `fill=`, `stroke=`, `color=`, `size=`, `align=`, `valign=`
+  2. `dashed` or `dotted`, then `width=`
+  3. `bold`, `italic`, `underline`, `strike`
+  4. `flip=`, `locked`
+  5. the parts not read
+
+  It omits:
+  - the position and the size, while the board hasn't been arranged by hand and the line had none
+  - options the line doesn't set. An option that is set is written, even when it equals the default, such as `fill=card`
+
+  The kind is written by its own name, in lowercase: `box a` changed becomes `rect a …`. A `circle` is the exception, and is written `circle`, so that it stays as high as it is wide.
+- **A stroke** (`ink`): `ink name x,y WxH`, then `highlight`, `color=`, `width=`, `w=`, the parts not read, and `d=` last.
+- **A line between nodes:** `from arrow to`, then:
+  1. the route, unless it is `elbow`, which is never written
+  2. `"label"`
+  3. each `via=`
+  4. `start=` and `end=`, for heads other than `arrow` (the arrow says where those are)
+  5. `color=`, the dash, `width=`
+  6. the parts not read
+
+  The arrow is `->`, `<-`, `<->` or `--`, depending on which ends have heads.
+- **A group:** `group name: member member`.
+- **A layout line:** `layout direction`.
+- **Numbers** are written with at most two decimals, without trailing zeros, and never as `-0`. A size is at least `0.01`. An `@` number has at most three decimals.
+- **Text** is quoted, with `"`, `\`, line feeds and carriage returns escaped as in section 4.2.
+- **A node with no position and no text** is written with the text it shows, its name: `rect a` changed becomes `rect a "a"`.
+
+## 15. Extensions
+
+These are part of version 1, but a reader or renderer MAY leave them out (section 16). A reader that leaves an extension out still keeps its lines.
+
+### 15.1 Parts of a mind map
+
+`m/N` is the Nth node of the mind map `m` (section 15.3), counting the list's items in order, with the root as 0. `m/0` is the same as `m`.
+
+- If `m` isn't a mind map, `m/N` is `m`.
+- If N is past the map's last node, `m/N` is the root.
+
+### 15.2 Hand-drawn strokes: `ink`
+
+```
+ink name x,y WxH [highlight] [color=C] [width=N] [w=W,W,...] d=PATH
+```
+
+```board
+ink s1 400,90 80x60 color=blue width=4 d=M0,0c10,0,20,10,30,20l5,5
+```
+
+A stroke drawn by hand is a node of kind `ink`. It MUST have a position and a size.
+
+- **`d=`** is the stroke's center line as SVG path data, in one word and in the stroke's own units:
+  - It starts with one `M x,y` (or `m`, which is the same, being relative to 0,0).
+  - Then come `c` (cubic Bézier) and `l` (line) segments, relative. `C` and `L` (absolute) are read too, and number pairs after `M` are lines, as in SVG.
+  - A path that is only `M` is a dot.
+  - Coordinates MUST be within 10⁷.
+  - A second `M`, a `Z`, or any other command makes the line an error.
+- **The box** is the center line's box, grown on each side by half the widest width. Moving or resizing the stroke changes the box alone: a renderer maps the center line onto the box minus that margin.
+- **`width=`** is the width in board units (default 2).
+- **`color=`** is the color: `text` by default, `yellow` for a highlighter.
+  - A stroke's named colors are a pen's, stronger than fills. handy.md's values (light, dark) are:
+    - `text` `#2b2f36` `#e8e8e8`
+    - `gray` `#646a73` `#a6a6a6`
+    - `gray-mid` `#bbbfc4` `#5f5f5f`
+    - `purple` `#9f6ff1` `#8c55ec`
+    - `blue` `#5083fb` `#3370eb`
+    - `green` `#32a645` `#35872a`
+    - `yellow` `#ffe928` `#9c8702`
+    - `orange` `#ed6d0c` `#b85e1a`
+    - `red` `#f54a45` `#d14642`
+  - Other names have their values from appendix B.
+- **`w=`** gives the width along the stroke, in percent of `width=`, each from 0 to 1000.
+  - It has one number for the start, then three for each segment, as each segment's width is a cubic curve.
+  - A count that doesn't match, or a number out of range, makes the line an error.
+  - Without `w=`, the stroke is as wide all along.
+- **`highlight`** draws the stroke as a highlighter: wide and see-through, darker only where two strokes overlap. handy.md draws it in its color's light value in both appearances, at 40% opacity in light and 35% in dark.
+- A stroke takes no text and none of a shape's options.
+
+### 15.3 Mind maps: `mindmap`
+
+```
+mindmap name [x,y] "list"
+```
+
+```board
+mindmap trip 40,40 "- Trip\n  - Tickets\n  - Hotel\n    - Kyoto"
+```
+
+A mind map's text is a Markdown list, one item a line, nested by indentation.
+
+- **The root** is the list's one top-level item. If there are several, the root is empty and they are its children. A text that isn't a list is a root alone.
+- **The position** is the root's top left corner.
+- **The box** is where the map lays out, so it isn't written. A size, if written, isn't used, and isn't written back when the line changes.
+- How the map is laid out is the renderer's choice. handy.md lays it out as it lays out a ```` ```mindmap ```` block in a note.
+
+### 15.4 Sequence diagrams: `layout sequence`
+
+With `layout sequence`, the nodes without a position are the participants, side by side in the order they are declared, with nodes made by names (section 8.8) last. Each line between nodes is a message from one to another, drawn one under another in the order they are written.
+
+Once a sequence diagram is arranged by hand, a writer writes what the layout drew (section 12):
+
+- Each message becomes a line between two free points.
+- Each participant's lifeline is written as a line of its own.
+
+```board
+layout sequence
+actor user "Person"
+rect app "App"
+user -> app "Signs in"
+app -> user "Sends a code" dashed
+```
+
+### 15.5 Other kinds
+
+The kinds of section 7.2.
+
+## 16. Conformance
+
+There are three levels:
+
+1. **A core reader** reads every line as this specification says, including the other spellings, chains, and what isn't read (sections 4 to 14). It needn't know the extensions' meaning, but it keeps their lines: an `ink` or `mindmap` line is a node of a kind it doesn't know.
+2. **A core renderer** is a core reader that draws the core kinds, lines between nodes with their heads, routes, labels and dashes, the colors, and places what a board leaves out.
+3. **A full implementation** also covers every extension in section 15.
+
+The [`tests/read`](tests/read) folder has a board for each topic of this specification, and the answer a reader gives for it. See [`tests/README.md`](tests/README.md).
+
+## Appendix A. Grammar
+
+This grammar is informative. Sections 4 to 10 decide. `SP` is white space, `WORD` a word that isn't quoted, `QUOTED` a quoted word.
+
+```
+board      = *(line EOL) [line]
+line       = blank / comment / edge / group / layout / node
+comment    = *SP ("#" / "%%" / "//") *any
+
+node       = kind SP name [SP point] [SP size] [SP QUOTED] *(SP option)
+kind       = 1*(letter / digit / "-" / "_")
+name       = 1*(letter / digit / "-" / "_")
+point      = number "," number
+size       = number "x" number
+option     = flag / key "=" (WORD / QUOTED)
+
+edge       = end SP arrow SP end *(SP arrow SP end) [SP label] *(SP option)
+end        = point / name ["/" digits] ["." side ["@" number]]
+side       = "top" / "right" / "bottom" / "left"
+arrow      = "->" / "<-" / "<->" / "--"
+           / "-->" / "<--" / "<-->" / "---"
+           / "-.->" / "<-.-" / "<-.->" / "-.-"
+           / arrow "|" text "|"
+label      = QUOTED / ":" *any / "label=" (WORD / QUOTED)
+
+group      = "group" SP name [SP] ":" *(SP name)
+layout     = "layout" [SP direction] / "direction" SP direction
+direction  = "down" / "right" / "up" / "left" / "sequence"
+           / "TD" / "TB" / "LR" / "BT" / "RL" / "vertical" / "horizontal"
+number     = ["-"] 1*digit ["." 1*digit]
+```
+
+## Appendix B. Color values
+
+These are handy.md's values. In each cell, the first is the light appearance and the second the dark.
+
+- **The page:** `#fffdf8` and `#000000`.
+- **The ink:** `#1c1917` and `#efebe3`.
+- **A line between nodes with no color:** `#898683` and `#7c7a76`.
+
+| Name | Fill | Text on it | Outline | Line |
+|---|---|---|---|---|
+| `card` | `#ffffff` `#14120f` | `#1c1917` `#efebe3` | `#373432` `#d2cfc8` | `#898683` `#7c7a76` |
+| `gray-soft` | `#efede8` `#111010` | `#1c1917` `#efebe3` | `#b6b4b0` `#4c4b49` | `#898683` `#7c7a76` |
+| `gray-mid` | `#bbb9b5` `#484744` | `#1c1917` `#ffffff` | — | `#898683` `#7c7a76` |
+| `gray` | `#767470` `#6c6a66` | `#ffffff` `#ffffff` | — | `#767470` `#6c6a66` |
+| `text` | `#1c1917` `#efebe3` | `#fffdf8` `#000000` | — | `#1c1917` `#efebe3` |
+| `purple-soft` | `#f2edf7` `#100e19` | `#1c1917` `#efebe3` | `#7a5af0` `#9e8cfc` | `#7a5af0` `#9e8cfc` |
+| `blue-soft` | `#eaeff6` `#09101a` | `#1c1917` `#efebe3` | `#2b6fe0` `#5b9bff` | `#2b6fe0` `#5b9bff` |
+| `indigo-soft` | `#ededf5` `#0e0f1a` | `#1c1917` `#efebe3` | `#4f5bd5` `#8b93ff` | `#4f5bd5` `#8b93ff` |
+| `green-soft` | `#eaf3e9` `#08140e` | `#1c1917` `#efebe3` | `#2b9a66` `#4cc38a` | `#2b9a66` `#4cc38a` |
+| `yellow-soft` | `#fff4da` `#2c220b` | `#8f5a00` `#ffc94d` | `#af882f` `#f5bc3f` | `#af882f` `#f5bc3f` |
+| `orange-soft` | `#fdeee2` `#1a0e06` | `#1c1917` `#efebe3` | `#de651f` `#ff8b3e` | `#ea6a1f` `#ff8b3e` |
+| `red-soft` | `#fcebe7` `#1a0a0b` | `#1c1917` `#efebe3` | `#e0464e` `#ff6369` | `#e0464e` `#ff6369` |
+| `purple` | `#7a5af0` `#9e8cfc` | `#ffffff` `#1c1917` | — | `#7a5af0` `#9e8cfc` |
+| `blue` | `#2b6fe0` `#5b9bff` | `#ffffff` `#1c1917` | — | `#2b6fe0` `#5b9bff` |
+| `indigo` | `#4f5bd5` `#8b93ff` | `#ffffff` `#1c1917` | — | `#4f5bd5` `#8b93ff` |
+| `green` | `#288459` `#4cc38a` | `#ffffff` `#1c1917` | — | `#2b9a66` `#4cc38a` |
+| `yellow` | `#ffc53d` `#f5bc3f` | `#1c1917` `#1c1917` | `#af882f` `#f5bc3f` | `#af882f` `#f5bc3f` |
+| `orange` | `#bd581f` `#ff8b3e` | `#ffffff` `#1c1917` | — | `#ea6a1f` `#ff8b3e` |
+| `red` | `#c94048` `#ff6369` | `#ffffff` `#1c1917` | — | `#e0464e` `#ff6369` |
+| `mint` | `#cdf7cc` `#cdf7cc` | ink | — | — |
+| `cyan` | `#c9e8ef` `#c9e8ef` | ink | — | — |
+| `pink` | `#f1c5e7` `#f1c5e7` | ink | — | — |
+
+— means none: a strong fill has no outline. `mint`, `cyan` and `pink` are only fills.
+
+Sticky notes, whose text is the ink in both appearances:
+
+| Name | Note light | Note dark |
+|---|---|---|
+| `yellow` | `#fef1ce` | `#eacc7c` |
+| `orange` | `#f5d1a7` | `#f5d1a7` |
+| `green` | `#dff5e5` | `#9ad9a0` |
+| `mint` | `#cdf7cc` | `#cdf7cc` |
+| `cyan` | `#c9e8ef` | `#c9e8ef` |
+| `blue` | `#d6dcf3` | `#99aae3` |
+| `purple` | `#d3ccee` | `#c9bcfe` |
+| `pink` | `#f1c5e7` | `#f1c5e7` |
+| `red` | `#f6c8c8` | `#f6c8c8` |

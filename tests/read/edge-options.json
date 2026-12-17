@@ -1,0 +1,156 @@
+{
+  "items": [
+    {
+      "line": 1,
+      "node": {
+        "at": [
+          0,
+          0
+        ],
+        "kind": "rect",
+        "name": "a",
+        "size": [
+          80,
+          40
+        ]
+      },
+      "written": "rect a 0,0 80x40"
+    },
+    {
+      "line": 2,
+      "node": {
+        "at": [
+          200,
+          0
+        ],
+        "kind": "rect",
+        "name": "b",
+        "size": [
+          80,
+          40
+        ]
+      },
+      "written": "rect b 200,0 80x40"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 3,
+      "written": "a -> b"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "sharp",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 4,
+      "written": "a -> b sharp"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "straight",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 5,
+      "written": "a -> b straight"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "curve",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 6,
+      "written": "a -> b curve"
+    },
+    {
+      "edge": {
+        "color": "blue",
+        "dash": "dashed",
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "label": "label",
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        },
+        "width": 3
+      },
+      "line": 7,
+      "written": "a -> b \"label\" color=blue dashed width=3"
+    },
+    {
+      "edge": {
+        "dash": "dotted",
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 8,
+      "written": "a -> b dotted"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        },
+        "via": [
+          [
+            100,
+            100
+          ],
+          [
+            150,
+            100
+          ]
+        ]
+      },
+      "line": 9,
+      "written": "a -> b via=100,100 via=150,100"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "items": [
+    {
+      "line": 1,
+      "node": {
+        "align": "left",
+        "color": "text",
+        "fill": "blue-soft",
+        "fontSize": 18,
+        "kind": "rect",
+        "name": "a",
+        "stroke": "blue",
+        "text": "A",
+        "valign": "top"
+      },
+      "written": "rect a \"A\" fill=blue-soft stroke=blue color=text size=18 align=left valign=top"
+    },
+    {
+      "line": 2,
+      "node": {
+        "bold": true,
+        "dash": "dashed",
+        "italic": true,
+        "kind": "rect",
+        "name": "b",
+        "strike": true,
+        "text": "B",
+        "underline": true,
+        "width": 2
+      },
+      "written": "rect b \"B\" dashed width=2 bold italic underline strike"
+    },
+    {
+      "line": 3,
+      "node": {
+        "dash": "dotted",
+        "flip": "h",
+        "kind": "rect",
+        "locked": true,
+        "name": "c",
+        "text": "C"
+      },
+      "written": "rect c \"C\" dotted flip=h locked"
+    },
+    {
+      "line": 4,
+      "node": {
+        "flip": "hv",
+        "kind": "triangle",
+        "name": "d",
+        "text": "D"
+      },
+      "written": "triangle d \"D\" flip=hv"
+    },
+    {
+      "line": 5,
+      "node": {
+        "fill": "#a1b2c3",
+        "kind": "rect",
+        "name": "e",
+        "stroke": "none",
+        "text": "E"
+      },
+      "written": "rect e \"E\" fill=#a1b2c3 stroke=none"
+    },
+    {
+      "line": 6,
+      "node": {
+        "fill": "#ff8800",
+        "kind": "rect",
+        "name": "f",
+        "text": "F"
+      },
+      "written": "rect f \"F\" fill=#ff8800"
+    },
+    {
+      "line": 7,
+      "node": {
+        "color": "red",
+        "fill": "#ff0000",
+        "kind": "rect",
+        "name": "g",
+        "text": "G"
+      },
+      "written": "rect g \"G\" fill=#ff0000 color=red"
+    }
+  ]
+}

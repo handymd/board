@@ -1,0 +1,167 @@
+{
+  "items": [
+    {
+      "line": 1,
+      "node": {
+        "kind": "text",
+        "name": "a",
+        "text": "A text box"
+      },
+      "written": "text a \"A text box\""
+    },
+    {
+      "line": 2,
+      "node": {
+        "fill": "pink",
+        "kind": "note",
+        "name": "b",
+        "text": "A sticky note"
+      },
+      "written": "note b \"A sticky note\" fill=pink"
+    },
+    {
+      "line": 3,
+      "node": {
+        "kind": "rect",
+        "name": "c",
+        "text": "c"
+      },
+      "written": "rect c \"c\""
+    },
+    {
+      "line": 4,
+      "node": {
+        "kind": "round-rect",
+        "name": "d",
+        "text": "d"
+      },
+      "written": "round-rect d \"d\""
+    },
+    {
+      "line": 5,
+      "node": {
+        "kind": "round-rect-2",
+        "name": "e",
+        "text": "e"
+      },
+      "written": "round-rect-2 e \"e\""
+    },
+    {
+      "line": 6,
+      "node": {
+        "kind": "ellipse",
+        "name": "f",
+        "text": "f"
+      },
+      "written": "ellipse f \"f\""
+    },
+    {
+      "line": 7,
+      "node": {
+        "kind": "diamond",
+        "name": "g",
+        "text": "g"
+      },
+      "written": "diamond g \"g\""
+    },
+    {
+      "line": 8,
+      "node": {
+        "kind": "parallelogram",
+        "name": "h",
+        "text": "h"
+      },
+      "written": "parallelogram h \"h\""
+    },
+    {
+      "line": 9,
+      "node": {
+        "kind": "trapezoid",
+        "name": "i",
+        "text": "i"
+      },
+      "written": "trapezoid i \"i\""
+    },
+    {
+      "line": 10,
+      "node": {
+        "kind": "hexagon",
+        "name": "j",
+        "text": "j"
+      },
+      "written": "hexagon j \"j\""
+    },
+    {
+      "line": 11,
+      "node": {
+        "kind": "triangle",
+        "name": "k",
+        "text": "k"
+      },
+      "written": "triangle k \"k\""
+    },
+    {
+      "line": 12,
+      "node": {
+        "kind": "cylinder",
+        "name": "l",
+        "text": "l"
+      },
+      "written": "cylinder l \"l\""
+    },
+    {
+      "line": 13,
+      "node": {
+        "kind": "queue",
+        "name": "m",
+        "text": "m"
+      },
+      "written": "queue m \"m\""
+    },
+    {
+      "line": 14,
+      "node": {
+        "kind": "document-shape",
+        "name": "n",
+        "text": "n"
+      },
+      "written": "document-shape n \"n\""
+    },
+    {
+      "line": 15,
+      "node": {
+        "kind": "cloud",
+        "name": "o",
+        "text": "o"
+      },
+      "written": "cloud o \"o\""
+    },
+    {
+      "line": 16,
+      "node": {
+        "kind": "actor",
+        "name": "p",
+        "text": "p"
+      },
+      "written": "actor p \"p\""
+    },
+    {
+      "line": 17,
+      "node": {
+        "kind": "star",
+        "name": "q",
+        "text": "q"
+      },
+      "written": "star q \"q\""
+    },
+    {
+      "line": 18,
+      "node": {
+        "kind": "cube",
+        "name": "r",
+        "text": "r"
+      },
+      "written": "cube r \"r\""
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# a comment
+
+%% a comment, as Mermaid writes one
+// a comment, as many languages write one
+   # indented, still a comment
+rect a "A"
