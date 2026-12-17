@@ -1,0 +1,15 @@
+cloud web "Customers"
+round-rect api "API"
+round-rect orders "Orders"
+round-rect catalog "Catalog"
+cylinder odb "Orders DB"
+cylinder cdb "Catalog DB"
+hexagon queue "Events" fill=yellow-soft
+round-rect mail "Email"
+web -> api "HTTPS"
+api -> orders
+api -> catalog
+orders -> odb
+catalog -> cdb
+orders -> queue "order placed"
+queue -> mail

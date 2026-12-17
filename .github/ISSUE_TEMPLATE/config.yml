@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A problem with the handy.md app
+    url: https://github.com/handymd/handy.md/issues
+    about: Problems with the app and ideas for it go to the app's own repository.

@@ -1,0 +1,10 @@
+capsule start "Feedback arrives"
+diamond ok "Can we reproduce it?"
+round-rect fix "Fix it"
+round-rect ask "Ask for details"
+capsule ship "Ship it" fill=yellow-soft
+start -> ok
+ok -> fix "yes" color=yellow
+ok -> ask "no"
+ask -> ok
+fix -> ship color=yellow

@@ -1,0 +1,13 @@
+name: An implementation
+description: Tell us about a tool that reads, writes or draws boards
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: What it does, and what was unclear in the format

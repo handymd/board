@@ -1,0 +1,10 @@
+layout sequence
+actor User
+rect App
+rect Server
+User -> App "Enter email"
+App -> Server "Ask for a code"
+Server -> User "Email the code" dashed
+User -> App "Enter the code"
+App -> Server "Check the code"
+Server -> App "Session" dashed

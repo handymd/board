@@ -1,0 +1,20 @@
+name: The format
+description: Ask about the format, or suggest a change to it
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like to say or ask?
+      description: English or Chinese. 中文也可以。
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: An example board
+      description: The text of a board that shows what you mean. Leave out anything private; issues are public.
+      render: text
+  - type: textarea
+    id: expected
+    attributes:
+      label: How should it be read or drawn?
