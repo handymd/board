@@ -91,7 +91,7 @@ If you know Mermaid, see [its kinds of diagram, one by one](mermaid.md).
 | [User journey](cards-and-charts.md#user-journey) | A `grid` with a row for what is done, thought and felt. | Rows and columns |
 | [Key numbers](cards-and-charts.md#key-numbers) | A `row` of cards. | Rows and columns |
 | [Steps](cards-and-charts.md#steps) | Each step is a `column`, and one chain joins the numbers. | Rows and columns |
-| [Timeline](cards-and-charts.md#timeline) | A `grid` with the years in the middle row. | Rows and columns |
+| [Timeline](cards-and-charts.md#timeline) | A `grid` with the years in the middle row. | Places |
 | [Milestones](cards-and-charts.md#milestones) | Written as one chain. | Lines |
 | [Bar chart](cards-and-charts.md#bar-chart) | A `row` of `column`s, set on one line by `valign=bottom`. A bar is a rectangle with a size. | Rows and columns |
 | [Parts of a whole](cards-and-charts.md#parts-of-a-whole) | A `row` with `gap=0`, and widths that stand for hours. | Rows and columns |

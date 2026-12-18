@@ -237,69 +237,38 @@ calc -> model "result"
 <picture><source media="(prefers-color-scheme: dark)" srcset="moving-dark.png"><img src="moving-light.png" width="560" alt="A large flow chart of moving house, from the first idea to the housewarming."></picture>
 
 <details>
-<summary>The text of <code>moving.board</code>, 60 lines</summary>
+<summary>The text of <code>moving.board</code>, 29 lines</summary>
 
 ```
 # Moving house, from the first idea to the party.
 capsule idea "We need another room"
-box budget "Work out the budget"
 diamond buy "Rent or buy?"
 box bank "Talk to the bank"
 box ads "Watch the ads"
-box visit "Visit flats every Saturday"
-diamond like "Do we both like it?"
+box visit "Visit flats"
+diamond like "Do we like it?"
 box sign "Sign the lease" fill=yellow-soft
-document lease "Lease"
 box notice "Give notice"
-box sort "Sort the cellar"
-box sell "Sell the old sofa"
-box boxes "Collect boxes"
+box net "Order internet"
+box friends "Ask friends"
 box pack "Pack, books first"
-box van "Book the van"
-box friends "Ask friends to help"
-box address "Change our address"
-box net "Order internet" fill=red-soft
-box paint "Paint Mia's room" fill=green-soft
-box keys "Get the keys"
 box day "Moving day" fill=yellow-soft
 box clean "Clean the old flat"
-box back "Hand back the keys"
-box deposit "Get the deposit back"
-box bed "Put up the beds first"
-box lamp "Hang the lamps"
-capsule party "Housewarming" fill=green
+box bed "Put up the beds"
+capsule party "Housewarming"
 
-idea -> budget -> buy
+idea -> buy
 buy -> bank "buy"
 buy -> ads "rent"
 bank -> visit
 ads -> visit -> like
 like -> visit "no"
 like -> sign "yes"
-sign -> lease dashed
-sign -> notice
-sign -> net "weeks ahead!" color=red
-sign -> van
-sign -> keys
-notice -> sort
-sort -> sell
-sort -> boxes
-boxes -> pack
-van -> friends
-sign -> address
-address -> Post
-address -> School
-address -> Doctor
-keys -> paint
-paint -> day
-pack -> day
-friends -> day
-day -> bed
-day -> clean
-clean -> back -> deposit
-bed -> lamp
-lamp -> party
-deposit -> party
+sign -> notice -> pack -> day
+sign -> net -> day
+sign -> friends -> day
+day -> clean -> party
+day -> bed -> party
 ```
 
 </details>

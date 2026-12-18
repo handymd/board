@@ -154,6 +154,8 @@ note d "A sticky note" fill=pink
 3. **The position**, `x,y`, optional: the top left corner of the node's box.
 4. **The size**, `WxH`, optional: the box's width and height. Both MUST be greater than 0.
 5. **The text**, optional: one quoted word. It may hold several lines (`\n`).
+   A line of only three or more dashes (`─`, `━`, `—` or `-`), as between a
+   class's name and its members, may be drawn as a rule across the shape.
 6. **Options**, in any order (section 6.3).
 
 The position and the size can each be left out:
@@ -236,7 +238,7 @@ A renderer MUST draw these, each as the shape its name says:
 | `hexagon` | `card` | a hexagon |
 | `triangle` | `card` | a triangle, pointing up |
 | `cylinder` | `gray-soft` | a cylinder: a database |
-| `queue` | `gray-soft` | a cylinder on its side: a queue |
+| `queue` | `gray-soft` | messages one behind another: a queue |
 | `document` | `card` | a page with a wavy bottom edge |
 | `cloud` | `gray-soft` | a cloud: something outside |
 | `actor` | `gray-soft` | a person |
@@ -257,7 +259,7 @@ These 45 kinds are an extension (section 15). A renderer that doesn't draw one M
 | `forward-arrow`, `backward-arrow`, `double-arrow` | a thick arrow to the right, to the left, and both ways |
 | `bubble`, `rect-bubble` | a speech bubble: an ellipse, and a rectangle |
 | `pie`, `ring-sector` | a circle, and a ring, without its top right quarter; no text |
-| `cube` | a box seen from above and the right |
+| `cube` | a box with its top and its right side showing |
 | `collection` | a card with another behind it |
 | `brace`, `brace-reverse` | a brace (`}`) at the left of the text, and one (`{`) at its right; fill `none` |
 | **Flowcharts** | |

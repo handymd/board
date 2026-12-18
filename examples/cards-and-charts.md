@@ -180,22 +180,17 @@ A `grid` with the years in the middle row.
 [`company.board`](company.board)
 
 ```
-grid t 7: e1 . e3 . e5 . e7 y1 y2 y3 y4 y5 y6 y7 . e2 . e4 . e6 .
-circle y1 "2015" size=12
-circle y2 "2017" size=12
-circle y3 "2018" size=12
-circle y4 "2020" size=12
-circle y5 "2022" size=12
-circle y6 "2024" size=12
-circle y7 "2025" size=12 fill=yellow-soft
-text e1 "Three people\nin a garage" align=center
-text e2 "First 100\ncustomers" align=center
-text e3 "An office" align=center
-text e4 "On phones" align=center
-text e5 "Berlin" align=center
-text e6 "50,000\npeople" align=center
-text e7 "First profit" align=center
-y1 -- y2 -- y3 -- y4 -- y5 -- y6 -- y7
+circle y1 30,0 72x72 "2015"
+circle y2 170,0 72x72 "2017"
+circle y3 310,0 72x72 "2020"
+circle y4 450,0 72x72 "2022"
+circle y5 590,0 72x72 "2025" fill=yellow-soft
+text e1 0,86 132x44 "Three people\nin a garage" align=center
+text e2 140,86 132x44 "First 100\ncustomers" align=center
+text e3 280,86 132x44 "The app goes\non phones" align=center
+text e4 420,86 132x44 "An office\nin Berlin" align=center
+text e5 560,86 132x44 "First\nprofit" align=center
+y1 -- y2 -- y3 -- y4 -- y5
 ```
 
 ## Milestones
@@ -388,23 +383,17 @@ A triangle above the water, a trapezoid below.
 [`iceberg.board`](iceberg.board)
 
 ```
-20,170 -- 660,170 dotted color=blue width=2
-triangle tip 250,40 180x130 " " fill=gray-soft
-trapezoid deep 170,170 340x230 " " fill=blue-soft
-350,54 -- 466,54 dotted color=gray
-378,94 -- 466,94 dotted color=gray
-406,134 -- 466,134 dotted color=gray
-text s0 470,12 190x21 "Above the water" bold
-text s1 470,44 190x21 "Smooth launch day"
-text s2 470,84 190x21 "Five-star reviews"
-text s3 470,124 190x21 "A clean, simple app"
-text lb 520,180 140x21 "Below the water" bold
-round-rect h1 205,190 120x34 "Late nights"
-round-rect h2 345,190 120x34 "Rewrites"
-round-rect h3 205,238 120x34 "Bug backlog"
-round-rect h4 345,238 120x34 "Tech debt"
-round-rect h5 222,286 120x34 "Lost options"
-round-rect h6 348,286 120x34 "Burnout"
+0,170 -- 720,170 dotted color=blue width=2
+triangle tip 210,30 180x140 " " fill=gray-soft
+trapezoid deep 130,170 340x220 " " fill=blue-soft
+text a 500,40 220x24 "What people see" bold
+text s1 500,74 220x22 "A smooth launch day"
+text s2 500,104 220x22 "Five-star reviews"
+text b 500,200 200x24 "What it took" bold
+text d1 180,200 240x24 "Late nights" align=center
+text d2 180,242 240x24 "Two rewrites" align=center
+text d3 180,284 240x24 "A long list of bugs" align=center
+text d4 180,326 240x24 "Ideas thrown away" align=center
 ```
 
 ## Cycle
@@ -467,11 +456,19 @@ Four rectangles and an ellipse on top.
 [`kinds-of-problem.board`](kinds-of-problem.board)
 
 ```
-rect complex 0,0 300x170 "Complex\nTry, watch, respond" fill=blue-soft valign=top
-rect hard 310,0 300x170 "Complicated\nWatch, analyse, respond" fill=green-soft valign=top
-rect chaos 0,180 300x170 "Chaotic\nAct, watch, respond" fill=red-soft valign=bottom
-rect clear 310,180 300x170 "Clear\nWatch, sort, respond" fill=yellow-soft valign=bottom
-ellipse centre 225,125 160x100 "Don't know yet"
+rect complex 0,0 280x170 " " fill=gray-soft
+rect hard 290,0 280x170 " " fill=gray-soft
+rect chaos 0,180 280x170 " " fill=gray-soft
+rect clear 290,180 280x170 " " fill=gray-soft
+text a1 20,36 240x26 "Complex" align=center bold
+text a2 20,64 240x24 "Try, watch, respond" align=center
+text b1 310,36 240x26 "Complicated" align=center bold
+text b2 310,64 240x24 "Watch, analyse, respond" align=center
+text c1 20,262 240x26 "Chaotic" align=center bold
+text c2 20,290 240x24 "Act, watch, respond" align=center
+text d1 310,262 240x26 "Clear" align=center bold
+text d2 310,290 240x24 "Watch, sort, respond" align=center
+ellipse centre 205,130 160x90 "Don't know yet" fill=yellow-soft
 ```
 
 ## Value chain map

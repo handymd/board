@@ -30,7 +30,7 @@ handy.md turns a flowchart, a sequence diagram, a state diagram and a mindmap wr
 | JSON and YAML | [Folders and files](mind-maps.md#folders-and-files) | A list | Only as a mind map you write: a board doesn't read data |
 | Ishikawa (fishbone) | [Fishbone](engineering.md#fishbone) | Places | Everything needs a place |
 | Kanban | [Kanban](cards-and-charts.md#kanban) | Rows and columns |  |
-| Timeline | [Timeline](cards-and-charts.md#timeline) | Rows and columns |  |
+| Timeline | [Timeline](cards-and-charts.md#timeline) | Places |  |
 | User journey | [User journey](cards-and-charts.md#user-journey) | Rows and columns | A color in place of a score |
 | Gantt | [Gantt chart](engineering.md#gantt-chart) | Places | Bars need places, and nothing knows about dates |
 | Quadrant chart | [Quadrants](cards-and-charts.md#quadrants) | Places | Items need places |

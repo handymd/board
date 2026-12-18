@@ -65,19 +65,20 @@ The way back runs under the row, so each part has a place.
 [`thermostat.board`](thermostat.board)
 
 ```
-text want 0,50 100x40 "Set to 21 °C" align=center
-circle sum 140,50 40x40 "Σ"
-rect ctl 230,40 110x60 "Thermostat"
-rect heat 390,40 110x60 "Heater"
-ellipse room 550,35 110x70 "Room"
-rect sensor 390,150 110x50 "Thermometer"
+text want 0,38 88x24 "Set to 21 °C" align=center
+circle sum 124,30 40x40 "Σ"
+rect ctl 246,22 104x56 "Thermostat" fill=yellow-soft
+rect heat 390,22 90x56 "Heater"
+ellipse room 520,16 100x68 "Room"
+rect sensor 300,130 110x46 "Thermometer"
 want -> sum
 sum -> ctl "error"
 ctl -> heat
 heat -> room
 room.bottom -> sensor.right
 sensor.left -> sum.bottom
-text minus 125,96 20x24 "−" align=center
+text plus 102,22 20x24 "+" align=center
+text minus 150,76 20x24 "−" align=center
 ```
 
 ## Fault tree
@@ -120,32 +121,32 @@ Slanted lines between points, and a place for each text.
 <summary>The text of <code>late.board</code>, 26 lines</summary>
 
 ```
-rect c1 40,20 130x56 "Carriers" bold
-rect c2 200,20 130x56 "Warehouse" bold
-rect c3 360,20 130x56 "Address data" bold
-rect c4 40,324 130x56 "Weather" bold
-rect c5 200,324 130x56 "Planning" bold
-rect c6 360,324 130x56 "Vehicles" bold
-rect head 520,165 140x70 "Late\ndeliveries" bold fill=yellow-soft
-40,200 -> 520,200 width=3
-105,76 -- 165,200
-265,76 -- 325,200
-425,76 -- 485,200
-105,324 -- 165,200
-265,324 -- 325,200
-425,324 -- 485,200
-text a1 128,96 150x21 "Strikes at hubs"
-text a2 150,140 150x21 "Missed pickups"
-text b1 288,96 150x21 "Picking errors"
-text b2 310,140 150x21 "Short staffing"
-text c1a 448,96 150x21 "Wrong addresses"
-text c2a 470,140 150x21 "Missing phone no."
-text d1 130,280 150x21 "Storm closures"
-text d2 152,236 150x21 "Flooded roads"
-text e1 290,280 150x21 "Late cutoff times"
-text e2 312,236 150x21 "No buffer time"
-text f1 450,280 150x21 "Van breakdowns"
-text f2 472,236 150x21 "Fuel shortages"
+rect c1 8,0 104x40 "Carriers"
+rect c2 178,0 104x40 "Warehouse"
+rect c3 348,0 104x40 "Addresses"
+rect c4 8,312 104x40 "Weather"
+rect c5 178,312 104x40 "Planning"
+rect c6 348,312 104x40 "Vehicles"
+rect head 530,140 110x72 "Late\ndeliveries" fill=yellow-soft bold
+8,176 -> 530,176 width=3
+60,40 -- 120,176 color=gray
+230,40 -- 290,176 color=gray
+400,40 -- 460,176 color=gray
+60,312 -- 120,176 color=gray
+230,312 -- 290,176 color=gray
+400,312 -- 460,176 color=gray
+text c1a 88,74 120x22 "Strikes at hubs"
+text c1b 108,120 120x22 "Missed pickups"
+text c2a 258,74 120x22 "Picking errors"
+text c2b 278,120 120x22 "Short staffing"
+text c3a 428,74 120x22 "Wrong street"
+text c3b 448,120 120x22 "No phone"
+text c4a 88,256 120x22 "Storm closures"
+text c4b 108,210 120x22 "Flooded roads"
+text c5a 258,256 120x22 "Late cutoffs"
+text c5b 278,210 120x22 "No buffer"
+text c6a 428,256 120x22 "Breakdowns"
+text c6b 448,210 120x22 "No fuel"
 ```
 
 </details>

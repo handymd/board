@@ -1,22 +1,19 @@
-rect cloud 160,20 390x440 "Cloud" valign=top align=left dashed stroke=blue
-rect front 175,60 360x120 "Frontend" valign=top align=left dashed stroke=gray
-rect back 175,220 360x220 "Backend" valign=top align=left dashed stroke=gray
-actor browser 35,90 64x76 "Browser"
-actor phone 35,240 64x76 "Phone"
-round-rect web 190,100 100x56 "Web\nserver"
-round-rect cdn 310,100 100x56 "CDN"
-round-rect api 190,250 100x56 "API"
-round-rect queue 310,250 100x56 "Queue"
-round-rect worker 430,250 100x56 "Worker"
-cylinder cache 190,350 100x60 "Cache"
-cylinder db 430,350 100x60 "Database"
-cloud pay 560,240 130x76 "Payment\nservice"
+rect front 136,0 350x116 "Frontend" valign=top align=left dashed stroke=gray
+rect back 136,160 350x220 "Backend" valign=top align=left dashed stroke=gray
+actor browser 0,34 70x68 "Browser"
+actor phone 0,200 70x68 "Phone"
+round-rect web 156,40 104x56 "Web server"
+round-rect cdn 362,40 104x56 "CDN"
+round-rect api 156,206 104x56 "API" fill=yellow-soft
+round-rect worker 362,206 104x56 "Worker"
+cylinder cache 156,306 104x54 "Cache"
+cylinder db 362,306 104x54 "Database"
+cloud pay 546,178 124x80 "Payments"
 browser.right -> web.left "HTTPS"
 phone.right -> api.left "REST"
-web.right -> cdn.left
+web.right -> cdn.left "pictures"
 web.bottom -> api.top "calls"
-api.right -> queue.left
-queue.right -> worker.left
-api.bottom -> cache.top "reads"
-worker.bottom -> db.top "writes"
+api.right -> worker.left "queue"
+api.bottom -> cache.top
+worker.bottom -> db.top
 worker.right -> pay.left "bill"

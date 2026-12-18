@@ -1,8 +1,8 @@
 # Arranged by hand: every node says where it is and how large.
 note idea 0,0 150x150 "Feedback:\ncan't find search" fill=yellow
-round-rect top 230,10 150x56 "Search on top" stroke=blue
-round-rect list 230,90 150x56 "Note list" stroke=blue
-ellipse home 450,38 160x80 "New home" fill=orange
+round-rect top 230,10 150x56 "Search on top"
+round-rect list 230,90 150x56 "Note list"
+ellipse home 450,38 160x80 "New home" fill=yellow-soft
 idea -> top
 idea -> list
 top -> home
