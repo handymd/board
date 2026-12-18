@@ -49,6 +49,8 @@ A **node** has:
 - `text`: what the node shows. For a node with no position and no text, that is its name. Absent when it shows nothing.
 - Its options, when they are set: `fill`, `stroke`, `color`, `fontSize`, `align`, `valign`, `dash`, `width`, `bold`, `italic`, `underline`, `strike`, `flip`, `locked`.
 - For `mindmap` only: `items`, the names its items have (section 15.1) and the number of the node each is on. Only for a reader that reads mind maps.
+- For `mindmap` also: `layout`, when it is not `right`, and `split`.
+- For `image` only: `src`, and `fit`, when it is not `contain`.
 - For `ink` only: `highlight`, `d`, `w`.
 - `extra`: the parts not read, as written.
 

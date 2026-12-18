@@ -1,0 +1,206 @@
+{
+  "items": [
+    {
+      "line": 2,
+      "node": {
+        "at": [
+          0,
+          0
+        ],
+        "kind": "mindmap",
+        "name": "a",
+        "text": "- Trip\n  - Tickets\n  - Hotel"
+      },
+      "written": "mindmap a 0,0 \"- Trip\\n  - Tickets\\n  - Hotel\""
+    },
+    {
+      "line": 3,
+      "node": {
+        "at": [
+          0,
+          200
+        ],
+        "kind": "mindmap",
+        "layout": "left",
+        "name": "b",
+        "text": "- Trip\n  - Tickets\n  - Hotel"
+      },
+      "written": "mindmap b 0,200 \"- Trip\\n  - Tickets\\n  - Hotel\" layout=left"
+    },
+    {
+      "line": 4,
+      "node": {
+        "at": [
+          0,
+          400
+        ],
+        "kind": "mindmap",
+        "layout": "both",
+        "name": "c",
+        "text": "- Trip\n  - Tickets\n  - Hotel"
+      },
+      "written": "mindmap c 0,400 \"- Trip\\n  - Tickets\\n  - Hotel\" layout=both"
+    },
+    {
+      "line": 5,
+      "node": {
+        "at": [
+          0,
+          600
+        ],
+        "fill": "blue",
+        "kind": "mindmap",
+        "layout": "both",
+        "name": "d",
+        "split": 1,
+        "text": "- Trip\n  - Tickets\n  - Hotel"
+      },
+      "written": "mindmap d 0,600 \"- Trip\\n  - Tickets\\n  - Hotel\" layout=both split=1 fill=blue"
+    },
+    {
+      "line": 6,
+      "node": {
+        "at": [
+          0,
+          800
+        ],
+        "kind": "mindmap",
+        "layout": "down",
+        "name": "e",
+        "text": "- Trip\n  - Tickets\n  - Hotel"
+      },
+      "written": "mindmap e 0,800 \"- Trip\\n  - Tickets\\n  - Hotel\" layout=down"
+    },
+    {
+      "line": 7,
+      "node": {
+        "kind": "mindmap",
+        "layout": "up",
+        "name": "f",
+        "text": "- Trip\n  - Tickets\n  - Hotel"
+      },
+      "written": "mindmap f \"- Trip\\n  - Tickets\\n  - Hotel\" layout=up"
+    },
+    {
+      "line": 8,
+      "node": {
+        "at": [
+          0,
+          1000
+        ],
+        "kind": "mindmap",
+        "layout": "both",
+        "name": "g",
+        "split": 0,
+        "text": "- Trip\n  - Tickets"
+      },
+      "written": "mindmap g 0,1000 \"- Trip\\n  - Tickets\" layout=both split=0"
+    },
+    {
+      "line": 9,
+      "node": {
+        "at": [
+          0,
+          1200
+        ],
+        "kind": "mindmap",
+        "layout": "both",
+        "name": "h",
+        "split": 40,
+        "text": "- Trip\n  - Tickets"
+      },
+      "written": "mindmap h 0,1200 \"- Trip\\n  - Tickets\" layout=both split=40"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "d",
+          "part": 1,
+          "side": "left"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "a",
+          "part": 2
+        }
+      },
+      "line": 10,
+      "written": "d/1.left -> a/2"
+    },
+    {
+      "ignored": 1,
+      "line": 13,
+      "node": {
+        "at": [
+          0,
+          1400
+        ],
+        "extra": "layout=round",
+        "kind": "mindmap",
+        "name": "i",
+        "text": "- Trip"
+      },
+      "written": "mindmap i 0,1400 \"- Trip\" layout=round"
+    },
+    {
+      "ignored": 1,
+      "line": 14,
+      "node": {
+        "at": [
+          0,
+          1600
+        ],
+        "extra": "split=-1",
+        "kind": "mindmap",
+        "layout": "both",
+        "name": "j",
+        "text": "- Trip"
+      },
+      "written": "mindmap j 0,1600 \"- Trip\" layout=both split=-1"
+    },
+    {
+      "ignored": 1,
+      "line": 15,
+      "node": {
+        "at": [
+          0,
+          1800
+        ],
+        "extra": "split=2",
+        "kind": "mindmap",
+        "name": "k",
+        "text": "- Trip"
+      },
+      "written": "mindmap k 0,1800 \"- Trip\" split=2"
+    },
+    {
+      "ignored": 1,
+      "line": 16,
+      "node": {
+        "at": [
+          0,
+          2000
+        ],
+        "extra": "split=2",
+        "kind": "mindmap",
+        "layout": "down",
+        "name": "l",
+        "text": "- Trip"
+      },
+      "written": "mindmap l 0,2000 \"- Trip\" layout=down split=2"
+    },
+    {
+      "ignored": 2,
+      "line": 17,
+      "node": {
+        "extra": "layout=down split=1",
+        "kind": "rect",
+        "name": "m",
+        "text": "m"
+      },
+      "written": "rect m \"m\" layout=down split=1"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # The Board format, version 1
 
-**Status:** draft of version 1, 2026-12-17. It describes what [handy.md](https://handy.md) reads and writes. Details can change until version 1 is published.
+**Status:** draft of version 1, 2026-12-19. It describes what [handy.md](https://handy.md) reads and writes. Details can change until version 1 is published.
 
 **Contents**
 
@@ -206,7 +206,7 @@ Alignment:
 
 - **`opacity=`** lets what lies behind show through: the overlap of two circles, or an area behind other nodes. Nodes are drawn in the order of their lines, so a later one lies over an earlier one.
   - The text stays as it is, to be read. A text with no `color=` SHOULD be one that reads on the faded fill: white on a strong blue, the ink on the same blue at 0.3.
-  - It has no effect on a mind map.
+  - It has no effect on a mind map. A picture is faded whole (section 15.5).
 - A value MAY be quoted: `fill="#ff0000"` is `fill=#ff0000`.
 - An option a reader doesn't know, or a value it can't use, is not an error. It is left out of the drawing, kept in the line and reported (section 13.2).
 
@@ -667,7 +667,9 @@ A line that can be read, but holds something the reader doesn't know or can't us
 | A value it can't use (`align=middle`, `size=0`, `fill=#12`) | the default |
 | A color name no color has (`fill=lightblue`) | the default color |
 | A second text, or a text after an option | the first text |
-| An option of `ink` on a shape (`d=`, `w=`, `highlight`), or a shape's option on `ink` | the node without it |
+| An option of another kind: of `ink` (`d=`, `w=`, `highlight`), `mindmap` (`layout=`, `split=`) or `image` (`src=`, `fit=`) on a shape, or a shape's option on `ink` | the node without it |
+| `split=` on a mind map without `layout=both` | the map without it |
+| No `src=` on an `image` | the picture's box, empty (section 15.5) |
 
 A reader SHOULD report each of these. It is not an error, and a renderer SHOULD NOT show it as one. It matters most to whoever wrote the line, such as a language model writing a board through a tool.
 
@@ -693,11 +695,12 @@ Line endings belong to the file that holds the board. A writer SHOULD keep the o
 The board's own form is:
 
 - **A node:** `kind name x,y WxH "text"`, then its options in this order:
-  1. `fill=`, `stroke=`, `color=`, `opacity=`, `size=`, `align=`, `valign=`
-  2. `dashed` or `dotted`, then `width=`
-  3. `bold`, `italic`, `underline`, `strike`
-  4. `flip=`, `locked`
-  5. the parts not read
+  1. a picture's `src=` and `fit=`, or a mind map's `layout=` and `split=`. `fit=contain` and `layout=right`, which are what no option says, are left out
+  2. `fill=`, `stroke=`, `color=`, `opacity=`, `size=`, `align=`, `valign=`
+  3. `dashed` or `dotted`, then `width=`
+  4. `bold`, `italic`, `underline`, `strike`
+  5. `flip=`, `locked`
+  6. the parts not read
 
   It omits:
   - the position and the size, while the board hasn't been arranged by hand and the line had none
@@ -791,7 +794,7 @@ A stroke drawn by hand is a node of kind `ink`. It MUST have a position and a si
 ### 15.3 Mind maps: `mindmap`
 
 ```
-mindmap name [x,y] "list"
+mindmap name [x,y] "list" [layout=WAY] [split=N] [option ...]
 ```
 
 ```board
@@ -803,7 +806,35 @@ A mind map's text is a Markdown list, one item a line, nested by indentation. An
 - **The root** is the list's one top-level item. If there are several, the root is empty and they are its children. A text that isn't a list is a root alone.
 - **The position** is the root's top left corner.
 - **The box** is where the map lays out, so it isn't written. A size, if written, isn't used, and isn't written back when the line changes.
-- How the map is laid out is the renderer's choice. handy.md lays it out as it lays out a ```` ```mindmap ```` block in a note.
+- **`layout=`** is the way the map grows from its root:
+
+  | Value | The branches are |
+  |---|---|
+  | `right` | to the right of the root, one under another. This is what a map without `layout=` does |
+  | `left` | to its left |
+  | `both` | on both sides of it |
+  | `down` | below it, side by side |
+  | `up` | above it |
+
+  The branches keep the order of the list: from top to bottom, or from left to right.
+- **`split=N`** says, with `layout=both`, how the branches are shared out: the first N are on the right, the rest on the left. N is a whole number, 0 or more; one past the last branch puts them all on the right. Without it the renderer shares them out, and SHOULD give the two sides about the same height.
+- The rest of how the map is laid out is the renderer's choice. handy.md lays it out as it lays out a ```` ```mindmap ```` block in a note.
+
+```board
+mindmap trip 400,200 "- Trip\n  - Tickets\n  - Hotel\n  - Food\n  - Walks" layout=both split=2
+```
+
+A writer that moves a branch from one side to the other, or adds or takes away one, writes `split=`, so that the other branches stay on their sides.
+
+A Markdown file can also have a mind map on its own, as a fenced code block whose info string starts with `mindmap`. Its content is the list, and `layout=` and `split=` can follow on the line of the fence:
+
+````markdown
+```mindmap layout=down
+- Trip
+  - Tickets
+  - Hotel
+```
+````
 
 ### 15.4 Sequence diagrams: `layout sequence`
 
@@ -822,7 +853,49 @@ user -> app "Signs in"
 app -> user "Sends a code" dashed
 ```
 
-### 15.5 Other kinds
+### 15.5 Pictures: `image`
+
+```
+image name [x,y] [WxH] ["text"] src=PATH [fit=FIT] [option ...]
+```
+
+```board
+image office 40,40 320x200 "The old office" src="assets/old office.png"
+image logo 400,40 120x120 src=assets/logo.svg opacity=0.4
+office -> logo
+```
+
+A picture from a file is a node of kind `image`. `picture` and `img` are read as `image`.
+
+- **`src=`** is where the file is, written as the address of a Markdown image is:
+  - a path from the folder of the file that holds the board, with `/` between its parts: `assets/office.png`
+  - an address on the web: `https://example.com/office.png`
+  - the file itself: `data:image/png;base64,…`
+
+  A path or an address with a space in it is quoted, or has `%20` for the space. A picture without `src=` is drawn as one whose file is missing, and reported (section 13.2).
+- **The formats** a renderer SHOULD draw are PNG, JPEG, GIF, WebP and SVG. Of a picture that moves it MAY draw the first frame alone. An SVG SHOULD be sharp at any zoom.
+- **What is transparent** in the file is transparent on the board: what lies behind shows through, or the node's own `fill=`.
+- **The size**, when the line gives none, is the picture's own: a pixel, or a unit of an SVG, is a board unit. A renderer MAY make a large one smaller, in its proportions. handy.md draws it at most 480 wide and high. The picture's own size is the size it is to be looked at, turned as a JPEG's EXIF data says.
+- **`fit=`** is how the picture is put in a box of other proportions:
+
+  | Value | Meaning |
+  |---|---|
+  | `contain` | all of it, as large as the box lets it be, in the middle (default) |
+  | `cover` | the box filled, in the picture's proportions, and what doesn't fit cut off evenly |
+  | `fill` | stretched to the box |
+- **`opacity=`** fades the picture, with its fill and its outline.
+- **`fill=`** is what shows behind the picture and **`stroke=`** an outline round the box, with `width=`, `dashed` and `dotted`. Without them it has neither.
+- **`flip=`** mirrors the picture.
+- **The text** says what is in the picture, for someone who can't see it, and for a program that reads the board as text. A renderer shows it only where it can't show the picture. A picture without a text doesn't show its name.
+- **A file that can't be shown** (missing, not loaded yet, or of a format the renderer doesn't know) is no error. The box is drawn with something that stands for a picture, and the text.
+- A renderer MAY leave pictures on the web unloaded until the person asks for them: loading one tells its server that the board is being read.
+- Other options of section 6.3 that say how a text looks have nothing to do here.
+
+A reader that leaves this extension out draws a `rect` of the picture's size with its text (section 7.4), so a writer SHOULD write both.
+
+An editor that takes a picture from the clipboard, or a file dropped on the board, SHOULD write it as a file beside the board and name it in `src=`, rather than as `data:`, which makes the text unreadable.
+
+### 15.6 Other kinds
 
 The kinds of section 7.2.
 
@@ -830,7 +903,7 @@ The kinds of section 7.2.
 
 There are three levels:
 
-1. **A core reader** reads every line as this specification says, including the other spellings, chains, and what isn't read (sections 4 to 14). It needn't know the extensions' meaning, but it keeps their lines: an `ink` or `mindmap` line is a node of a kind it doesn't know.
+1. **A core reader** reads every line as this specification says, including the other spellings, chains, and what isn't read (sections 4 to 14). It needn't know the extensions' meaning, but it keeps their lines: an `ink`, `mindmap` or `image` line is a node of a kind it doesn't know.
 2. **A core renderer** is a core reader that draws the core kinds, lines between nodes with their heads, routes, labels and dashes, the colors, and places what a board leaves out.
 3. **A full implementation** also covers every extension in section 15.
 
@@ -844,7 +917,7 @@ This section is informative, except for the names it keeps free.
 
 Version 1 is for diagrams. It leaves these out on purpose:
 
-- **Pictures.** A board is text, and a picture would have to be a file beside it.
+- **Part of a picture.** `fit=cover` cuts a picture to its box's proportions, evenly; which part of it shows can't be said (section 15.5).
 - **Frames and sections.** A `group` draws nothing: it says what moves together. A `row`, a `column` and a `grid` draw nothing either. A drawn area with a title can be a large node on an earlier line, under the others.
 - **Rotation.** A shape can be mirrored (`flip=`), not turned.
 - **Rich text.** The styles of section 6.3 are for all of a node's text. One word can't be bold on its own.
@@ -872,7 +945,7 @@ Version 1 gives these kinds and options no meaning. Other programs SHOULD NOT us
 
 | Left out | Could be added as | A reader of version 1 draws |
 |---|---|---|
-| Pictures | a kind `image`, with the file in `src=`: `image p 40,40 320x200 "The old office" src="assets/office.png"` | a rectangle of the picture's size, showing its text |
+| Part of a picture | an option `crop=x,y,w,h` on an `image`, in shares of the whole picture from 0 to 1 | the whole picture, as `fit=` says |
 | Frames | a kind `frame`, its text the title: `frame f 0,0 600x400 "Backend"`. What is in it says so with an option, `in=f` | a rectangle under what is on it, its title in the middle |
 | Rotation | an option `rotate=30`, in degrees, clockwise about the middle of the box, which is written as it is before it is turned | the shape upright |
 | Rich text | an option `markup=markdown`, which says how to read the node's text | the text with its marks, such as `**plan**` |

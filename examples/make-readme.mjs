@@ -67,7 +67,8 @@ const families = [
     ["Weighing a choice", "权衡决定", "move", 500, "For, against, and what to find out first.", "Whether to move to the coast."],
     ["Study outline", "知识梳理", "cells", 380, "A subject and its parts.", "Animal, plant and bacteria cells."],
     ["Folders and files", "目录结构", "folder", 380, "Any tree of names does.", "A project with docs, src, tests and a README."],
-    ["Branches on both sides", "两侧展开", "portugal", 640, "handy.md opens a mind map to the right. This one is made of nodes with places.", "A holiday in Portugal in the middle, with three branches on each side and sticky notes."],
+    ["Both sides of the root", "两侧分布", "resolutions", 640, "`layout=both` grows the map to both sides of its root, and `split=3` puts its first three branches on the right. It can also grow to the left, down or up.", "A mind map of a year's plans, with three branches on each side of its root."],
+    ["Branches on both sides", "两侧展开", "portugal", 640, "Made of nodes with places, where a mind map says `layout=both`.", "A holiday in Portugal in the middle, with three branches on each side and sticky notes."],
   ]],
   ["cards-and-charts", "Comparisons, cards and charts", "对比、卡片与图表", ["coast", "kanban", "reading"], [
     ["Comparison", "对比表", "coast", 460, "A `grid` of three columns, with `.` for the empty corner. No line joins the boxes, and none has a position.", "A trip to the coast by train and by car compared: how long, what it costs, on the way, and coming home."],
@@ -97,6 +98,7 @@ const families = [
     ["Family tree", "家谱", "family", 520, "Names that no line declares are nodes too, so a tree is little more than its lines.", "A family tree of three generations."],
     ["Organization chart", "组织架构", "team", 480, "Plain lines, from the top down.", "A restaurant's director, three leads and five people."],
     ["Handwriting", "手写与手绘", "balcony", 460, "A pen whose width varies, a highlighter, and a group for each drawing. An editor writes these lines, not a person.", "Three pots with tomatoes, basil and mint, the sun, and handwriting that says to water on Sunday, with Sunday highlighted."],
+    ["Pictures", "图片", "breakfast", 640, "An `image` names a file beside the board, here SVGs from [`pictures`](pictures). One is faded with `opacity=`.", "Making pancakes in three pictures, a bowl of batter, a pan and a stack with syrup, each with a sticky note, and a second stack that is faded."],
     ["Text and sticky notes", "文本与便签", "birthday", 560, "Text boxes, notes with pale colors of their own, and outlines.", "Plans for a birthday: a title, four sticky notes, a shopping list with a dashed outline, and a cloud."],
     ["Placed nodes", "固定位置", "placed", 560, "Every node says where it is and how large.", "A sticky note leads to two boxes, and the boxes to an ellipse."],
     ["Routes and arrowheads", "连线与箭头", "ways-to-work", 600, "Straight, curved, rounded and sharp lines, and a route of its own with `via=`.", "Ways from home to work: on foot, by bike through the park, by bus, and past the bakery."],

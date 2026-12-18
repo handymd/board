@@ -189,6 +189,32 @@ group todo: todo-1 todo-2 todo-3 todo-4 todo-5 todo-6 todo-7 todo-8 todo-9 todo-
 
 </details>
 
+## Pictures
+
+An `image` names a file beside the board, here SVGs from [`pictures`](pictures). One is faded with `opacity=`.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="breakfast-dark.png"><img src="breakfast-light.png" width="640" alt="Making pancakes in three pictures, a bowl of batter, a pan and a stack with syrup, each with a sticky note, and a second stack that is faded."></picture>
+
+[`breakfast.board`](breakfast.board)
+
+```
+# Pictures are files beside the board. These are SVGs, sharp at any size.
+text title 0,0 400x44 "Sunday pancakes" size=30 bold
+
+image bowl 0,70 200x160 "A bowl of batter" src=pictures/bowl.svg
+image pan 330,70 240x160 "A pancake in a pan" src=pictures/pan.svg
+image stack 690,60 240x180 "A stack of pancakes with syrup and butter" src=pictures/pancakes.svg
+image second 970,105 180x135 "Another stack, faded" src=pictures/pancakes.svg opacity=0.35
+
+bowl -> pan "rest 20 min"
+pan -> stack "flip once"
+
+note batter 10,270 180x120 "2 eggs\n250 ml milk\n200 g flour\na pinch of salt" align=left
+note heat 350,270 180x120 "Medium heat. The first one is always ugly." fill=orange
+note toppings 720,270 180x120 "Last of the maple syrup!" fill=pink
+text jo 970,250 180x44 "Jo's, if Jo gets up in time" align=center color=gray
+```
+
 ## Text and sticky notes
 
 Text boxes, notes with pale colors of their own, and outlines.

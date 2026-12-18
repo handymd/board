@@ -1,0 +1,14 @@
+# Pictures (section 15.5).
+image office 40,40 320x200 "The old office" src="assets/old office.png"
+image logo src=assets/logo.svg
+image web 400,40 src=https://example.com/a.png?w=640&h=480 fit=cover
+image faint 400,280 120x120 src=my%20pictures/a.webp fit=fill opacity=0.4 flip=h
+image boxed 40,280 160x160 fit=contain stroke=blue width=3 dashed fill=gray-soft src=a.png locked
+picture b 160x90 "Read as image" src=a.png
+IMG c src="a \"b\".png" fit="cover"
+office.right -> logo "then"
+# No file, a way to fit nobody knows, and options of an image on a shape.
+image none 0,500 100x100 "Not yet"
+image odd 120,500 100x100 src=a.png fit=stretch
+rect r src=a.png fit=cover
+image e 240,500 100x100 "Twice" "over" src=a.png
