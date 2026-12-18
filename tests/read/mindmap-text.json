@@ -1,0 +1,49 @@
+{
+  "items": [
+    {
+      "line": 3,
+      "node": {
+        "at": [
+          0,
+          0
+        ],
+        "items": {
+          "hotel": 2
+        },
+        "kind": "mindmap",
+        "name": "m",
+        "text": "- **Trip** to [Kyoto](https://example.com)\n  - [ ] Book *tickets*\n  - [x] Hotel ^hotel\n  - `code` and ~~old~~\n  - 2 \\* 3\n  1. First\n  - $x^2$ #tag"
+      },
+      "written": "mindmap m 0,0 \"- **Trip** to [Kyoto](https://example.com)\\n  - [ ] Book *tickets*\\n  - [x] Hotel ^hotel\\n  - `code` and ~~old~~\\n  - 2 \\\\* 3\\n  1. First\\n  - $x^2$ #tag\""
+    },
+    {
+      "line": 4,
+      "node": {
+        "at": [
+          600,
+          0
+        ],
+        "kind": "rect",
+        "name": "a",
+        "text": "A **b**"
+      },
+      "written": "rect a 600,0 \"A **b**\""
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "m",
+          "part": "hotel"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "a"
+        }
+      },
+      "line": 5,
+      "written": "m/hotel -> a"
+    }
+  ]
+}

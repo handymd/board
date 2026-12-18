@@ -1,0 +1,5 @@
+# An item's text is Markdown (section 15.3): it is kept as it is written,
+# whatever a renderer shows of it.
+mindmap m 0,0 "- **Trip** to [Kyoto](https://example.com)\n  - [ ] Book *tickets*\n  - [x] Hotel ^hotel\n  - `code` and ~~old~~\n  - 2 \\* 3\n  1. First\n  - $x^2$ #tag"
+rect a 600,0 "A **b**"
+m/hotel -> a
