@@ -1,0 +1,116 @@
+{
+  "items": [
+    {
+      "ignored": 1,
+      "line": 3,
+      "node": {
+        "at": [
+          0,
+          0
+        ],
+        "kind": "frame",
+        "name": "f",
+        "size": [
+          600,
+          400
+        ],
+        "text": "Backend"
+      },
+      "written": "frame f 0,0 600x400 \"Backend\""
+    },
+    {
+      "ignored": 2,
+      "line": 4,
+      "node": {
+        "at": [
+          40,
+          40
+        ],
+        "extra": "src=\"assets/old office.png\"",
+        "kind": "image",
+        "name": "p",
+        "size": [
+          320,
+          200
+        ],
+        "text": "The old office"
+      },
+      "written": "image p 40,40 320x200 \"The old office\" src=\"assets/old office.png\""
+    },
+    {
+      "ignored": 1,
+      "line": 5,
+      "node": {
+        "at": [
+          40,
+          280
+        ],
+        "extra": "rotate=30",
+        "kind": "rect",
+        "name": "a",
+        "size": [
+          150,
+          56
+        ],
+        "text": "Tilted"
+      },
+      "written": "rect a 40,280 150x56 \"Tilted\" rotate=30"
+    },
+    {
+      "ignored": 2,
+      "line": 6,
+      "node": {
+        "at": [
+          240,
+          280
+        ],
+        "extra": "markup=markdown link=https://example.com/plan",
+        "kind": "rect",
+        "name": "b",
+        "size": [
+          150,
+          56
+        ],
+        "text": "See the **plan**"
+      },
+      "written": "rect b 240,280 150x56 \"See the **plan**\" markup=markdown link=https://example.com/plan"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "extra": "link=https://example.com/why",
+        "from": {
+          "node": "a"
+        },
+        "label": "by",
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "ignored": 1,
+      "line": 7,
+      "written": "a -> b \"by\" link=https://example.com/why"
+    },
+    {
+      "ignored": 1,
+      "line": 8,
+      "node": {
+        "at": [
+          440,
+          280
+        ],
+        "extra": "in=f",
+        "kind": "note",
+        "name": "c",
+        "size": [
+          160,
+          160
+        ],
+        "text": "In the frame"
+      },
+      "written": "note c 440,280 160x160 \"In the frame\" in=f"
+    }
+  ]
+}

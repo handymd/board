@@ -1,6 +1,6 @@
 # Test files
 
-Each `.board` file in [`read`](read) is a board. Each one covers a topic of the [specification](../SPEC.md). Its `.json` file is the answer a reader gives for it. The answers were made by handy.md's reader.
+Each `.board` file in [`read`](read) is a board. Each one covers a topic of the [specification](../SPEC.md). Its `.json` file is the answer a reader gives for it. The answers were made by handy.md's reader, and handy.md's own tests check it against them.
 
 A reader passes a file when it reads every line as the answer says, and writes the board back unchanged.
 
@@ -38,11 +38,11 @@ Each item has:
   - `layout`, the direction
   - `error: true`, for a line that is an error (section 13.1). Why it is an error isn't compared: readers word it in their own way.
 - **`ignored`**: how many parts of the line were not read (section 13.2), when there are any. In a chain, the parts after the last end go with every line, but they are counted once, on the first item.
-- **`written`**: the item in the board's own form (section 14.1), as a writer writes it once it has changed. This is the form for a board not yet arranged by hand, so a node that had no position is written without one.
+- **`written`**: the item in the board's own form (section 14.1), as a writer writes it once it has changed. This is the form for a board not yet arranged by hand, so a node that had no position is written without one. The kind is the kind's own name; a writer that uses another of its names, as section 14.1 allows, is right too.
 
 A **node** has:
 
-- `kind` and `name`.
+- `kind` and `name`. The kind is the one the line is read as, by its own name (sections 7.1 and 7.2), or as written when the reader doesn't know it.
 - `at`: its position, for a mind map its root's. Absent when the line has none.
 - `size`. Absent when the line has none.
 - `text`: what the node shows. For a node with no position and no text, that is its name.

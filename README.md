@@ -68,6 +68,8 @@ Colors are names, so that a board can follow a light or a dark page.
 
 **Nothing is lost.** A kind, an option or a color that a reader doesn't know is kept in the line, and the rest of the line is drawn. A line that can't be read is kept as it is. A board that nobody changed is written back byte for byte.
 
+**Left out of version 1, on purpose:** pictures, frames, rotation, rich text and links. The specification says [how a later version can add each](SPEC.md#17-what-version-1-leaves-out) without breaking the readers there are.
+
 The [specification](SPEC.md) has the rest.
 
 ## More examples
@@ -82,8 +84,8 @@ The pictures were drawn by handy.md.
 
 ## What there is
 
-- **[The specification](SPEC.md)**, version 1. It has a core of 16 kinds that is quick to implement, and extensions: 63 more kinds, mind maps, handwriting and sequence diagrams.
-- **[Test files](tests)**: 22 boards with the answer a reader gives for each, so that an implementation can check itself.
+- **[The specification](SPEC.md)**, version 1. It has a core of 16 kinds that is quick to implement, and extensions: 45 more kinds, mind maps, handwriting and sequence diagrams.
+- **[Test files](tests)**: 25 boards with the answer a reader gives for each, so that an implementation can check itself.
 
 Automatic layout is left to each renderer: two of them should show the same nodes and lines, not the same pixels.
 

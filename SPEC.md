@@ -20,6 +20,7 @@
 14. [Writing a board back](#14-writing-a-board-back)
 15. [Extensions](#15-extensions)
 16. [Conformance](#16-conformance)
+17. [What version 1 leaves out](#17-what-version-1-leaves-out)
 - [Appendix A. Grammar](#appendix-a-grammar)
 - [Appendix B. Color values](#appendix-b-color-values)
 
@@ -222,7 +223,7 @@ A renderer MUST draw these, each as the shape its name says:
 | `note` | `yellow` (note colors) | a sticky note, no outline |
 | `rect` | `card` | a rectangle |
 | `round-rect` | `card` | a rectangle with rounded corners |
-| `round-rect-2` | `gray-soft` | a capsule: fully rounded ends |
+| `capsule` | `gray-soft` | a rectangle with fully rounded ends: where a flow starts and ends |
 | `ellipse` | `gray-soft` | an ellipse |
 | `diamond` | `card` | a diamond: a decision |
 | `parallelogram` | `card` | a parallelogram: input or output |
@@ -231,22 +232,56 @@ A renderer MUST draw these, each as the shape its name says:
 | `triangle` | `card` | a triangle, pointing up |
 | `cylinder` | `gray-soft` | a cylinder: a database |
 | `queue` | `gray-soft` | a cylinder on its side: a queue |
-| `document-shape` | `card` | a page with a wavy bottom edge |
+| `document` | `card` | a page with a wavy bottom edge |
 | `cloud` | `gray-soft` | a cloud: something outside |
 | `actor` | `gray-soft` | a person |
 
 ### 7.2 Other kinds
 
-These kinds are an extension (section 15). A renderer that doesn't draw one MUST draw it as a `rect` of the same box. The names come from [Feishu's whiteboard](https://www.feishu.cn) shape types, kebab-cased.
+These 45 kinds are an extension (section 15). A renderer that doesn't draw one MUST draw it as a `rect` of the same box. The default fill is `card` unless the table says otherwise.
 
-| Default fill | Kinds |
+| Kind | Shape |
 |---|---|
-| `gray-soft` | `flow-chart-round-rect-2`, `data-flow-ellipse`, `flow-chart-cylinder`, `data-base`, `horiz-cylinder`, `actor-life-line` |
-| `text` | `state-start`, `state-end`, `state-concurrence` |
-| `none` | `data-store`, `brace`, `brace-reverse` |
-| `card` | `step`, `step-2`, `star`, `star-2`, `star-3`, `star-4`, `bubble`, `rect-bubble`, `pentagon`, `octagon`, `cross`, `forward-arrow`, `backward-arrow`, `double-arrow`, `condition-shape`, `condition-shape-2`, `predefined-process`, `delay-shape`, `off-page-connector`, `note-shape`, `data-process`, `data-store-2`, `data-store-3`, `manual-input`, `flow-chart-round-rect`, `flow-chart-diamond`, `flow-chart-parallelogram`, `flow-chart-trapezoid`, `flow-chart-hexagon`, `flow-chart-mq`, `data-flow-round-rect`, `data-flow-round-rect-3`, `class-interface`, `classifier`, `circular-ring`, `pie`, `right-triangle`, `mind-node-full-round-rect`, `mind-node-round-rect`, `mind-node-text`, `component-shape`, `component-shape-2`, `component-interface`, `component-required-interface`, `component-assembly`, `cube`, `boundary`, `control`, `entity`, `collection`, `object-life-line` |
-
-`circular-ring`, `pie`, `state-start`, `state-end`, `state-concurrence`, `component-interface`, `component-required-interface` and `component-assembly` show no text.
+| **Plain shapes** | |
+| `pentagon`, `octagon`, `cross` | as their names say |
+| `right-triangle` | a triangle with its right angle at the bottom left |
+| `star`, `four-point-star`, `six-point-star` | a star with five, four and six points |
+| `burst` | a star with many short points |
+| `chevron` | an arrow-shaped band, notched on the left and pointed on the right: a stage of a process |
+| `tag` | a rectangle pointed on the right |
+| `forward-arrow`, `backward-arrow`, `double-arrow` | a thick arrow to the right, to the left, and both ways |
+| `bubble`, `rect-bubble` | a speech bubble: an ellipse, and a rectangle |
+| `pie`, `ring-sector` | a circle, and a ring, without its top right quarter; no text |
+| `cube` | a box seen from above and the right |
+| `collection` | a card with another behind it |
+| `brace`, `brace-reverse` | a brace (`}`) at the left of the text, and one (`{`) at its right; fill `none` |
+| **Flowcharts** | |
+| `predefined-process` | a rectangle with a line down each side |
+| `data-process` | a rectangle with a line across it, under its top |
+| `manual-input` | a rectangle whose top slopes up to the right |
+| `manual-operation` | a trapezoid, wider at the top |
+| `delay` | a rectangle whose right end is round |
+| `off-page-connector` | a rectangle pointed at the bottom |
+| `annotation` | a page with its top right corner folded |
+| `tape` | a circle with a line along its bottom to the right: data read in sequence |
+| `data-store` | a line above and a line below; fill `none` |
+| `data-store-open` | a rectangle open on the right |
+| `data-store-divided` | a rectangle open on the right, with a line down it near the left |
+| **States** | |
+| `start` | a dot; fill `text`, no text |
+| `end` | a dot in a ring; fill `text`, no text |
+| `fork` | a bar, where a flow splits or joins; fill `text`, no text |
+| **UML and robustness diagrams** | |
+| `fragment` | a box with a tab across its top, as around part of a sequence diagram |
+| `fragment-top` | the same, with the text in its top half |
+| `component` | a box with two small boxes on its left side |
+| `component-box` | a box with a component's icon in its top right corner |
+| `provided-interface` | a circle on a line; no text |
+| `required-interface` | a half circle on a line; no text |
+| `assembly` | a provided interface in a required one; no text |
+| `boundary` | a circle with a bar on its left |
+| `control` | a circle with an arrowhead on its top |
+| `entity` | a circle on a line |
 
 This is how handy.md draws every kind (informative):
 
@@ -261,18 +296,15 @@ A reader MUST read a kind in any case: `Rect` is `rect`. It MUST also read these
 
 | Written | Read as |
 |---|---|
-| `capsule`, `stadium`, `pill` | `round-rect-2` |
+| `stadium`, `pill` | `capsule` |
 | `circle` | `ellipse`, as high as it is wide when sized to its text |
 | `oval` | `ellipse` |
 | `rectangle`, `box`, `square` | `rect` |
 | `rounded`, `roundrect` | `round-rect` |
 | `decision`, `rhombus` | `diamond` |
 | `database`, `db` | `cylinder` |
-| `document` | `document-shape` |
 | `person`, `user` | `actor` |
 | `sticky` | `note` |
-| `start` | `state-start` |
-| `end` | `state-end` |
 
 ### 7.4 Kinds nobody knows
 
@@ -281,6 +313,49 @@ A kind a reader doesn't know is not an error.
 - The node is drawn as a `rect`.
 - The line keeps the kind's name, so a later version that knows it draws it.
 - The reader reports the unknown kind (section 13.2).
+
+### 7.5 Earlier names
+
+Boards written before version 1 was final use other names for some kinds, most of them from [Feishu's whiteboard](https://www.feishu.cn), which handy.md's shapes follow. A reader MUST read the earlier names of the kinds it knows. A writer SHOULD NOT use them, except as section 14.1 allows.
+
+| Written | Read as |
+|---|---|
+| `round-rect-2`, `flow-chart-round-rect-2` | `capsule` |
+| `document-shape` | `document` |
+| `mind-node-full-round-rect`, `mind-node-round-rect`, `mind-node-text` | `rect` |
+| `flow-chart-round-rect`, `data-flow-round-rect`, `data-flow-round-rect-3`, `class-interface`, `object-life-line` | `round-rect` |
+| `data-flow-ellipse` | `ellipse` |
+| `flow-chart-diamond` | `diamond` |
+| `flow-chart-parallelogram` | `parallelogram` |
+| `flow-chart-hexagon` | `hexagon` |
+| `flow-chart-cylinder`, `data-base` | `cylinder` |
+| `horiz-cylinder` | `queue` |
+| `actor-life-line` | `actor` |
+| `classifier` | `predefined-process` |
+| `flow-chart-trapezoid` | `manual-operation` |
+| `flow-chart-mq` | `tape` |
+| `delay-shape` | `delay` |
+| `note-shape` | `annotation` |
+| `data-store-2` | `data-store-divided` |
+| `data-store-3` | `data-store-open` |
+| `step` | `chevron` |
+| `step-2` | `tag` |
+| `star-2` | `burst` |
+| `star-3` | `four-point-star` |
+| `star-4` | `six-point-star` |
+| `circular-ring` | `ring-sector` |
+| `state-start` | `start` |
+| `state-end` | `end` |
+| `state-concurrence` | `fork` |
+| `condition-shape` | `fragment` |
+| `condition-shape-2` | `fragment-top` |
+| `component-shape` | `component` |
+| `component-shape-2` | `component-box` |
+| `component-interface` | `provided-interface` |
+| `component-required-interface` | `required-interface` |
+| `component-assembly` | `assembly` |
+
+The numbers in the earlier names don't count anything: `star-4` has six points, and `star-3` has four.
 
 ## 8. Lines between nodes
 
@@ -543,12 +618,14 @@ When a writer writes a board back:
 
 1. **A line whose item hasn't changed MUST be written exactly as it was**, byte for byte. This includes:
    - comments, blank lines and errors
-   - other spellings (section 8, section 7.3)
+   - other spellings (sections 7.3, 7.5 and 8)
    - parts that weren't read (section 13.2)
    So a board that nobody changed is written back identical.
 2. **A line whose item changed** is written in the board's own form (section 14.1). Parts that weren't read are written after the rest of the line, as they were written. A color name no color has is the exception: it stays in its option, as in `fill=lightblue`.
 3. **A chain** is written back as the one line it was while none of its lines between nodes has changed. Once one changes or is deleted, each of its lines is written on a line of its own.
 4. **New items** are written after the last line, unless the editor puts them elsewhere.
+
+Line endings belong to the file that holds the board. A writer SHOULD keep the ones the file uses, and MAY write them all as LF.
 
 ### 14.1 The board's own form
 
@@ -566,6 +643,8 @@ The board's own form is:
   - options the line doesn't set. An option that is set is written, even when it equals the default, such as `fill=card`
 
   The kind is written by its own name, in lowercase: `box a` changed becomes `rect a …`. A `circle` is the exception, and is written `circle`, so that it stays as high as it is wide.
+
+  A writer MAY write a kind by another name that section 7.3 or 7.5 gives it, when the board is also read by programs that don't know the kind's own name yet. handy.md does this for the kinds it has renamed: it writes `star-4`, which its earlier versions draw, and reads `six-point-star` too.
 - **A stroke** (`ink`): `ink name x,y WxH`, then `highlight`, `color=`, `width=`, `w=`, the parts not read, and `d=` last.
 - **A line between nodes:** `from arrow to`, then:
   1. the route, unless it is `elbow`, which is never written
@@ -679,6 +758,47 @@ There are three levels:
 3. **A full implementation** also covers every extension in section 15.
 
 The [`tests/read`](tests/read) folder has a board for each topic of this specification, and the answer a reader gives for it. See [`tests/README.md`](tests/README.md).
+
+## 17. What version 1 leaves out
+
+This section is informative, except for the names it keeps free.
+
+Version 1 is for diagrams. It leaves these out on purpose:
+
+- **Pictures.** A board is text, and a picture would have to be a file beside it.
+- **Frames and sections.** A `group` draws nothing: it says what moves together. A drawn area with a title can be a large node on an earlier line, under the others.
+- **Rotation.** A shape can be mirrored (`flip=`), not turned.
+- **Rich text.** The styles of section 6.3 are for all of a node's text. One word can't be bold on its own.
+- **Links** to a page or to another note.
+
+### 17.1 How a later version can add to the format
+
+Section 13.2 is what makes room for later versions. A reader of version 1 draws a kind it doesn't know as a `rect`, leaves out an option it doesn't know, and keeps both in the line. So a later version can add two things without breaking the readers there are:
+
+- **A new kind.** Its line SHOULD give a position, a size and a text that says something as it is, as that is what a reader of version 1 draws.
+- **A new option**, `key=value`, on a node or on a line between nodes. What is drawn without it SHOULD still make sense.
+
+A later version can't add the following without breaking version 1. A reader of version 1 takes the line as an error, and draws nothing for it:
+
+- a new first word that isn't followed by a name, or a name with other characters in it
+- another form of position, size or end
+- a word after a group's colon that isn't a member
+- a word of its own straight after the name of a node without a size, where section 6.1 allows only its flags
+- another word on the layout line
+
+### 17.2 What is kept free
+
+Version 1 gives these kinds and options no meaning. Other programs SHOULD NOT use them for something of their own, so that a later version can define them as described here.
+
+| Left out | Could be added as | A reader of version 1 draws |
+|---|---|---|
+| Pictures | a kind `image`, with the file in `src=`: `image p 40,40 320x200 "The old office" src="assets/office.png"` | a rectangle of the picture's size, showing its text |
+| Frames | a kind `frame`, its text the title: `frame f 0,0 600x400 "Backend"`. What is in it says so with an option, `in=f` | a rectangle under what is on it, its title in the middle |
+| Rotation | an option `rotate=30`, in degrees, clockwise about the middle of the box, which is written as it is before it is turned | the shape upright |
+| Rich text | an option `markup=markdown`, which says how to read the node's text | the text with its marks, such as `**plan**` |
+| Links | an option `link=https://example.com`, on a node or a line between nodes | the node or the line, without its link |
+
+[`tests/read/later.board`](tests/read/later.board) has a line of each. A reader of version 1 that passes it is ready for them.
 
 ## Appendix A. Grammar
 

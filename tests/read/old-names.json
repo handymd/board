@@ -1,0 +1,382 @@
+{
+  "items": [
+    {
+      "line": 3,
+      "node": {
+        "kind": "capsule",
+        "name": "a1",
+        "text": "a1"
+      },
+      "written": "capsule a1 \"a1\""
+    },
+    {
+      "line": 4,
+      "node": {
+        "kind": "document",
+        "name": "a2",
+        "text": "a2"
+      },
+      "written": "document a2 \"a2\""
+    },
+    {
+      "line": 5,
+      "node": {
+        "kind": "start",
+        "name": "a3",
+        "text": "a3"
+      },
+      "written": "start a3 \"a3\""
+    },
+    {
+      "line": 6,
+      "node": {
+        "kind": "end",
+        "name": "a4",
+        "text": "a4"
+      },
+      "written": "end a4 \"a4\""
+    },
+    {
+      "line": 7,
+      "node": {
+        "kind": "fork",
+        "name": "a5",
+        "text": "a5"
+      },
+      "written": "fork a5 \"a5\""
+    },
+    {
+      "line": 8,
+      "node": {
+        "kind": "chevron",
+        "name": "a6",
+        "text": "a6"
+      },
+      "written": "chevron a6 \"a6\""
+    },
+    {
+      "line": 9,
+      "node": {
+        "kind": "tag",
+        "name": "a7",
+        "text": "a7"
+      },
+      "written": "tag a7 \"a7\""
+    },
+    {
+      "line": 10,
+      "node": {
+        "kind": "burst",
+        "name": "a8",
+        "text": "a8"
+      },
+      "written": "burst a8 \"a8\""
+    },
+    {
+      "line": 11,
+      "node": {
+        "kind": "four-point-star",
+        "name": "a9",
+        "text": "a9"
+      },
+      "written": "four-point-star a9 \"a9\""
+    },
+    {
+      "line": 12,
+      "node": {
+        "kind": "six-point-star",
+        "name": "a10",
+        "text": "a10"
+      },
+      "written": "six-point-star a10 \"a10\""
+    },
+    {
+      "line": 13,
+      "node": {
+        "kind": "fragment",
+        "name": "a11",
+        "text": "a11"
+      },
+      "written": "fragment a11 \"a11\""
+    },
+    {
+      "line": 14,
+      "node": {
+        "kind": "fragment-top",
+        "name": "a12",
+        "text": "a12"
+      },
+      "written": "fragment-top a12 \"a12\""
+    },
+    {
+      "line": 15,
+      "node": {
+        "kind": "delay",
+        "name": "a13",
+        "text": "a13"
+      },
+      "written": "delay a13 \"a13\""
+    },
+    {
+      "line": 16,
+      "node": {
+        "kind": "annotation",
+        "name": "a14",
+        "text": "a14"
+      },
+      "written": "annotation a14 \"a14\""
+    },
+    {
+      "line": 17,
+      "node": {
+        "kind": "data-store-divided",
+        "name": "a15",
+        "text": "a15"
+      },
+      "written": "data-store-divided a15 \"a15\""
+    },
+    {
+      "line": 18,
+      "node": {
+        "kind": "data-store-open",
+        "name": "a16",
+        "text": "a16"
+      },
+      "written": "data-store-open a16 \"a16\""
+    },
+    {
+      "line": 19,
+      "node": {
+        "kind": "tape",
+        "name": "a17",
+        "text": "a17"
+      },
+      "written": "tape a17 \"a17\""
+    },
+    {
+      "line": 20,
+      "node": {
+        "kind": "manual-operation",
+        "name": "a18",
+        "text": "a18"
+      },
+      "written": "manual-operation a18 \"a18\""
+    },
+    {
+      "line": 21,
+      "node": {
+        "kind": "ring-sector",
+        "name": "a19",
+        "text": "a19"
+      },
+      "written": "ring-sector a19 \"a19\""
+    },
+    {
+      "line": 22,
+      "node": {
+        "kind": "component",
+        "name": "a20",
+        "text": "a20"
+      },
+      "written": "component a20 \"a20\""
+    },
+    {
+      "line": 23,
+      "node": {
+        "kind": "component-box",
+        "name": "a21",
+        "text": "a21"
+      },
+      "written": "component-box a21 \"a21\""
+    },
+    {
+      "line": 24,
+      "node": {
+        "kind": "provided-interface",
+        "name": "a22",
+        "text": "a22"
+      },
+      "written": "provided-interface a22 \"a22\""
+    },
+    {
+      "line": 25,
+      "node": {
+        "kind": "required-interface",
+        "name": "a23",
+        "text": "a23"
+      },
+      "written": "required-interface a23 \"a23\""
+    },
+    {
+      "line": 26,
+      "node": {
+        "kind": "assembly",
+        "name": "a24",
+        "text": "a24"
+      },
+      "written": "assembly a24 \"a24\""
+    },
+    {
+      "line": 29,
+      "node": {
+        "kind": "round-rect",
+        "name": "b1",
+        "text": "b1"
+      },
+      "written": "round-rect b1 \"b1\""
+    },
+    {
+      "line": 30,
+      "node": {
+        "kind": "round-rect",
+        "name": "b2",
+        "text": "b2"
+      },
+      "written": "round-rect b2 \"b2\""
+    },
+    {
+      "line": 31,
+      "node": {
+        "kind": "round-rect",
+        "name": "b3",
+        "text": "b3"
+      },
+      "written": "round-rect b3 \"b3\""
+    },
+    {
+      "line": 32,
+      "node": {
+        "kind": "round-rect",
+        "name": "b4",
+        "text": "b4"
+      },
+      "written": "round-rect b4 \"b4\""
+    },
+    {
+      "line": 33,
+      "node": {
+        "kind": "round-rect",
+        "name": "b5",
+        "text": "b5"
+      },
+      "written": "round-rect b5 \"b5\""
+    },
+    {
+      "line": 34,
+      "node": {
+        "kind": "capsule",
+        "name": "b6",
+        "text": "b6"
+      },
+      "written": "capsule b6 \"b6\""
+    },
+    {
+      "line": 35,
+      "node": {
+        "kind": "diamond",
+        "name": "b7",
+        "text": "b7"
+      },
+      "written": "diamond b7 \"b7\""
+    },
+    {
+      "line": 36,
+      "node": {
+        "kind": "parallelogram",
+        "name": "b8",
+        "text": "b8"
+      },
+      "written": "parallelogram b8 \"b8\""
+    },
+    {
+      "line": 37,
+      "node": {
+        "kind": "hexagon",
+        "name": "b9",
+        "text": "b9"
+      },
+      "written": "hexagon b9 \"b9\""
+    },
+    {
+      "line": 38,
+      "node": {
+        "kind": "cylinder",
+        "name": "b10",
+        "text": "b10"
+      },
+      "written": "cylinder b10 \"b10\""
+    },
+    {
+      "line": 39,
+      "node": {
+        "kind": "cylinder",
+        "name": "b11",
+        "text": "b11"
+      },
+      "written": "cylinder b11 \"b11\""
+    },
+    {
+      "line": 40,
+      "node": {
+        "kind": "queue",
+        "name": "b12",
+        "text": "b12"
+      },
+      "written": "queue b12 \"b12\""
+    },
+    {
+      "line": 41,
+      "node": {
+        "kind": "ellipse",
+        "name": "b13",
+        "text": "b13"
+      },
+      "written": "ellipse b13 \"b13\""
+    },
+    {
+      "line": 42,
+      "node": {
+        "kind": "predefined-process",
+        "name": "b14",
+        "text": "b14"
+      },
+      "written": "predefined-process b14 \"b14\""
+    },
+    {
+      "line": 43,
+      "node": {
+        "kind": "actor",
+        "name": "b15",
+        "text": "b15"
+      },
+      "written": "actor b15 \"b15\""
+    },
+    {
+      "line": 44,
+      "node": {
+        "kind": "rect",
+        "name": "b16",
+        "text": "b16"
+      },
+      "written": "rect b16 \"b16\""
+    },
+    {
+      "line": 45,
+      "node": {
+        "kind": "rect",
+        "name": "b17",
+        "text": "b17"
+      },
+      "written": "rect b17 \"b17\""
+    },
+    {
+      "line": 46,
+      "node": {
+        "kind": "rect",
+        "name": "b18",
+        "text": "b18"
+      },
+      "written": "rect b18 \"b18\""
+    }
+  ]
+}

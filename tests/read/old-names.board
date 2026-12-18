@@ -1,0 +1,46 @@
+# The names kinds had in boards written before version 1 was final
+# (section 7.5). Each is read as the kind that has its new name.
+round-rect-2 a1
+document-shape a2
+state-start a3
+state-end a4
+state-concurrence a5
+step a6
+step-2 a7
+star-2 a8
+star-3 a9
+star-4 a10
+condition-shape a11
+condition-shape-2 a12
+delay-shape a13
+note-shape a14
+data-store-2 a15
+data-store-3 a16
+flow-chart-mq a17
+flow-chart-trapezoid a18
+circular-ring a19
+component-shape a20
+component-shape-2 a21
+component-interface a22
+component-required-interface a23
+component-assembly a24
+
+# These were second names of a kind.
+flow-chart-round-rect b1
+data-flow-round-rect b2
+data-flow-round-rect-3 b3
+class-interface b4
+object-life-line b5
+flow-chart-round-rect-2 b6
+flow-chart-diamond b7
+flow-chart-parallelogram b8
+flow-chart-hexagon b9
+flow-chart-cylinder b10
+data-base b11
+horiz-cylinder b12
+data-flow-ellipse b13
+classifier b14
+actor-life-line b15
+mind-node-full-round-rect b16
+mind-node-round-rect b17
+mind-node-text b18

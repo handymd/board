@@ -2,7 +2,7 @@ text a "A text box"
 note b "A sticky note" fill=pink
 rect c
 round-rect d
-round-rect-2 e
+capsule e
 ellipse f
 diamond g
 parallelogram h
@@ -11,7 +11,7 @@ hexagon j
 triangle k
 cylinder l
 queue m
-document-shape n
+document n
 cloud o
 actor p
 star q

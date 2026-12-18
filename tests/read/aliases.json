@@ -3,29 +3,29 @@
     {
       "line": 1,
       "node": {
-        "kind": "round-rect-2",
+        "kind": "capsule",
         "name": "a",
         "text": "a"
       },
-      "written": "round-rect-2 a \"a\""
+      "written": "capsule a \"a\""
     },
     {
       "line": 2,
       "node": {
-        "kind": "round-rect-2",
+        "kind": "capsule",
         "name": "b",
         "text": "b"
       },
-      "written": "round-rect-2 b \"b\""
+      "written": "capsule b \"b\""
     },
     {
       "line": 3,
       "node": {
-        "kind": "round-rect-2",
+        "kind": "capsule",
         "name": "c",
         "text": "c"
       },
-      "written": "round-rect-2 c \"c\""
+      "written": "capsule c \"c\""
     },
     {
       "line": 4,
@@ -48,11 +48,11 @@
     {
       "line": 6,
       "node": {
-        "kind": "document-shape",
+        "kind": "document",
         "name": "f",
         "text": "f"
       },
-      "written": "document-shape f \"f\""
+      "written": "document f \"f\""
     },
     {
       "line": 7,
@@ -93,20 +93,20 @@
     {
       "line": 11,
       "node": {
-        "kind": "state-start",
+        "kind": "start",
         "name": "k",
         "text": "k"
       },
-      "written": "state-start k \"k\""
+      "written": "start k \"k\""
     },
     {
       "line": 12,
       "node": {
-        "kind": "state-end",
+        "kind": "end",
         "name": "l",
         "text": "l"
       },
-      "written": "state-end l \"l\""
+      "written": "end l \"l\""
     },
     {
       "line": 13,
