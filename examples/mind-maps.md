@@ -93,9 +93,21 @@ Any tree of names does.
 mindmap m 0,0 "- project\n  - docs\n    - guide.md\n  - src\n    - main.go\n    - store.go\n  - tests\n    - store_test.go\n  - README.md"
 ```
 
+## Both sides of the root
+
+`layout=both` grows the map to both sides of its root, and `split=3` puts its first three branches on the right. It can also grow to the left, down or up.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="resolutions-dark.png"><img src="resolutions-light.png" width="640" alt="A mind map of a year's plans, with three branches on each side of its root."></picture>
+
+[`resolutions.board`](resolutions.board)
+
+```
+mindmap year 0,0 "- My year\n  - Learn\n    - Swim front crawl\n    - Ten songs on the ukulele\n  - Go\n    - Lisbon in spring\n    - Grandma, every month\n  - Make\n    - A bench for the balcony\n    - The photo book, finally\n  - Read\n    - One book a month\n    - The fat Russian one\n  - Less\n    - Phone in bed\n    - Meetings after four\n  - Keep\n    - Sunday pancakes\n    - Running with Jo" layout=both split=3
+```
+
 ## Branches on both sides
 
-handy.md opens a mind map to the right. This one is made of nodes with places.
+Made of nodes with places, where a mind map says `layout=both`.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="portugal-dark.png"><img src="portugal-light.png" width="640" alt="A holiday in Portugal in the middle, with three branches on each side and sticky notes."></picture>
 

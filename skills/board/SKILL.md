@@ -59,7 +59,8 @@ Common kinds:
 | Classes or tables | a `rect` each with its members, and lines whose heads say the relation |
 | Cards, a comparison, a kanban wall, steps, a timeline, a timetable, a simple chart | `row`, `column` and `grid` |
 | A picture whose places mean something: overlapping circles, labels on a drawing, a floor plan | positions |
-| A hierarchy of ideas | a ```` ```mindmap ```` block with a nested `- ` list |
+| A hierarchy of ideas | a ```` ```mindmap ```` block with a nested `- ` list. ```` ```mindmap layout=both ```` grows it to both sides, `layout=down` downwards |
+| A picture the user has as a file | `image name "what is in it" src=assets/photo.png`, beside other nodes |
 | Many numbers, or a precise chart | a Markdown table, not a board |
 
 ### Rows, columns and grids
@@ -179,4 +180,4 @@ Read the block once more for these, the usual mistakes:
 
 If a handy.md tool wrote the note for you, look at `problems` in its answer: it names each line that couldn't be read, and why.
 
-For every kind, color, option and head, and for boards with mind maps in them, read [references/reference.md](references/reference.md). For a kind of diagram that isn't here, find it among [75 scenes with their texts](https://github.com/handymd/board/blob/main/examples/README.md). The whole specification is at [github.com/handymd/board](https://github.com/handymd/board/blob/main/SPEC.md).
+For every kind, color, option and head, and for boards with mind maps or pictures in them, read [references/reference.md](references/reference.md). For a kind of diagram that isn't here, find it among [77 scenes with their texts](https://github.com/handymd/board/blob/main/examples/README.md). The whole specification is at [github.com/handymd/board](https://github.com/handymd/board/blob/main/SPEC.md).

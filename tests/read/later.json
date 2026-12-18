@@ -19,23 +19,24 @@
       "written": "frame f 0,0 600x400 \"Backend\""
     },
     {
-      "ignored": 2,
+      "ignored": 1,
       "line": 4,
       "node": {
         "at": [
           40,
           40
         ],
-        "extra": "src=\"assets/old office.png\"",
+        "extra": "crop=0,0,0.5,1",
         "kind": "image",
         "name": "p",
         "size": [
           320,
           200
         ],
+        "src": "assets/old office.png",
         "text": "The old office"
       },
-      "written": "image p 40,40 320x200 \"The old office\" src=\"assets/old office.png\""
+      "written": "image p 40,40 320x200 \"The old office\" src=\"assets/old office.png\" crop=0,0,0.5,1"
     },
     {
       "ignored": 1,
