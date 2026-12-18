@@ -1,0 +1,26 @@
+text title "Books I finished" bold size=20
+row year valign=bottom: jan feb mar apr may jun
+column jan gap=6 align=center: n1 b1 m1
+column feb gap=6 align=center: n2 b2 m2
+column mar gap=6 align=center: n3 b3 m3
+column apr gap=6 align=center: n4 b4 m4
+column may gap=6 align=center: n5 b5 m5
+column jun gap=6 align=center: n6 b6 m6
+text n1 "4"
+text n2 "2"
+text n3 "3"
+text n4 "1"
+text n5 "3"
+text n6 "6" bold
+rect b1 52x96 "" fill=blue-soft
+rect b2 52x48 "" fill=blue-soft
+rect b3 52x72 "" fill=blue-soft
+rect b4 52x24 "" fill=blue-soft
+rect b5 52x72 "" fill=blue-soft
+rect b6 52x144 "" fill=blue
+text m1 "Jan"
+text m2 "Feb"
+text m3 "Mar"
+text m4 "Apr"
+text m5 "May"
+text m6 "Jun"

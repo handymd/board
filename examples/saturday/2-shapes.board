@@ -1,0 +1,8 @@
+diamond weather "Saturday's weather?"
+round-rect hike "Hike to the lake"
+round-rect museum "The train museum"
+capsule dinner "Dinner at Lina's" fill=yellow-soft
+weather -> hike "dry"
+weather -> museum "rain"
+hike -> dinner
+museum -> dinner

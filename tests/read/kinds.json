@@ -40,11 +40,11 @@
     {
       "line": 5,
       "node": {
-        "kind": "round-rect-2",
+        "kind": "capsule",
         "name": "e",
         "text": "e"
       },
-      "written": "round-rect-2 e \"e\""
+      "written": "capsule e \"e\""
     },
     {
       "line": 6,
@@ -121,11 +121,11 @@
     {
       "line": 14,
       "node": {
-        "kind": "document-shape",
+        "kind": "document",
         "name": "n",
         "text": "n"
       },
-      "written": "document-shape n \"n\""
+      "written": "document n \"n\""
     },
     {
       "line": 15,

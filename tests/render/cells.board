@@ -1,0 +1,12 @@
+text title "The weekend"
+grid plan 3: . sat sun am run . pm bake both
+row both: read rest
+rect sat "Saturday"
+rect sun "Sunday"
+text am "Morning"
+text pm "Afternoon"
+rect run "A run by the river"
+rect bake "Bake bread"
+rect read "Read"
+rect rest "Rest"
+run -> bake "if it is dry"

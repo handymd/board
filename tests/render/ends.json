@@ -6,7 +6,8 @@
     {"from": "a.bottom@0.25", "to": "b.left@0.75", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"},
     {"from": "a.left", "to": "0,300", "start": "none", "end": "arrow", "dash": "solid", "route": "straight"},
     {"from": "-100,-60", "to": "a.top@0.1", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"},
-    {"from": "500,0", "to": "600,100", "start": "none", "end": "none", "dash": "dotted", "route": "elbow"},
+    {"from": "500,0", "to": "600,100", "start": "none", "end": "none", "dash": "dotted", "route": "straight"},
+    {"from": "500,-200", "to": "620,-120", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"},
     {"from": "b", "to": "b.right", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"}
   ]
 }

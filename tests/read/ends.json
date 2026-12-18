@@ -112,7 +112,7 @@
             10
           ]
         },
-        "route": "elbow",
+        "route": "straight",
         "start": "none",
         "to": {
           "at": [
@@ -122,7 +122,7 @@
         }
       },
       "line": 7,
-      "written": "10,10 -> 20.5,-30"
+      "written": "10,10 -> 20.5,-30 straight"
     },
     {
       "line": 8,

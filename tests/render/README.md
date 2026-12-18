@@ -67,6 +67,7 @@ An item the renderer adds of its own, such as a lifeline in a sequence diagram, 
 | `parts`, `root` | A mind map has this many nodes, none over another, with its root there |
 | `flow`, `ahead` | In each pair, the second node is further that way than the first |
 | `columns` | The participants of a sequence diagram stand in this order from left to right. Each message runs from under one to under the other, below the message before it |
+| `cells` | Rows of names, with `null` for an empty place: each node is wholly to the right of the one before it in its row, and wholly below the one above it in its column |
 | `needs` | The extensions the board uses |
 
 The script also checks, on every board:

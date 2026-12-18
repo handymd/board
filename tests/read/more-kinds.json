@@ -1,0 +1,409 @@
+{
+  "items": [
+    {
+      "line": 2,
+      "node": {
+        "kind": "start",
+        "name": "a1",
+        "text": "a1"
+      },
+      "written": "start a1 \"a1\""
+    },
+    {
+      "line": 3,
+      "node": {
+        "kind": "end",
+        "name": "a2",
+        "text": "a2"
+      },
+      "written": "end a2 \"a2\""
+    },
+    {
+      "line": 4,
+      "node": {
+        "kind": "fork",
+        "name": "a3",
+        "text": "a3"
+      },
+      "written": "fork a3 \"a3\""
+    },
+    {
+      "line": 5,
+      "node": {
+        "kind": "data-store",
+        "name": "b1",
+        "text": "b1"
+      },
+      "written": "data-store b1 \"b1\""
+    },
+    {
+      "line": 6,
+      "node": {
+        "kind": "brace",
+        "name": "b2",
+        "text": "b2"
+      },
+      "written": "brace b2 \"b2\""
+    },
+    {
+      "line": 7,
+      "node": {
+        "kind": "brace-reverse",
+        "name": "b3",
+        "text": "b3"
+      },
+      "written": "brace-reverse b3 \"b3\""
+    },
+    {
+      "line": 8,
+      "node": {
+        "kind": "chevron",
+        "name": "c1",
+        "text": "c1"
+      },
+      "written": "chevron c1 \"c1\""
+    },
+    {
+      "line": 9,
+      "node": {
+        "kind": "tag",
+        "name": "c2",
+        "text": "c2"
+      },
+      "written": "tag c2 \"c2\""
+    },
+    {
+      "line": 10,
+      "node": {
+        "kind": "star",
+        "name": "c3",
+        "text": "c3"
+      },
+      "written": "star c3 \"c3\""
+    },
+    {
+      "line": 11,
+      "node": {
+        "kind": "four-point-star",
+        "name": "c4",
+        "text": "c4"
+      },
+      "written": "four-point-star c4 \"c4\""
+    },
+    {
+      "line": 12,
+      "node": {
+        "kind": "six-point-star",
+        "name": "c5",
+        "text": "c5"
+      },
+      "written": "six-point-star c5 \"c5\""
+    },
+    {
+      "line": 13,
+      "node": {
+        "kind": "burst",
+        "name": "c6",
+        "text": "c6"
+      },
+      "written": "burst c6 \"c6\""
+    },
+    {
+      "line": 14,
+      "node": {
+        "kind": "bubble",
+        "name": "c7",
+        "text": "c7"
+      },
+      "written": "bubble c7 \"c7\""
+    },
+    {
+      "line": 15,
+      "node": {
+        "kind": "rect-bubble",
+        "name": "c8",
+        "text": "c8"
+      },
+      "written": "rect-bubble c8 \"c8\""
+    },
+    {
+      "line": 16,
+      "node": {
+        "kind": "pentagon",
+        "name": "c9",
+        "text": "c9"
+      },
+      "written": "pentagon c9 \"c9\""
+    },
+    {
+      "line": 17,
+      "node": {
+        "kind": "octagon",
+        "name": "c10",
+        "text": "c10"
+      },
+      "written": "octagon c10 \"c10\""
+    },
+    {
+      "line": 18,
+      "node": {
+        "kind": "cross",
+        "name": "c11",
+        "text": "c11"
+      },
+      "written": "cross c11 \"c11\""
+    },
+    {
+      "line": 19,
+      "node": {
+        "kind": "right-triangle",
+        "name": "c12",
+        "text": "c12"
+      },
+      "written": "right-triangle c12 \"c12\""
+    },
+    {
+      "line": 20,
+      "node": {
+        "kind": "forward-arrow",
+        "name": "c13",
+        "text": "c13"
+      },
+      "written": "forward-arrow c13 \"c13\""
+    },
+    {
+      "line": 21,
+      "node": {
+        "kind": "backward-arrow",
+        "name": "c14",
+        "text": "c14"
+      },
+      "written": "backward-arrow c14 \"c14\""
+    },
+    {
+      "line": 22,
+      "node": {
+        "kind": "double-arrow",
+        "name": "c15",
+        "text": "c15"
+      },
+      "written": "double-arrow c15 \"c15\""
+    },
+    {
+      "line": 23,
+      "node": {
+        "kind": "pie",
+        "name": "c16",
+        "text": "c16"
+      },
+      "written": "pie c16 \"c16\""
+    },
+    {
+      "line": 24,
+      "node": {
+        "kind": "ring-sector",
+        "name": "c17",
+        "text": "c17"
+      },
+      "written": "ring-sector c17 \"c17\""
+    },
+    {
+      "line": 25,
+      "node": {
+        "kind": "cube",
+        "name": "c18",
+        "text": "c18"
+      },
+      "written": "cube c18 \"c18\""
+    },
+    {
+      "line": 26,
+      "node": {
+        "kind": "collection",
+        "name": "c19",
+        "text": "c19"
+      },
+      "written": "collection c19 \"c19\""
+    },
+    {
+      "line": 27,
+      "node": {
+        "kind": "predefined-process",
+        "name": "d1",
+        "text": "d1"
+      },
+      "written": "predefined-process d1 \"d1\""
+    },
+    {
+      "line": 28,
+      "node": {
+        "kind": "data-process",
+        "name": "d2",
+        "text": "d2"
+      },
+      "written": "data-process d2 \"d2\""
+    },
+    {
+      "line": 29,
+      "node": {
+        "kind": "delay",
+        "name": "d3",
+        "text": "d3"
+      },
+      "written": "delay d3 \"d3\""
+    },
+    {
+      "line": 30,
+      "node": {
+        "kind": "manual-input",
+        "name": "d4",
+        "text": "d4"
+      },
+      "written": "manual-input d4 \"d4\""
+    },
+    {
+      "line": 31,
+      "node": {
+        "kind": "manual-operation",
+        "name": "d5",
+        "text": "d5"
+      },
+      "written": "manual-operation d5 \"d5\""
+    },
+    {
+      "line": 32,
+      "node": {
+        "kind": "off-page-connector",
+        "name": "d6",
+        "text": "d6"
+      },
+      "written": "off-page-connector d6 \"d6\""
+    },
+    {
+      "line": 33,
+      "node": {
+        "kind": "annotation",
+        "name": "d7",
+        "text": "d7"
+      },
+      "written": "annotation d7 \"d7\""
+    },
+    {
+      "line": 34,
+      "node": {
+        "kind": "tape",
+        "name": "d8",
+        "text": "d8"
+      },
+      "written": "tape d8 \"d8\""
+    },
+    {
+      "line": 35,
+      "node": {
+        "kind": "data-store-divided",
+        "name": "d9",
+        "text": "d9"
+      },
+      "written": "data-store-divided d9 \"d9\""
+    },
+    {
+      "line": 36,
+      "node": {
+        "kind": "data-store-open",
+        "name": "d10",
+        "text": "d10"
+      },
+      "written": "data-store-open d10 \"d10\""
+    },
+    {
+      "line": 37,
+      "node": {
+        "kind": "fragment",
+        "name": "e1",
+        "text": "e1"
+      },
+      "written": "fragment e1 \"e1\""
+    },
+    {
+      "line": 38,
+      "node": {
+        "kind": "fragment-top",
+        "name": "e2",
+        "text": "e2"
+      },
+      "written": "fragment-top e2 \"e2\""
+    },
+    {
+      "line": 39,
+      "node": {
+        "kind": "component",
+        "name": "e3",
+        "text": "e3"
+      },
+      "written": "component e3 \"e3\""
+    },
+    {
+      "line": 40,
+      "node": {
+        "kind": "component-box",
+        "name": "e4",
+        "text": "e4"
+      },
+      "written": "component-box e4 \"e4\""
+    },
+    {
+      "line": 41,
+      "node": {
+        "kind": "provided-interface",
+        "name": "e5",
+        "text": "e5"
+      },
+      "written": "provided-interface e5 \"e5\""
+    },
+    {
+      "line": 42,
+      "node": {
+        "kind": "required-interface",
+        "name": "e6",
+        "text": "e6"
+      },
+      "written": "required-interface e6 \"e6\""
+    },
+    {
+      "line": 43,
+      "node": {
+        "kind": "assembly",
+        "name": "e7",
+        "text": "e7"
+      },
+      "written": "assembly e7 \"e7\""
+    },
+    {
+      "line": 44,
+      "node": {
+        "kind": "boundary",
+        "name": "e8",
+        "text": "e8"
+      },
+      "written": "boundary e8 \"e8\""
+    },
+    {
+      "line": 45,
+      "node": {
+        "kind": "control",
+        "name": "e9",
+        "text": "e9"
+      },
+      "written": "control e9 \"e9\""
+    },
+    {
+      "line": 46,
+      "node": {
+        "kind": "entity",
+        "name": "e10",
+        "text": "e10"
+      },
+      "written": "entity e10 \"e10\""
+    }
+  ]
+}

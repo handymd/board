@@ -5,4 +5,5 @@ a.bottom@0.25 -> b.left@0.75
 a.left -> 0,300 straight
 -100,-60 -> a.top@0.1
 500,0 -- 600,100 dotted
+500,-200 -> 620,-120 elbow
 b -> b.right

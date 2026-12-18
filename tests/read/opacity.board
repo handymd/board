@@ -1,0 +1,8 @@
+circle a 0,0 200x200 "Plays chess" fill=blue opacity=0.4
+circle b 120,0 200x200 "Sings" fill=red-soft stroke=red color=text opacity=0.55 size=18 bold
+note n "Faint" opacity=1
+ink s 0,300 100x20 color=blue width=4 opacity=0.5 d=M0,0C30,20,60,-20,100,0
+rect c "Too much" opacity=1.5
+rect d "Nothing" opacity=0
+rect e "Percent" opacity=40%
+a -> b opacity=0.5

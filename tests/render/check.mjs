@@ -213,6 +213,14 @@ function check(answer, report) {
     const p = middle(boxes.get(a)), q = middle(boxes.get(b));
     if (!((q[0] - p[0]) * way[0] + (q[1] - p[1]) * way[1] > 0)) wrong.push(`${b} is not further ${answer.flow} than ${a}`);
   }
+  (answer.cells ?? []).forEach((row, r, rows) => row.forEach((name, c) => {
+    const at = name && boxes.get(name);
+    if (!at) return;
+    const left = row.slice(0, c).findLast(Boolean), above = rows.slice(0, r).map((up) => up[c]).findLast(Boolean);
+    const [l, u] = [boxes.get(left), boxes.get(above)];
+    if (l && l[0] + l[2] > at[0] + SAME) wrong.push(`${name} is not to the right of ${left}`);
+    if (u && u[1] + u[3] > at[1] + SAME) wrong.push(`${name} is not below ${above}`);
+  }));
   for (let i = 1; sequence && i < answer.columns.length; i++) {
     const [a, b] = [boxes.get(answer.columns[i - 1]), boxes.get(answer.columns[i])];
     if (a && b && a[0] + a[2] > b[0] + SAME) wrong.push(`${answer.columns[i]} is not to the right of ${answer.columns[i - 1]}`);

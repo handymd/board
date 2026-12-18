@@ -1,0 +1,18 @@
+row wall: todo doing done
+column todo gap=8: t1 a.b
+column doing: t1 bread stamps
+column done valign=bottom align=center :
+grid g 3: . mon tue am run swim
+grid h 2 gap=0 align=right: a b c
+grid i: a b
+grid j 0: a b
+row k a b
+row l: "a"
+row m wrap gap=-2 align=middle: a a
+row a b: c
+row
+row -> wall
+rect row "A node named row"
+text t1 "To do"
+rect mon ""
+rect tue

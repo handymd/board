@@ -20,6 +20,7 @@
 14. [Writing a board back](#14-writing-a-board-back)
 15. [Extensions](#15-extensions)
 16. [Conformance](#16-conformance)
+17. [What version 1 leaves out](#17-what-version-1-leaves-out)
 - [Appendix A. Grammar](#appendix-a-grammar)
 - [Appendix B. Color values](#appendix-b-color-values)
 
@@ -80,7 +81,7 @@ Each line is one of these:
 
 - **Blank:** empty, or only white space.
 - **A comment:** its first characters other than white space are `#`, `%%` or `//`.
-- **An item:** a node, a line between nodes, a group, or a layout line (section 5).
+- **An item:** a node, a line between nodes, a group, a layout line, or a row, column or grid (section 5).
 
 Comments and blank lines mean nothing, but a writer keeps them (section 14).
 
@@ -102,7 +103,7 @@ A reader splits an item's line into words.
 
 ### 4.3 Names
 
-A node or a group has a **name**: one or more Unicode letters (category L), decimal digits (category Nd), `-` and `_`. Combining marks (category M) are not allowed, so a word such as `नमस्ते` is not a name.
+A node, a group, or a row, column or grid has a **name**: one or more Unicode letters (category L), decimal digits (category Nd), `-` and `_`. Combining marks (category M) are not allowed, so a word such as `नमस्ते` is not a name.
 
 - `a`, `api-1`, `user_db` and `甲` are names.
 - `my.node`, `a b` and `"a"` are not.
@@ -130,7 +131,8 @@ A reader decides what an item's line is in this order:
    Before deciding, the reader splits words written without spaces (section 8.6).
 2. **A group** (section 9), if the first word is `group`.
 3. **A layout line** (section 10), if the first word is `layout`, or the line is `direction` followed by a single word.
-4. **A node** (section 6), otherwise.
+4. **A row, a column or a grid** (section 12.1), if the first word is `row`, `column` or `grid`.
+5. **A node** (section 6), otherwise.
 
 ## 6. Nodes
 
@@ -148,7 +150,7 @@ note d "A sticky note" fill=pink
 ### 6.1 The parts in order
 
 1. **The kind**: what the node is (section 7). It MUST NOT be quoted, and MUST be made of the characters a name is made of (section 4.3). Otherwise the line is an error.
-2. **The name** (section 4.3). Nodes and groups share one set of names. A second line that uses a name already used is an error. The first line keeps the name.
+2. **The name** (section 4.3). Nodes, groups, rows, columns and grids share one set of names. A second line that uses a name already used is an error. The first line keeps the name.
 3. **The position**, `x,y`, optional: the top left corner of the node's box.
 4. **The size**, `WxH`, optional: the box's width and height. Both MUST be greater than 0.
 5. **The text**, optional: one quoted word. It may hold several lines (`\n`).
@@ -174,7 +176,7 @@ Any other word there makes the line an error when the line gives no size, as the
 
 ### 6.2 Text
 
-A node shows its text. **A node with no position and no text shows its name.** So `rect a` shows `a`, and a board can be written as names alone.
+A node shows its text. **A node with no position and no text shows its name.** So `rect a` shows `a`, and a board can be written as names alone. An empty text, `rect a ""`, shows nothing.
 
 The text comes before the options. A quoted word after an option, or a second quoted word, is not read (section 13.2): `rect a bold "x"` shows `a`.
 
@@ -190,6 +192,7 @@ Alignment:
 | `fill=C` | a color (section 11) | the fill |
 | `stroke=C` | a color | the outline |
 | `color=C` | a color | the text's color |
+| `opacity=N` | a number above 0, at most 1 | how opaque the fill and the outline are (default 1). The text isn't faded |
 | `size=N` | a number > 0 | the font size, in board units |
 | `width=N` | a number > 0 | the outline's width |
 | `align=` | `left`, `center`, `right` | horizontal alignment of the text |
@@ -199,12 +202,15 @@ Alignment:
 | `flip=` | `h`, `v`, `hv` | the shape mirrored across, down, or both; its text is not mirrored |
 | `locked` | — | an editor SHOULD NOT let the node be moved, resized, restyled or deleted by hand until it is unlocked |
 
+- **`opacity=`** lets what lies behind show through: the overlap of two circles, or an area behind other nodes. Nodes are drawn in the order of their lines, so a later one lies over an earlier one.
+  - The text stays as it is, to be read. A text with no `color=` SHOULD be one that reads on the faded fill: white on a strong blue, the ink on the same blue at 0.3.
+  - It has no effect on a mind map.
 - A value MAY be quoted: `fill="#ff0000"` is `fill=#ff0000`.
 - An option a reader doesn't know, or a value it can't use, is not an error. It is left out of the drawing, kept in the line and reported (section 13.2).
 
 Defaults:
 
-- **Font size:** the renderer's choice. handy.md uses 14, and 24 on sticky notes.
+- **Font size:** the renderer's choice. handy.md uses 14, and 16 on sticky notes.
 - **Outline width:** the renderer's choice.
 - **Fill and outline:** see the kind (section 7) and section 11.
 
@@ -222,7 +228,7 @@ A renderer MUST draw these, each as the shape its name says:
 | `note` | `yellow` (note colors) | a sticky note, no outline |
 | `rect` | `card` | a rectangle |
 | `round-rect` | `card` | a rectangle with rounded corners |
-| `round-rect-2` | `gray-soft` | a capsule: fully rounded ends |
+| `capsule` | `gray-soft` | a rectangle with fully rounded ends: where a flow starts and ends |
 | `ellipse` | `gray-soft` | an ellipse |
 | `diamond` | `card` | a diamond: a decision |
 | `parallelogram` | `card` | a parallelogram: input or output |
@@ -231,22 +237,56 @@ A renderer MUST draw these, each as the shape its name says:
 | `triangle` | `card` | a triangle, pointing up |
 | `cylinder` | `gray-soft` | a cylinder: a database |
 | `queue` | `gray-soft` | a cylinder on its side: a queue |
-| `document-shape` | `card` | a page with a wavy bottom edge |
+| `document` | `card` | a page with a wavy bottom edge |
 | `cloud` | `gray-soft` | a cloud: something outside |
 | `actor` | `gray-soft` | a person |
 
 ### 7.2 Other kinds
 
-These kinds are an extension (section 15). A renderer that doesn't draw one MUST draw it as a `rect` of the same box. The names come from [Feishu's whiteboard](https://www.feishu.cn) shape types, kebab-cased.
+These 45 kinds are an extension (section 15). A renderer that doesn't draw one MUST draw it as a `rect` of the same box. The default fill is `card` unless the table says otherwise.
 
-| Default fill | Kinds |
+| Kind | Shape |
 |---|---|
-| `gray-soft` | `flow-chart-round-rect-2`, `data-flow-ellipse`, `flow-chart-cylinder`, `data-base`, `horiz-cylinder`, `actor-life-line` |
-| `text` | `state-start`, `state-end`, `state-concurrence` |
-| `none` | `data-store`, `brace`, `brace-reverse` |
-| `card` | `step`, `step-2`, `star`, `star-2`, `star-3`, `star-4`, `bubble`, `rect-bubble`, `pentagon`, `octagon`, `cross`, `forward-arrow`, `backward-arrow`, `double-arrow`, `condition-shape`, `condition-shape-2`, `predefined-process`, `delay-shape`, `off-page-connector`, `note-shape`, `data-process`, `data-store-2`, `data-store-3`, `manual-input`, `flow-chart-round-rect`, `flow-chart-diamond`, `flow-chart-parallelogram`, `flow-chart-trapezoid`, `flow-chart-hexagon`, `flow-chart-mq`, `data-flow-round-rect`, `data-flow-round-rect-3`, `class-interface`, `classifier`, `circular-ring`, `pie`, `right-triangle`, `mind-node-full-round-rect`, `mind-node-round-rect`, `mind-node-text`, `component-shape`, `component-shape-2`, `component-interface`, `component-required-interface`, `component-assembly`, `cube`, `boundary`, `control`, `entity`, `collection`, `object-life-line` |
-
-`circular-ring`, `pie`, `state-start`, `state-end`, `state-concurrence`, `component-interface`, `component-required-interface` and `component-assembly` show no text.
+| **Plain shapes** | |
+| `pentagon`, `octagon`, `cross` | as their names say |
+| `right-triangle` | a triangle with its right angle at the bottom left |
+| `star`, `four-point-star`, `six-point-star` | a star with five, four and six points |
+| `burst` | a star with many short points |
+| `chevron` | an arrow-shaped band, notched on the left and pointed on the right: a stage of a process |
+| `tag` | a rectangle pointed on the right |
+| `forward-arrow`, `backward-arrow`, `double-arrow` | a thick arrow to the right, to the left, and both ways |
+| `bubble`, `rect-bubble` | a speech bubble: an ellipse, and a rectangle |
+| `pie`, `ring-sector` | a circle, and a ring, without its top right quarter; no text |
+| `cube` | a box seen from above and the right |
+| `collection` | a card with another behind it |
+| `brace`, `brace-reverse` | a brace (`}`) at the left of the text, and one (`{`) at its right; fill `none` |
+| **Flowcharts** | |
+| `predefined-process` | a rectangle with a line down each side |
+| `data-process` | a rectangle with a line across it, under its top |
+| `manual-input` | a rectangle whose top slopes up to the right |
+| `manual-operation` | a trapezoid, wider at the top |
+| `delay` | a rectangle whose right end is round |
+| `off-page-connector` | a rectangle pointed at the bottom |
+| `annotation` | a page with its top right corner folded |
+| `tape` | a circle with a line along its bottom to the right: data read in sequence |
+| `data-store` | a line above and a line below; fill `none` |
+| `data-store-open` | a rectangle open on the right |
+| `data-store-divided` | a rectangle open on the right, with a line down it near the left |
+| **States** | |
+| `start` | a dot; fill `text`, no text |
+| `end` | a dot in a ring; fill `text`, no text |
+| `fork` | a bar, where a flow splits or joins; fill `text`, no text |
+| **UML and robustness diagrams** | |
+| `fragment` | a box with a tab across its top, as around part of a sequence diagram |
+| `fragment-top` | the same, with the text in its top half |
+| `component` | a box with two small boxes on its left side |
+| `component-box` | a box with a component's icon in its top right corner |
+| `provided-interface` | a circle on a line; no text |
+| `required-interface` | a half circle on a line; no text |
+| `assembly` | a provided interface in a required one; no text |
+| `boundary` | a circle with a bar on its left |
+| `control` | a circle with an arrowhead on its top |
+| `entity` | a circle on a line |
 
 This is how handy.md draws every kind (informative):
 
@@ -261,18 +301,15 @@ A reader MUST read a kind in any case: `Rect` is `rect`. It MUST also read these
 
 | Written | Read as |
 |---|---|
-| `capsule`, `stadium`, `pill` | `round-rect-2` |
+| `stadium`, `pill` | `capsule` |
 | `circle` | `ellipse`, as high as it is wide when sized to its text |
 | `oval` | `ellipse` |
 | `rectangle`, `box`, `square` | `rect` |
 | `rounded`, `roundrect` | `round-rect` |
 | `decision`, `rhombus` | `diamond` |
 | `database`, `db` | `cylinder` |
-| `document` | `document-shape` |
 | `person`, `user` | `actor` |
 | `sticky` | `note` |
-| `start` | `state-start` |
-| `end` | `state-end` |
 
 ### 7.4 Kinds nobody knows
 
@@ -281,6 +318,49 @@ A kind a reader doesn't know is not an error.
 - The node is drawn as a `rect`.
 - The line keeps the kind's name, so a later version that knows it draws it.
 - The reader reports the unknown kind (section 13.2).
+
+### 7.5 Earlier names
+
+Boards written before version 1 was final use other names for some kinds, most of them from [Feishu's whiteboard](https://www.feishu.cn), which handy.md's shapes follow. A reader MUST read the earlier names of the kinds it knows. A writer SHOULD NOT use them, except as section 14.1 allows.
+
+| Written | Read as |
+|---|---|
+| `round-rect-2`, `flow-chart-round-rect-2` | `capsule` |
+| `document-shape` | `document` |
+| `mind-node-full-round-rect`, `mind-node-round-rect`, `mind-node-text` | `rect` |
+| `flow-chart-round-rect`, `data-flow-round-rect`, `data-flow-round-rect-3`, `class-interface`, `object-life-line` | `round-rect` |
+| `data-flow-ellipse` | `ellipse` |
+| `flow-chart-diamond` | `diamond` |
+| `flow-chart-parallelogram` | `parallelogram` |
+| `flow-chart-hexagon` | `hexagon` |
+| `flow-chart-cylinder`, `data-base` | `cylinder` |
+| `horiz-cylinder` | `queue` |
+| `actor-life-line` | `actor` |
+| `classifier` | `predefined-process` |
+| `flow-chart-trapezoid` | `manual-operation` |
+| `flow-chart-mq` | `tape` |
+| `delay-shape` | `delay` |
+| `note-shape` | `annotation` |
+| `data-store-2` | `data-store-divided` |
+| `data-store-3` | `data-store-open` |
+| `step` | `chevron` |
+| `step-2` | `tag` |
+| `star-2` | `burst` |
+| `star-3` | `four-point-star` |
+| `star-4` | `six-point-star` |
+| `circular-ring` | `ring-sector` |
+| `state-start` | `start` |
+| `state-end` | `end` |
+| `state-concurrence` | `fork` |
+| `condition-shape` | `fragment` |
+| `condition-shape-2` | `fragment-top` |
+| `component-shape` | `component` |
+| `component-shape-2` | `component-box` |
+| `component-interface` | `provided-interface` |
+| `component-required-interface` | `required-interface` |
+| `component-assembly` | `assembly` |
+
+The numbers in the earlier names don't count anything: `star-4` has six points, and `star-3` has four.
 
 ## 8. Lines between nodes
 
@@ -302,6 +382,7 @@ a <-> 300,100
 | `a.top`, `a.right`, `a.bottom`, `a.left` | that side's anchor, its middle for most kinds |
 | `a.top@0.25` | a point on that side: from 0 to 1, left to right on the top and bottom, top to bottom on the left and right. The number MUST be greater than 0 and less than 1 |
 | `x,y` | a free point on the board |
+| `m/hotel`, `m/hotel.right` | the item named `hotel` of the mind map `m` (section 15.1) |
 | `m/2`, `m/2.right` | the second node of the mind map `m`, the root being 0 (section 15.1) |
 
 ### 8.2 Arrows
@@ -365,9 +446,9 @@ A line between nodes has at most one label. A reader MUST read each of these as 
 
 | Option | Values | Meaning |
 |---|---|---|
-| `elbow` | — | right angles with rounded corners (the default) |
+| `elbow` | — | right angles with rounded corners: the default of a line that joins a node, and of one with a `via=` |
 | `sharp` | — | right angles |
-| `straight` | — | a straight line |
+| `straight` | — | a straight line: the default between two points |
 | `curve` | — | a curve |
 | `via=x,y` | a point | a point the line passes through. Repeat it for each turn, in order. Editors write it to keep a route made by hand |
 | `start=H`, `end=H` | a head (section 8.3) | the heads |
@@ -375,6 +456,8 @@ A line between nodes has at most one label. A reader MUST read each of these as 
 | `width=N` | a number > 0 | the line's width |
 | `dashed`, `dotted` | — | the line's dash |
 | `label=` | text | the label (section 8.4) |
+
+A line between two points, such as `40,200 -> 520,200`, joins no node: it is an axis, a rule or a pointer, and goes straight unless it names a route or has a `via=`. When one of its ends is a node, it is an `elbow`.
 
 As on a node, an option a reader doesn't know, or a value it can't use, is left out of the drawing, kept and reported (section 13.2).
 
@@ -401,9 +484,9 @@ A chain is a line with more than two ends: `a -> b -> c`. It is one line between
 An end may name a node that no line declares.
 
 - The board then has a `round-rect` of that name, showing its name, placed and sized by the renderer. So `a -> b` alone is a board of two nodes.
-- No node is made for a group's name.
-- No node is made when the name belongs to a node whose line is an error (section 13.1). The line between nodes then isn't drawn, and a renderer SHOULD say so.
-- An `m/N` end with N greater than 0 never makes a node. `m/0` is `m`.
+- No node is made for the name of a group, a row, a column or a grid.
+- No node is made when the name belongs to a node whose line is an error (section 13.1). Such a line still takes the name it gives, as its second word, whatever is wrong after it: `rect e "open` takes the name `e`. The line between nodes then isn't drawn, and a renderer SHOULD say so.
+- An `m/item` or `m/N` end (section 15.1) never makes a node, except `m/0`, which is `m`.
 
 ## 9. Groups
 
@@ -497,7 +580,57 @@ Once a board is arranged by hand (a node moved, resized or added in an editor), 
 - For a line between nodes that the layout routed back against the flow, the sides it leaves and enters by: `c -> a` may become `c.right -> a.right`.
 - For a sequence diagram, what section 15.4 says.
 
+It leaves out the lines of rows, columns and grids (section 12.1), which have no more to place, and would say that a card is in a column it was moved out of.
+
 These lines change, so section 14's rule for unchanged lines doesn't keep them.
+
+### 12.1 Rows, columns and grids
+
+```
+row    name [option ...]: member member ...
+column name [option ...]: member member ...
+grid   name columns [option ...]: member member ...
+```
+
+They set out nodes that no line joins: cards, a comparison, a timetable. They can be used together with lines between nodes.
+
+```board
+row week: todo doing done
+column todo: t1 bread stamps
+column doing: t2 shelf
+column done: t3 letter
+text t1 "To do" bold
+text t2 "Doing" bold
+text t3 "Done" bold
+rect bread "Buy bread"
+rect stamps "Buy stamps"
+rect shelf "Put up the shelf"
+rect letter "Write to Anna"
+```
+
+- **A row** sets its members side by side, from left to right, and **a column** one under another, from top to bottom.
+- **A grid** fills its rows from left to right, with as many to a row as its number of columns, from 1 to 100: `grid g 3: a b c d e f` has two rows of three.
+- **A member** is a node, or another row, column or grid. It may be declared on a later line.
+  - A name that no line declares is a node of that name, as it is at the end of a line (section 8.8).
+  - `.` is an empty place: `grid g 3: . mon tue am run swim`.
+  - A name belongs to the first line that names it. Other lines that name it, or the same line a second time, are read, and don't place it again.
+- **They place only what has no position.** A member with a position stays where it is, and the others close up as if it weren't named.
+- They draw nothing, and don't make a group: each member is selected and moved on its own.
+- In a sequence diagram they mean nothing.
+
+Options stand between the name, or the number of columns, and the colon:
+
+| Option | Value | Meaning |
+|---|---|---|
+| `gap=` | a number from 0 | the space between members. `gap=0` joins them, as the parts of one bar |
+| `align=` | `left`, `center`, `right` | where a member goes that is narrower than its column |
+| `valign=` | `top`, `middle`, `bottom` | where a member goes that is lower than its row. `valign=bottom` stands the bars of a chart on one line |
+
+A renderer MUST keep the order: each member is wholly to the right of the one before it in its row, and wholly below the one above it in its column. The rest is its choice where the line doesn't say. A renderer SHOULD:
+
+- make boxes sized to their text as wide as the others in their column, and as high as the others in their row, so that cards match
+- leave room between two members that a line joins, for the line and its label
+- lay out a row, a column or a grid as one thing when lines between nodes join it to something else, and otherwise one under another, in the order of the lines, or side by side after `layout right`
 
 ## 13. Mistakes
 
@@ -514,9 +647,10 @@ These are errors:
 - A node line whose kind is quoted, or isn't a word of letters, digits, `-` and `_` (such as `[x]`).
 - A name that isn't a name, such as `my.node`.
 - A word where the position or the size belongs (section 6.1).
-- A name used by an earlier node or group.
+- A name used by an earlier node, group, row, column or grid.
 - An end that isn't an end, a side that isn't a side (`a.middle`), or an `@` number that isn't between 0 and 1.
 - A group without a colon, or with a member that isn't a name.
+- A row, a column or a grid without a colon, with a member that is neither a name nor `.`, or a grid without its number of columns.
 - A layout line with a direction it doesn't know, or with more than one word after `layout`.
 - An `ink` node without a position and a size, or with a path that can't be drawn (section 15.2).
 
@@ -527,7 +661,7 @@ A line that can be read, but holds something the reader doesn't know or can't us
 | Part | What is drawn |
 |---|---|
 | A kind the reader doesn't know | a `rect` |
-| An option it doesn't know (`shadow`) | the node or line without it |
+| An option it doesn't know (`shadow`) | the node, the line or the row without it |
 | A value it can't use (`align=middle`, `size=0`, `fill=#12`) | the default |
 | A color name no color has (`fill=lightblue`) | the default color |
 | A second text, or a text after an option | the first text |
@@ -543,19 +677,21 @@ When a writer writes a board back:
 
 1. **A line whose item hasn't changed MUST be written exactly as it was**, byte for byte. This includes:
    - comments, blank lines and errors
-   - other spellings (section 8, section 7.3)
+   - other spellings (sections 7.3, 7.5 and 8)
    - parts that weren't read (section 13.2)
    So a board that nobody changed is written back identical.
 2. **A line whose item changed** is written in the board's own form (section 14.1). Parts that weren't read are written after the rest of the line, as they were written. A color name no color has is the exception: it stays in its option, as in `fill=lightblue`.
 3. **A chain** is written back as the one line it was while none of its lines between nodes has changed. Once one changes or is deleted, each of its lines is written on a line of its own.
 4. **New items** are written after the last line, unless the editor puts them elsewhere.
 
+Line endings belong to the file that holds the board. A writer SHOULD keep the ones the file uses, and MAY write them all as LF.
+
 ### 14.1 The board's own form
 
 The board's own form is:
 
 - **A node:** `kind name x,y WxH "text"`, then its options in this order:
-  1. `fill=`, `stroke=`, `color=`, `size=`, `align=`, `valign=`
+  1. `fill=`, `stroke=`, `color=`, `opacity=`, `size=`, `align=`, `valign=`
   2. `dashed` or `dotted`, then `width=`
   3. `bold`, `italic`, `underline`, `strike`
   4. `flip=`, `locked`
@@ -566,9 +702,11 @@ The board's own form is:
   - options the line doesn't set. An option that is set is written, even when it equals the default, such as `fill=card`
 
   The kind is written by its own name, in lowercase: `box a` changed becomes `rect a …`. A `circle` is the exception, and is written `circle`, so that it stays as high as it is wide.
-- **A stroke** (`ink`): `ink name x,y WxH`, then `highlight`, `color=`, `width=`, `w=`, the parts not read, and `d=` last.
+
+  A writer MAY write a kind by another name that section 7.3 or 7.5 gives it, when the board is also read by programs that don't know the kind's own name yet. handy.md does this for the kinds it has renamed: it writes `star-4`, which its earlier versions draw, and reads `six-point-star` too.
+- **A stroke** (`ink`): `ink name x,y WxH`, then `highlight`, `color=`, `width=`, `opacity=`, `w=`, the parts not read, and `d=` last.
 - **A line between nodes:** `from arrow to`, then:
-  1. the route, unless it is `elbow`, which is never written
+  1. the route. `elbow` is written only on a line between two points, where every route is, so that an earlier reader draws the same line
   2. `"label"`
   3. each `via=`
   4. `start=` and `end=`, for heads other than `arrow` (the arrow says where those are)
@@ -580,7 +718,8 @@ The board's own form is:
 - **A layout line:** `layout direction`.
 - **Numbers** are written with at most two decimals, without trailing zeros, and never as `-0`. A size is at least `0.01`. An `@` number has at most three decimals.
 - **Text** is quoted, with `"`, `\`, line feeds and carriage returns escaped as in section 4.2.
-- **A node with no position and no text** is written with the text it shows, its name: `rect a` changed becomes `rect a "a"`.
+- **A row, a column or a grid:** `row name: member member`, with a grid's columns after its name, then `gap=`, `align=`, `valign=` and the parts not read before the colon: `grid name 3 gap=8: a b c`.
+- **A node with no position and no text** is written with the text it shows, its name: `rect a` changed becomes `rect a "a"`. One that shows nothing is written with `""`.
 
 ## 15. Extensions
 
@@ -588,15 +727,29 @@ These are part of version 1, but a reader or renderer MAY leave them out (sectio
 
 ### 15.1 Parts of a mind map
 
-`m/N` is the Nth node of the mind map `m` (section 15.3), counting the list's items in order, with the root as 0. `m/0` is the same as `m`.
+An end can be one item of a mind map (section 15.3), by its name or by its number.
 
-- If `m` isn't a mind map, `m/N` is `m`.
-- If N is past the map's last node, `m/N` is the root.
+```board
+mindmap trip 40,40 "- Trip\n  - Tickets\n  - Hotel ^hotel\n    - Kyoto"
+rect b 400,40 "Booking"
+trip/hotel -> b
+```
+
+- **`m/item`** is the item of the map `m` with that name. An item is named at the end of its first line, after white space: `- Hotel ^hotel` reads "Hotel" and is named `hotel`.
+  - A name is made of letters, digits, `-` and `_`, and not of digits alone. Upper and lower case differ. Anything else after a `^` is text, as in `10 ^2`.
+  - A name isn't part of the item's text and isn't shown.
+  - `\^` at that place is a `^` that names nothing: `- Hotel \^hotel` reads "Hotel ^hotel". In the line, inside quotes, it is written `\\^`.
+  - If two items of a map have the same name, the first has it.
+- **`m/N`**, with digits alone, is the Nth node of the map, counting the list's items in order, with the root as 0. `m/0` is the same as `m`.
+- If `m` isn't a mind map, `m/item` and `m/N` are `m`.
+- If the map has no item of that name, or N is past its last node, the end is the root.
+
+A number changes its meaning when an item is added before it, so a name is better in a board that people or programs edit as text. A writer that changes a map's list MUST keep the names of the items that stay, and MUST change the numbers so that each line stays on its item.
 
 ### 15.2 Hand-drawn strokes: `ink`
 
 ```
-ink name x,y WxH [highlight] [color=C] [width=N] [w=W,W,...] d=PATH
+ink name x,y WxH [highlight] [color=C] [width=N] [opacity=N] [w=W,W,...] d=PATH
 ```
 
 ```board
@@ -614,6 +767,7 @@ A stroke drawn by hand is a node of kind `ink`. It MUST have a position and a si
 - **The box** is the center line's box, grown on each side by half the widest width. Moving or resizing the stroke changes the box alone: a renderer maps the center line onto the box minus that margin.
 - **`width=`** is the width in board units (default 2).
 - **`color=`** is the color: `text` by default, `yellow` for a highlighter.
+- **`opacity=`** is how opaque the ink is, as on a node (section 6.3). A highlighter's own opacity is multiplied by it.
   - A stroke's named colors are a pen's, stronger than fills. handy.md's values (light, dark) are:
     - `text` `#2b2f36` `#e8e8e8`
     - `gray` `#646a73` `#a6a6a6`
@@ -642,7 +796,7 @@ mindmap name [x,y] "list"
 mindmap trip 40,40 "- Trip\n  - Tickets\n  - Hotel\n    - Kyoto"
 ```
 
-A mind map's text is a Markdown list, one item a line, nested by indentation.
+A mind map's text is a Markdown list, one item a line, nested by indentation. An item can have a name, for lines between nodes (section 15.1).
 
 - **The root** is the list's one top-level item. If there are several, the root is empty and they are its children. A text that isn't a list is a root alone.
 - **The position** is the root's top left corner.
@@ -680,13 +834,58 @@ There are three levels:
 
 The [`tests/read`](tests/read) folder has a board for each topic of this specification, and the answer a reader gives for it. See [`tests/README.md`](tests/README.md).
 
+The [`tests/render`](tests/render) folder has boards for renderers, with what any renderer draws of each, and a script that checks it. See [`tests/render/README.md`](tests/render/README.md).
+
+## 17. What version 1 leaves out
+
+This section is informative, except for the names it keeps free.
+
+Version 1 is for diagrams. It leaves these out on purpose:
+
+- **Pictures.** A board is text, and a picture would have to be a file beside it.
+- **Frames and sections.** A `group` draws nothing: it says what moves together. A `row`, a `column` and a `grid` draw nothing either. A drawn area with a title can be a large node on an earlier line, under the others.
+- **Rotation.** A shape can be mirrored (`flip=`), not turned.
+- **Rich text.** The styles of section 6.3 are for all of a node's text. One word can't be bold on its own.
+- **Links** to a page or to another note.
+- **The participants of a sequence diagram arranged by hand.** Its messages are then lines between points, which no longer say who sends what (section 15.4).
+
+### 17.1 How a later version can add to the format
+
+Section 13.2 is what makes room for later versions. A reader of version 1 draws a kind it doesn't know as a `rect`, leaves out an option it doesn't know, and keeps both in the line. So a later version can add two things without breaking the readers there are:
+
+- **A new kind.** Its line SHOULD give a position, a size and a text that says something as it is, as that is what a reader of version 1 draws.
+- **A new option**, `key=value`, on a node or on a line between nodes. What is drawn without it SHOULD still make sense.
+
+A later version can't add the following without breaking version 1. A reader of version 1 takes the line as an error, and draws nothing for it:
+
+- a new first word that isn't followed by a name, or a name with other characters in it
+- another form of position, size or end
+- a word after a group's colon that isn't a member
+- a word of its own straight after the name of a node without a size, where section 6.1 allows only its flags
+- another word on the layout line
+
+### 17.2 What is kept free
+
+Version 1 gives these kinds and options no meaning. Other programs SHOULD NOT use them for something of their own, so that a later version can define them as described here.
+
+| Left out | Could be added as | A reader of version 1 draws |
+|---|---|---|
+| Pictures | a kind `image`, with the file in `src=`: `image p 40,40 320x200 "The old office" src="assets/office.png"` | a rectangle of the picture's size, showing its text |
+| Frames | a kind `frame`, its text the title: `frame f 0,0 600x400 "Backend"`. What is in it says so with an option, `in=f` | a rectangle under what is on it, its title in the middle |
+| Rotation | an option `rotate=30`, in degrees, clockwise about the middle of the box, which is written as it is before it is turned | the shape upright |
+| Rich text | an option `markup=markdown`, which says how to read the node's text | the text with its marks, such as `**plan**` |
+| Who sends and receives a message, in a sequence diagram arranged by hand | options `from=user to=app` on the message's line, which is between two points by then (section 15.4) | the message, as a line between two points |
+| Links | an option `link=https://example.com`, on a node or a line between nodes | the node or the line, without its link |
+
+[`tests/read/later.board`](tests/read/later.board) has a line of each. A reader of version 1 that passes it is ready for them.
+
 ## Appendix A. Grammar
 
 This grammar is informative. Sections 4 to 10 decide. `SP` is white space, `WORD` a word that isn't quoted, `QUOTED` a quoted word.
 
 ```
 board      = *(line EOL) [line]
-line       = blank / comment / edge / group / layout / node
+line       = blank / comment / edge / group / layout / arrange / node
 comment    = *SP ("#" / "%%" / "//") *any
 
 node       = kind SP name [SP point] [SP size] [SP QUOTED] *(SP option)
@@ -697,7 +896,7 @@ size       = number "x" number
 option     = flag / key "=" (WORD / QUOTED)
 
 edge       = end SP arrow SP end *(SP arrow SP end) [SP label] *(SP option)
-end        = point / name ["/" digits] ["." side ["@" number]]
+end        = point / name ["/" (name / digits)] ["." side ["@" number]]
 side       = "top" / "right" / "bottom" / "left"
 arrow      = "->" / "<-" / "<->" / "--"
            / "-->" / "<--" / "<-->" / "---"
@@ -706,6 +905,8 @@ arrow      = "->" / "<-" / "<->" / "--"
 label      = QUOTED / ":" *any / "label=" (WORD / QUOTED)
 
 group      = "group" SP name [SP] ":" *(SP name)
+arrange    = ("row" SP name / "column" SP name / "grid" SP name SP 1*digit) *(SP option)
+             [SP] ":" *(SP (name / "."))
 layout     = "layout" [SP direction] / "direction" SP direction
 direction  = "down" / "right" / "up" / "left" / "sequence"
            / "TD" / "TB" / "LR" / "BT" / "RL" / "vertical" / "horizontal"

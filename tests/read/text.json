@@ -31,10 +31,9 @@
       "line": 4,
       "node": {
         "kind": "rect",
-        "name": "d",
-        "text": "d"
+        "name": "d"
       },
-      "written": "rect d \"d\""
+      "written": "rect d \"\""
     }
   ]
 }

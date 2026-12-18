@@ -1,0 +1,9 @@
+diamond weather 0,60 200x110 "Saturday's weather?"
+round-rect hike 290,0 170x56 "Hike to the lake"
+round-rect museum 290,174 170x56 "The train museum"
+capsule dinner 550,87 170x56 "Dinner at Lina's" fill=yellow-soft
+weather -> hike "dry"
+weather -> museum "rain"
+hike -> dinner
+museum -> dinner
+note boots 490,-90 150x110 "Bring dry socks!"

@@ -1,0 +1,126 @@
+{
+  "items": [
+    {
+      "line": 1,
+      "node": {
+        "at": [
+          0,
+          0
+        ],
+        "fill": "blue",
+        "kind": "ellipse",
+        "name": "a",
+        "opacity": 0.4,
+        "size": [
+          200,
+          200
+        ],
+        "text": "Plays chess"
+      },
+      "written": "circle a 0,0 200x200 \"Plays chess\" fill=blue opacity=0.4"
+    },
+    {
+      "line": 2,
+      "node": {
+        "at": [
+          120,
+          0
+        ],
+        "bold": true,
+        "color": "text",
+        "fill": "red-soft",
+        "fontSize": 18,
+        "kind": "ellipse",
+        "name": "b",
+        "opacity": 0.55,
+        "size": [
+          200,
+          200
+        ],
+        "stroke": "red",
+        "text": "Sings"
+      },
+      "written": "circle b 120,0 200x200 \"Sings\" fill=red-soft stroke=red color=text opacity=0.55 size=18 bold"
+    },
+    {
+      "line": 3,
+      "node": {
+        "kind": "note",
+        "name": "n",
+        "opacity": 1,
+        "text": "Faint"
+      },
+      "written": "note n \"Faint\" opacity=1"
+    },
+    {
+      "line": 4,
+      "node": {
+        "at": [
+          0,
+          300
+        ],
+        "color": "blue",
+        "d": "M0,0C30,20,60,-20,100,0",
+        "kind": "ink",
+        "name": "s",
+        "opacity": 0.5,
+        "size": [
+          100,
+          20
+        ],
+        "width": 4
+      },
+      "written": "ink s 0,300 100x20 color=blue width=4 opacity=0.5 d=M0,0C30,20,60,-20,100,0"
+    },
+    {
+      "ignored": 1,
+      "line": 5,
+      "node": {
+        "extra": "opacity=1.5",
+        "kind": "rect",
+        "name": "c",
+        "text": "Too much"
+      },
+      "written": "rect c \"Too much\" opacity=1.5"
+    },
+    {
+      "ignored": 1,
+      "line": 6,
+      "node": {
+        "extra": "opacity=0",
+        "kind": "rect",
+        "name": "d",
+        "text": "Nothing"
+      },
+      "written": "rect d \"Nothing\" opacity=0"
+    },
+    {
+      "ignored": 1,
+      "line": 7,
+      "node": {
+        "extra": "opacity=40%",
+        "kind": "rect",
+        "name": "e",
+        "text": "Percent"
+      },
+      "written": "rect e \"Percent\" opacity=40%"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "extra": "opacity=0.5",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "ignored": 1,
+      "line": 8,
+      "written": "a -> b opacity=0.5"
+    }
+  ]
+}
