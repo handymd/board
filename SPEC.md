@@ -759,6 +759,8 @@ There are three levels:
 
 The [`tests/read`](tests/read) folder has a board for each topic of this specification, and the answer a reader gives for it. See [`tests/README.md`](tests/README.md).
 
+The [`tests/render`](tests/render) folder has boards for renderers, with what any renderer draws of each, and a script that checks it. See [`tests/render/README.md`](tests/render/README.md).
+
 ## 17. What version 1 leaves out
 
 This section is informative, except for the names it keeps free.

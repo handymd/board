@@ -1,0 +1,4 @@
+weather -> hike "dry"
+weather -> museum "rain"
+hike -> dinner
+museum -> dinner
