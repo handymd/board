@@ -377,6 +377,7 @@ a <-> 300,100
 | `a.top`, `a.right`, `a.bottom`, `a.left` | that side's anchor, its middle for most kinds |
 | `a.top@0.25` | a point on that side: from 0 to 1, left to right on the top and bottom, top to bottom on the left and right. The number MUST be greater than 0 and less than 1 |
 | `x,y` | a free point on the board |
+| `m/hotel`, `m/hotel.right` | the item named `hotel` of the mind map `m` (section 15.1) |
 | `m/2`, `m/2.right` | the second node of the mind map `m`, the root being 0 (section 15.1) |
 
 ### 8.2 Arrows
@@ -478,7 +479,7 @@ An end may name a node that no line declares.
 - The board then has a `round-rect` of that name, showing its name, placed and sized by the renderer. So `a -> b` alone is a board of two nodes.
 - No node is made for a group's name.
 - No node is made when the name belongs to a node whose line is an error (section 13.1). Such a line still takes the name it gives, as its second word, whatever is wrong after it: `rect e "open` takes the name `e`. The line between nodes then isn't drawn, and a renderer SHOULD say so.
-- An `m/N` end with N greater than 0 never makes a node. `m/0` is `m`.
+- An `m/item` or `m/N` end (section 15.1) never makes a node, except `m/0`, which is `m`.
 
 ## 9. Groups
 
@@ -667,10 +668,24 @@ These are part of version 1, but a reader or renderer MAY leave them out (sectio
 
 ### 15.1 Parts of a mind map
 
-`m/N` is the Nth node of the mind map `m` (section 15.3), counting the list's items in order, with the root as 0. `m/0` is the same as `m`.
+An end can be one item of a mind map (section 15.3), by its name or by its number.
 
-- If `m` isn't a mind map, `m/N` is `m`.
-- If N is past the map's last node, `m/N` is the root.
+```board
+mindmap trip 40,40 "- Trip\n  - Tickets\n  - Hotel ^hotel\n    - Kyoto"
+rect b 400,40 "Booking"
+trip/hotel -> b
+```
+
+- **`m/item`** is the item of the map `m` with that name. An item is named at the end of its first line, after white space: `- Hotel ^hotel` reads "Hotel" and is named `hotel`.
+  - A name is made of letters, digits, `-` and `_`, and not of digits alone. Upper and lower case differ. Anything else after a `^` is text, as in `10 ^2`.
+  - A name isn't part of the item's text and isn't shown.
+  - `\^` at that place is a `^` that names nothing: `- Hotel \^hotel` reads "Hotel ^hotel". In the line, inside quotes, it is written `\\^`.
+  - If two items of a map have the same name, the first has it.
+- **`m/N`**, with digits alone, is the Nth node of the map, counting the list's items in order, with the root as 0. `m/0` is the same as `m`.
+- If `m` isn't a mind map, `m/item` and `m/N` are `m`.
+- If the map has no item of that name, or N is past its last node, the end is the root.
+
+A number changes its meaning when an item is added before it, so a name is better in a board that people or programs edit as text. A writer that changes a map's list MUST keep the names of the items that stay, and MUST change the numbers so that each line stays on its item.
 
 ### 15.2 Hand-drawn strokes: `ink`
 
@@ -721,7 +736,7 @@ mindmap name [x,y] "list"
 mindmap trip 40,40 "- Trip\n  - Tickets\n  - Hotel\n    - Kyoto"
 ```
 
-A mind map's text is a Markdown list, one item a line, nested by indentation.
+A mind map's text is a Markdown list, one item a line, nested by indentation. An item can have a name, for lines between nodes (section 15.1).
 
 - **The root** is the list's one top-level item. If there are several, the root is empty and they are its children. A text that isn't a list is a root alone.
 - **The position** is the root's top left corner.
@@ -770,6 +785,7 @@ Version 1 is for diagrams. It leaves these out on purpose:
 - **Rotation.** A shape can be mirrored (`flip=`), not turned.
 - **Rich text.** The styles of section 6.3 are for all of a node's text. One word can't be bold on its own.
 - **Links** to a page or to another note.
+- **The participants of a sequence diagram arranged by hand.** Its messages are then lines between points, which no longer say who sends what (section 15.4).
 
 ### 17.1 How a later version can add to the format
 
@@ -796,6 +812,7 @@ Version 1 gives these kinds and options no meaning. Other programs SHOULD NOT us
 | Frames | a kind `frame`, its text the title: `frame f 0,0 600x400 "Backend"`. What is in it says so with an option, `in=f` | a rectangle under what is on it, its title in the middle |
 | Rotation | an option `rotate=30`, in degrees, clockwise about the middle of the box, which is written as it is before it is turned | the shape upright |
 | Rich text | an option `markup=markdown`, which says how to read the node's text | the text with its marks, such as `**plan**` |
+| Who sends and receives a message, in a sequence diagram arranged by hand | options `from=user to=app` on the message's line, which is between two points by then (section 15.4) | the message, as a line between two points |
 | Links | an option `link=https://example.com`, on a node or a line between nodes | the node or the line, without its link |
 
 [`tests/read/later.board`](tests/read/later.board) has a line of each. A reader of version 1 that passes it is ready for them.
@@ -817,7 +834,7 @@ size       = number "x" number
 option     = flag / key "=" (WORD / QUOTED)
 
 edge       = end SP arrow SP end *(SP arrow SP end) [SP label] *(SP option)
-end        = point / name ["/" digits] ["." side ["@" number]]
+end        = point / name ["/" (name / digits)] ["." side ["@" number]]
 side       = "top" / "right" / "bottom" / "left"
 arrow      = "->" / "<-" / "<->" / "--"
            / "-->" / "<--" / "<-->" / "---"

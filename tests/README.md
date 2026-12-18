@@ -47,12 +47,13 @@ A **node** has:
 - `size`. Absent when the line has none.
 - `text`: what the node shows. For a node with no position and no text, that is its name.
 - Its options, when they are set: `fill`, `stroke`, `color`, `fontSize`, `align`, `valign`, `dash`, `width`, `bold`, `italic`, `underline`, `strike`, `flip`, `locked`.
+- For `mindmap` only: `items`, the names its items have (section 15.1) and the number of the node each is on. Only for a reader that reads mind maps.
 - For `ink` only: `highlight`, `d`, `w`.
 - `extra`: the parts not read, as written.
 
 An **edge** has:
 
-- `from` and `to`. An end is either `{ "node", "side", "along", "part" }`, with only what the end gives, or `{ "at": [x, y] }`.
+- `from` and `to`. An end is either `{ "node", "side", "along", "part" }`, with only what the end gives (`part` is the number or the name after the `/`), or `{ "at": [x, y] }`.
 - `start` and `end`: the heads.
 - `route`.
 - `label`, `via`, `color`, `dash`, `width` and `extra`, when they are set.
