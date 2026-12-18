@@ -355,14 +355,14 @@ group furniture: corner office sleep shelf tub
 
 ### A mind map
 
-Lines join two of the map's nodes to sticky notes.
+The whole map is one node, and its text is a Markdown list. Lines join two of its branches to sticky notes.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="kyoto-dark.png"><img src="kyoto-light.png" width="640" alt="A mind map of a trip to Kyoto, with lines from two of its nodes to sticky notes."></picture>
 
 [`kyoto.board`](kyoto.board)
 
 ```
-# The map's text is a Markdown list. Its root is kyoto/0, and kyoto/3 is the night train.
+# The whole map is one node, and its text is a Markdown list. Its root is kyoto/0, and kyoto/3 is the night train.
 mindmap kyoto 0,120 "- Kyoto in November\n  - Getting there\n    - Flights\n    - Night train from Tokyo\n  - Leaves\n    - Tofuku-ji, early\n    - Eikando, lit up at night\n  - Eat\n    - Tofu hot pot\n    - Nishiki market\n    - Anything with yuzu\n  - Pack\n    - Good shoes\n    - Umbrella"
 note tickets 620,-10 150x110 "Sells out a month ahead!" fill=pink
 note quiet 620,130 150x110 "Opens at 8:30, before the buses"

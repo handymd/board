@@ -26,7 +26,7 @@ const parts = [
     ["Routes and arrowheads", "ways-to-work", 600, "Straight, curved, rounded and sharp lines, and a route of its own with `via=`.", "Ways from home to work: on foot, by bike through the park, by bus, and past the bakery."],
     ["A class diagram", "playlist", 520, "The arrowheads say how classes relate.", "The classes of a music player: playlists and albums have tracks, and songs and episodes are tracks."],
     ["Groups", "flat", 560, "The furniture moves in groups, and the walls are locked.", "The floor plan of a flat, with its furniture."],
-    ["A mind map", "kyoto", 640, "Lines join two of the map's nodes to sticky notes.", "A mind map of a trip to Kyoto, with lines from two of its nodes to sticky notes."],
+    ["A mind map", "kyoto", 640, "The whole map is one node, and its text is a Markdown list. Lines join two of its branches to sticky notes.", "A mind map of a trip to Kyoto, with lines from two of its nodes to sticky notes."],
     ["Handwriting", "balcony", 460, "A pen whose width varies, a highlighter, and a group for each drawing. An editor writes these lines, not a person.", "Three pots with tomatoes, basil and mint, the sun, and handwriting that says to water on Sunday, with Sunday highlighted."],
   ]],
 ];
