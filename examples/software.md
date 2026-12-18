@@ -348,34 +348,41 @@ test -> req "verifies" dashed
 
 ## Git branches
 
-Dots and thick straight lines, each with a place.
+A lane for each branch, its name at the left. Commits are rings the same distance apart, and `curve` lines leave and join the main lane.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="branches-dark.png"><img src="branches-light.png" width="640" alt="A main branch, a feature that is merged, and a hotfix."></picture>
 
-[`branches.board`](branches.board)
+<details>
+<summary>The text of <code>branches.board</code>, 24 lines</summary>
 
 ```
-text main 10,150 "main" bold color=blue
-text feat 150,40 "feature/search" bold color=green
-text hot 420,250 "hotfix" bold color=red
-60,200 -- 660,200 straight width=3 color=blue
-170,200 -- 230,90 straight width=3 color=green
-230,90 -- 390,90 straight width=3 color=green
-390,90 -- 450,200 straight width=3 color=green
-450,200 -- 500,290 straight width=3 color=red
-500,290 -- 560,200 straight width=3 color=red
-circle c1 50,190 20x20 "" fill=blue stroke=blue
-circle c2 160,190 20x20 "" fill=blue stroke=blue
-circle c3 300,190 20x20 "" fill=blue stroke=blue
-circle c4 440,190 20x20 "" fill=blue stroke=blue
-circle c5 550,190 20x20 "" fill=blue stroke=blue
-circle f1 220,80 20x20 "" fill=green stroke=green
-circle f2 300,80 20x20 "" fill=green stroke=green
-circle f3 380,80 20x20 "" fill=green stroke=green
-circle h1 490,280 20x20 "" fill=red stroke=red
-capsule t1 268,225 84x30 "v1.0" fill=yellow
-capsule t2 560,225 84x30 "v1.0.1" fill=yellow
+text feat 0,21 120x24 "feature/search" color=blue
+text main 0,91 120x24 "main" bold
+text hot 0,161 120x24 "hotfix" color=orange
+circle m1 150,94 18x18 "" fill=card stroke=text width=3
+circle m2 222,94 18x18 "" fill=card stroke=text width=3
+circle f1 294,24 18x18 "" fill=card stroke=blue width=3
+circle m3 366,94 18x18 "" fill=card stroke=text width=3
+circle f2 366,24 18x18 "" fill=card stroke=blue width=3
+circle f3 438,24 18x18 "" fill=card stroke=blue width=3
+circle m4 510,94 18x18 "" fill=card stroke=text width=3
+circle h1 582,164 18x18 "" fill=card stroke=orange width=3
+circle m5 654,94 18x18 "" fill=card stroke=text width=3
+capsule v1 349,58 52x24 "v1.0" size=12
+capsule v2 635,58 56x24 "v1.0.1" size=12
+m1 -- m2 width=3 color=text
+m2 -- m3 width=3 color=text
+m3 -- m4 width=3 color=text
+m4 -- m5 width=3 color=text
+m2.right -- f1.left curve width=3 color=blue
+f1 -- f2 width=3 color=blue
+f2 -- f3 width=3 color=blue
+f3.right -- m4.left curve width=3 color=blue
+m4.right -- h1.left curve width=3 color=orange
+h1.right -- m5.left curve width=3 color=orange
 ```
+
+</details>
 
 ## Packet
 

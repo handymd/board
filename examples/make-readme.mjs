@@ -42,7 +42,7 @@ const families = [
     ["Robustness diagram", "健壮性图", "search-page", 480, "`boundary`, `control` and `entity` are shapes of their own.", "A reader uses a search page, which finds books and loans."],
     ["Event model", "事件模型", "booking", 640, "A color for each kind of step.", "Booking a room as a screen, a command, an event, a view and a screen."],
     ["Requirements", "需求图", "speed", 340, "What contains, satisfies and verifies a requirement is said on the lines.", "Two requirements on speed, an image server and a speed test."],
-    ["Git branches", "Git 分支图", "branches", 640, "Dots and thick straight lines, each with a place.", "A main branch, a feature that is merged, and a hotfix."],
+    ["Git branches", "Git 分支图", "branches", 640, "A lane for each branch, its name at the left. Commits are rings the same distance apart, and `curve` lines leave and join the main lane.", "A main branch, a feature that is merged, and a hotfix."],
     ["Packet", "报文格式", "udp", 620, "Rows with `gap=0`, and sizes that stand for the bits.", "The start of a UDP packet: ports, length, checksum and data."],
     ["Syntax diagram", "语法图", "number", 600, "Lines that skip a part or repeat it.", "How a number is written: a sign or none, digits, and a point with more digits or none."],
     ["Blocks", "框图", "parts", 460, "Two columns side by side, with lines between their members.", "What people see, a website and a phone app, beside what runs behind it, an API and a store."],

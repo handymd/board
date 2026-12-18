@@ -48,7 +48,7 @@ If you know Mermaid, see [its kinds of diagram, one by one](mermaid.md).
 | [Robustness diagram](software.md#robustness-diagram) | `boundary`, `control` and `entity` are shapes of their own. | Lines |
 | [Event model](software.md#event-model) | A color for each kind of step. | Lines |
 | [Requirements](software.md#requirements) | What contains, satisfies and verifies a requirement is said on the lines. | Lines |
-| [Git branches](software.md#git-branches) | Dots and thick straight lines, each with a place. | Places |
+| [Git branches](software.md#git-branches) | A lane for each branch, its name at the left. Commits are rings the same distance apart, and `curve` lines leave and join the main lane. | Places |
 | [Packet](software.md#packet) | Rows with `gap=0`, and sizes that stand for the bits. | Rows and columns |
 | [Syntax diagram](software.md#syntax-diagram) | Lines that skip a part or repeat it. | Lines |
 | [Blocks](software.md#blocks) | Two columns side by side, with lines between their members. | Rows and columns |
