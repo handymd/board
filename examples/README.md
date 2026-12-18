@@ -2,7 +2,7 @@
 
 <!-- Written by make-readme.mjs from the .board files. Change those, and run it again. -->
 
-75 scenes, each a file of its own here, with its picture for a light and a dark page. handy.md drew the pictures. [One board in three steps](../README.md#one-board-in-three-steps) is in [`saturday`](saturday).
+77 scenes, each a file of its own here, with its picture for a light and a dark page. handy.md drew the pictures. [One board in three steps](../README.md#one-board-in-three-steps) is in [`saturday`](saturday).
 
 The last column says how a board is written:
 
@@ -79,7 +79,8 @@ If you know Mermaid, see [its kinds of diagram, one by one](mermaid.md).
 | [Weighing a choice](mind-maps.md#weighing-a-choice) | For, against, and what to find out first. | A list |
 | [Study outline](mind-maps.md#study-outline) | A subject and its parts. | A list |
 | [Folders and files](mind-maps.md#folders-and-files) | Any tree of names does. | A list |
-| [Branches on both sides](mind-maps.md#branches-on-both-sides) | handy.md opens a mind map to the right. This one is made of nodes with places. | Places |
+| [Both sides of the root](mind-maps.md#both-sides-of-the-root) | `layout=both` grows the map to both sides of its root, and `split=3` puts its first three branches on the right. It can also grow to the left, down or up. | A list |
+| [Branches on both sides](mind-maps.md#branches-on-both-sides) | Made of nodes with places, where a mind map says `layout=both`. | Places |
 
 ## [Comparisons, cards and charts](cards-and-charts.md)
 
@@ -115,6 +116,7 @@ If you know Mermaid, see [its kinds of diagram, one by one](mermaid.md).
 | [Family tree](people-and-drawings.md#family-tree) | Names that no line declares are nodes too, so a tree is little more than its lines. | Lines |
 | [Organization chart](people-and-drawings.md#organization-chart) | Plain lines, from the top down. | Lines |
 | [Handwriting](people-and-drawings.md#handwriting) | A pen whose width varies, a highlighter, and a group for each drawing. An editor writes these lines, not a person. | A pen |
+| [Pictures](people-and-drawings.md#pictures) | An `image` names a file beside the board, here SVGs from [`pictures`](pictures). One is faded with `opacity=`. | Places |
 | [Text and sticky notes](people-and-drawings.md#text-and-sticky-notes) | Text boxes, notes with pale colors of their own, and outlines. | Places |
 | [Placed nodes](people-and-drawings.md#placed-nodes) | Every node says where it is and how large. | Places |
 | [Routes and arrowheads](people-and-drawings.md#routes-and-arrowheads) | Straight, curved, rounded and sharp lines, and a route of its own with `via=`. | Places |

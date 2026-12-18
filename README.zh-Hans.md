@@ -30,7 +30,7 @@ fix -> ship color=yellow
 </tr>
 </table>
 
-画板（board）是 Markdown 文件里的一个代码块，一行写一样东西：形状、便签、手写笔迹、思维导图，以及它们之间的连线。不认识这种格式的应用，显示的也是读得懂的文字。
+画板（board）是 Markdown 文件里的一个代码块，一行写一样东西：形状、便签、图片、手写笔迹、思维导图，以及它们之间的连线。不认识这种格式的应用，显示的也是读得懂的文字。
 
 > **状态：第 1 版草案。** Markdown 笔记应用 [handy.md](https://handy.md) 能读、写和画这种格式。目前还没有别的实现；第 1 版正式发布前，细节仍可能改动。
 
@@ -143,7 +143,7 @@ note boots 490,-90 150x110 "Bring dry socks!"
 <td width="33%" valign="top"><b>任务分解（WBS）</b><br><br><a href="examples/mind-maps.md#work-breakdown"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/shed-tasks-dark.png"><img src="examples/shed-tasks-light.png" width="250" alt="A garden shed broken down into plan, base, build and finish."></picture></a></td>
 </tr></table>
 
-[旅行计划](examples/mind-maps.md#trip)† · [会议记录](examples/mind-maps.md#meeting-notes) · [读书笔记](examples/mind-maps.md#book-notes) · [任务分解（WBS）](examples/mind-maps.md#work-breakdown) · [权衡决定](examples/mind-maps.md#weighing-a-choice) · [知识梳理](examples/mind-maps.md#study-outline) · [目录结构](examples/mind-maps.md#folders-and-files) · [两侧展开](examples/mind-maps.md#branches-on-both-sides)†
+[旅行计划](examples/mind-maps.md#trip)† · [会议记录](examples/mind-maps.md#meeting-notes) · [读书笔记](examples/mind-maps.md#book-notes) · [任务分解（WBS）](examples/mind-maps.md#work-breakdown) · [权衡决定](examples/mind-maps.md#weighing-a-choice) · [知识梳理](examples/mind-maps.md#study-outline) · [目录结构](examples/mind-maps.md#folders-and-files) · [两侧分布](examples/mind-maps.md#both-sides-of-the-root) · [两侧展开](examples/mind-maps.md#branches-on-both-sides)†
 
 ### 对比、卡片与图表
 
@@ -163,7 +163,7 @@ note boots 490,-90 150x110 "Bring dry socks!"
 <td width="33%" valign="top"><b>家谱</b><br><br><a href="examples/people-and-drawings.md#family-tree"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/family-dark.png"><img src="examples/family-light.png" width="250" alt="A family tree of three generations."></picture></a></td>
 </tr></table>
 
-[家谱](examples/people-and-drawings.md#family-tree) · [组织架构](examples/people-and-drawings.md#organization-chart) · [手写与手绘](examples/people-and-drawings.md#handwriting) · [文本与便签](examples/people-and-drawings.md#text-and-sticky-notes)† · [固定位置](examples/people-and-drawings.md#placed-nodes)† · [连线与箭头](examples/people-and-drawings.md#routes-and-arrowheads)†
+[家谱](examples/people-and-drawings.md#family-tree) · [组织架构](examples/people-and-drawings.md#organization-chart) · [手写与手绘](examples/people-and-drawings.md#handwriting) · [图片](examples/people-and-drawings.md#pictures)† · [文本与便签](examples/people-and-drawings.md#text-and-sticky-notes)† · [固定位置](examples/people-and-drawings.md#placed-nodes)† · [连线与箭头](examples/people-and-drawings.md#routes-and-arrowheads)†
 
 <!-- /scenes -->
 
@@ -192,6 +192,8 @@ note boots 490,-90 150x110 "Bring dry socks!"
 | 一条连线 | `a -> b "标签"`，也可以用 `<-`、`<->` 和 `--` |
 | 颜色和样式 | 写在行末：`fill=blue-soft` `color=red` `opacity=0.4` `dashed` `bold` |
 | 换个方向 | `layout right`，或 `down`、`up`、`left` |
+| 图片 | `image 名字 src=assets/photo.jpg`，SVG 也可以；`opacity=0.4` 让它变淡 |
+| 思维导图 | `mindmap 名字 "- 根\n  - 分支"`，再用 `layout=both`、`left`、`down` 或 `up` 指定往哪边长 |
 | 时序图 | `layout sequence` |
 | 几样东西横排、竖排或排成网格 | `row 名字: a b c`、`column 名字: a b c`、`grid 名字 3: a b c d e f` |
 | 几样东西一起移动 | `group 名字: a b c` |
@@ -212,15 +214,16 @@ note boots 490,-90 150x110 "Bring dry socks!"
 | 写法 | 一行一样东西 | 每种图一套语法 | JSON |
 | 谁来摆放 | 先由渲染器排好，你再随意挪动 | 由渲染器排，或由你指定行和列 | 由你随意摆放 |
 | 用笔画的笔迹 | 有 | 没有 | 没有 |
-| 放文件和网页 | 不能 | 不能 | 能 |
+| 放图片 | 能 | 流程图里能 | 能 |
+| 放别的文件和网页 | 不能 | 不能 | 能 |
 | 由数据和日期生成图表 | 不能 | 能 | 不能 |
 | 现在哪里能显示 | handy.md | GitHub 等很多地方 | Obsidian 等应用 |
 
 **适合用 Board**：一张图从几行文字开始，由你或大语言模型写出来，之后你还想亲手摆一摆、画几笔，并把它留在 Markdown 文件里。
 
-**适合用 Mermaid**：饼图、带真实日期的甘特图这类图表，或者现在就要在 GitHub 上显示出来。**适合用 JSON Canvas**：要摆放的是文件、图片和网页。
+**适合用 Mermaid**：饼图、带真实日期的甘特图这类图表，或者现在就要在 GitHub 上显示出来。**适合用 JSON Canvas**：要摆放的是文件和网页。
 
-第 1 版有意不包括图片、画框、旋转、富文本和链接。规范里写了[以后的版本可以怎样加上它们](SPEC.md#17-what-version-1-leaves-out)。
+第 1 版有意不包括画框、旋转、富文本和链接。规范里写了[以后的版本可以怎样加上它们](SPEC.md#17-what-version-1-leaves-out)。
 
 ## 让 AI 应用写画板
 
@@ -235,9 +238,9 @@ note boots 490,-90 150x110 "Bring dry socks!"
 
 | 级别 | 做什么 | 用什么检查 |
 |---|---|---|
-| **核心读取**（core reader） | 读懂每一行，不认识的内容原样保留 | [`tests/read`](tests/README.md)：30 块画板，以及各自该读出什么 |
+| **核心读取**（core reader） | 读懂每一行，不认识的内容原样保留 | [`tests/read`](tests/README.md)：32 块画板，以及各自该读出什么 |
 | **核心渲染**（core renderer） | 还能画 16 种形状和连线，并安排没写位置的东西 | [`tests/render`](tests/render/README.md)：21 块画板，各自该画出什么，以及检查脚本 |
-| **完整**（full） | 还能画另外 45 种形状、思维导图、手写和时序图 | 同样的测试，一项也不跳过 |
+| **完整**（full） | 还能画另外 45 种形状、思维导图、图片、手写和时序图 | 同样的测试，一项也不跳过 |
 
 怎样排版由各个渲染器自己决定：两个渲染器画出的节点和连线相同，像素不必相同。通过了某一级的测试，就可以用级别的名字说明，例如“Board version 1, core renderer”。各级别的定义见[规范第 16 节](SPEC.md#16-conformance)。
 

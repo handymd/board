@@ -1,0 +1,17 @@
+# The way a mind map grows (section 15.3).
+mindmap a 0,0 "- Trip\n  - Tickets\n  - Hotel" layout=right
+mindmap b 0,200 "- Trip\n  - Tickets\n  - Hotel" layout=left
+mindmap c 0,400 "- Trip\n  - Tickets\n  - Hotel" layout=both
+mindmap d 0,600 "- Trip\n  - Tickets\n  - Hotel" layout=both split=1 fill=blue
+mindmap e 0,800 "- Trip\n  - Tickets\n  - Hotel" layout=down
+mindmap f "- Trip\n  - Tickets\n  - Hotel" layout=up
+mindmap g 0,1000 "- Trip\n  - Tickets" split=0 layout=both
+mindmap h 0,1200 "- Trip\n  - Tickets" layout=both split=40
+d/1.left -> a/2
+# A way nobody knows, a split that is none, one with nothing to share out,
+# and the options on a shape.
+mindmap i 0,1400 "- Trip" layout=round
+mindmap j 0,1600 "- Trip" layout=both split=-1
+mindmap k 0,1800 "- Trip" split=2
+mindmap l 0,2000 "- Trip" layout=down split=2
+rect m layout=down split=1

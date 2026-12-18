@@ -30,7 +30,7 @@ fix -> ship color=yellow
 </tr>
 </table>
 
-A board is a fenced block in a Markdown file, with one item a line: shapes, sticky notes, handwriting, mind maps and the lines between them. An app that doesn't know the format shows readable text.
+A board is a fenced block in a Markdown file, with one item a line: shapes, sticky notes, pictures, handwriting, mind maps and the lines between them. An app that doesn't know the format shows readable text.
 
 > **Status: draft of version 1.** [handy.md](https://handy.md), a Markdown notes app, reads, writes and draws it. There is no other implementation yet, and details can change until version 1 is published.
 
@@ -143,7 +143,7 @@ Each scene below has its text beside the picture. The app arranges most of them.
 <td width="33%" valign="top"><b>Work breakdown</b><br><br><a href="examples/mind-maps.md#work-breakdown"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/shed-tasks-dark.png"><img src="examples/shed-tasks-light.png" width="250" alt="A garden shed broken down into plan, base, build and finish."></picture></a></td>
 </tr></table>
 
-[Trip](examples/mind-maps.md#trip)† · [Meeting notes](examples/mind-maps.md#meeting-notes) · [Book notes](examples/mind-maps.md#book-notes) · [Work breakdown](examples/mind-maps.md#work-breakdown) · [Weighing a choice](examples/mind-maps.md#weighing-a-choice) · [Study outline](examples/mind-maps.md#study-outline) · [Folders and files](examples/mind-maps.md#folders-and-files) · [Branches on both sides](examples/mind-maps.md#branches-on-both-sides)†
+[Trip](examples/mind-maps.md#trip)† · [Meeting notes](examples/mind-maps.md#meeting-notes) · [Book notes](examples/mind-maps.md#book-notes) · [Work breakdown](examples/mind-maps.md#work-breakdown) · [Weighing a choice](examples/mind-maps.md#weighing-a-choice) · [Study outline](examples/mind-maps.md#study-outline) · [Folders and files](examples/mind-maps.md#folders-and-files) · [Both sides of the root](examples/mind-maps.md#both-sides-of-the-root) · [Branches on both sides](examples/mind-maps.md#branches-on-both-sides)†
 
 ### Comparisons, cards and charts
 
@@ -163,7 +163,7 @@ Each scene below has its text beside the picture. The app arranges most of them.
 <td width="33%" valign="top"><b>Family tree</b><br><br><a href="examples/people-and-drawings.md#family-tree"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/family-dark.png"><img src="examples/family-light.png" width="250" alt="A family tree of three generations."></picture></a></td>
 </tr></table>
 
-[Family tree](examples/people-and-drawings.md#family-tree) · [Organization chart](examples/people-and-drawings.md#organization-chart) · [Handwriting](examples/people-and-drawings.md#handwriting) · [Text and sticky notes](examples/people-and-drawings.md#text-and-sticky-notes)† · [Placed nodes](examples/people-and-drawings.md#placed-nodes)† · [Routes and arrowheads](examples/people-and-drawings.md#routes-and-arrowheads)†
+[Family tree](examples/people-and-drawings.md#family-tree) · [Organization chart](examples/people-and-drawings.md#organization-chart) · [Handwriting](examples/people-and-drawings.md#handwriting) · [Pictures](examples/people-and-drawings.md#pictures)† · [Text and sticky notes](examples/people-and-drawings.md#text-and-sticky-notes)† · [Placed nodes](examples/people-and-drawings.md#placed-nodes)† · [Routes and arrowheads](examples/people-and-drawings.md#routes-and-arrowheads)†
 
 <!-- /scenes -->
 
@@ -192,6 +192,8 @@ Each scene below has its text beside the picture. The app arranges most of them.
 | A line between two | `a -> b "label"`, or `<-`, `<->` and `--` |
 | A color or a style | options at the end: `fill=blue-soft` `color=red` `opacity=0.4` `dashed` `bold` |
 | Another direction | `layout right`, or `down`, `up`, `left` |
+| A picture | `image name src=assets/photo.jpg`, also an SVG; `opacity=0.4` fades it |
+| A mind map | `mindmap name "- Root\n  - Branch"`, and `layout=both`, `left`, `down` or `up` for the way it grows |
 | A sequence diagram | `layout sequence` |
 | Things side by side, one under another, or in a grid | `row name: a b c`, `column name: a b c`, `grid name 3: a b c d e f` |
 | Things that move together | `group name: a b c` |
@@ -212,15 +214,16 @@ The [specification](SPEC.md) has the rest.
 | Written as | a line for each item | a syntax for each kind of diagram | JSON |
 | Who places things | the renderer, then you, anywhere | the renderer, or you by row and column | you, anywhere |
 | Strokes drawn with a pen | yes | no | no |
-| Files and web pages on it | no | no | yes |
+| Pictures on it | yes | in flowcharts | yes |
+| Other files and web pages on it | no | no | yes |
 | Charts made from numbers and dates | no | yes | no |
 | Where it is drawn today | handy.md | GitHub and many other places | Obsidian and other apps |
 
 **Choose Board** when a diagram starts as a few lines of text, from you or from a language model, and you then want to arrange it, draw on it and keep it in a Markdown file.
 
-**Choose Mermaid** for pie charts, for Gantt charts with real dates and the like, or when the diagram must show on GitHub today. **Choose JSON Canvas** to lay out files, pictures and web pages.
+**Choose Mermaid** for pie charts, for Gantt charts with real dates and the like, or when the diagram must show on GitHub today. **Choose JSON Canvas** to lay out files and web pages.
 
-Version 1 leaves out pictures, frames, rotation, rich text and links on purpose. The specification says [how a later version can add them](SPEC.md#17-what-version-1-leaves-out).
+Version 1 leaves out frames, rotation, rich text and links on purpose. The specification says [how a later version can add them](SPEC.md#17-what-version-1-leaves-out).
 
 ## Writing boards with an AI app
 
@@ -235,9 +238,9 @@ Start with a core reader, and add the rest as you need it:
 
 | Level | What it does | Check it with |
 |---|---|---|
-| **Core reader** | reads every line, and keeps what it doesn't know | [`tests/read`](tests/README.md): 30 boards and what is read from each |
+| **Core reader** | reads every line, and keeps what it doesn't know | [`tests/read`](tests/README.md): 32 boards and what is read from each |
 | **Core renderer** | also draws 16 kinds and the lines, and places what has no position | [`tests/render`](tests/render/README.md): 21 boards, what is drawn of each, and a script that checks it |
-| **Full** | also draws 45 more kinds, mind maps, handwriting and sequence diagrams | the same tests, with none left out |
+| **Full** | also draws 45 more kinds, mind maps, pictures, handwriting and sequence diagrams | the same tests, with none left out |
 
 Layout is each renderer's own: two of them show the same nodes and lines, not the same pixels. If yours passes the tests of a level, say so by its name: "Board version 1, core renderer". The [conformance section](SPEC.md#16-conformance) defines the levels.
 

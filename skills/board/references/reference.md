@@ -12,7 +12,8 @@ What [SKILL.md](../SKILL.md) leaves out. The [specification](https://github.com/
 | `group name: members` | what moves as one; it draws nothing |
 | `layout down`, `layout right`, `layout up`, `layout left` | which way a diagram flows. Leave it out unless the direction matters |
 | `layout sequence` | a sequence diagram |
-| `mindmap name [x,y] "- Root\n  - Child"` | a mind map as one node |
+| `mindmap name [x,y] "- Root\n  - Child" [layout=…]` | a mind map as one node |
+| `image name [x,y] [WxH] "what is in it" src=PATH [fit=…]` | a picture from a file |
 | `ink name x,y WxH … d=…` | handwriting. An editor writes it; don't write or change one |
 | `# …` | a comment |
 
@@ -95,13 +96,30 @@ note n 320,60 160x90 "Book before May"
 trip/hotel -- n
 ```
 
-A mind map on its own is simpler as a block of its own:
+`layout=` is the way it grows: `right` (the usual one), `left`, `both`, `down` or `up`. With `layout=both`, `split=2` puts the first two branches on the right and the rest on the left; leave it out to have them shared out evenly.
+
+A mind map on its own is simpler as a block of its own. Its options go on the line of the fence:
 
 ````markdown
-```mindmap
+```mindmap layout=both
 - Trip
   - Tickets
   - Hotel
     - Kyoto
 ```
 ````
+
+## Pictures
+
+```board
+image office 0,0 320x200 "The old office" src="assets/old office.png"
+image logo 360,0 96x96 "The logo" src=assets/logo.svg opacity=0.4
+office -> logo
+```
+
+- `src=` is a path from the folder of the note, or an address on the web. Name only a file that is there: one that isn't is drawn as an empty box. Quote a path with spaces.
+- PNG, JPEG, GIF, WebP and SVG. What is transparent in the file shows what lies behind.
+- The text says what is in the picture. It isn't shown.
+- Without a size it is as large as the file says, at most 480 wide and high.
+- `fit=contain` (the usual one) shows all of it in its box, `cover` fills the box and cuts off the rest, `fill` stretches it.
+- `fill=`, `stroke=`, `width=`, `flip=` and `locked` work as on a shape.

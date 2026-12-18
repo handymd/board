@@ -1,0 +1,196 @@
+{
+  "items": [
+    {
+      "line": 2,
+      "node": {
+        "at": [
+          40,
+          40
+        ],
+        "kind": "image",
+        "name": "office",
+        "size": [
+          320,
+          200
+        ],
+        "src": "assets/old office.png",
+        "text": "The old office"
+      },
+      "written": "image office 40,40 320x200 \"The old office\" src=\"assets/old office.png\""
+    },
+    {
+      "line": 3,
+      "node": {
+        "kind": "image",
+        "name": "logo",
+        "src": "assets/logo.svg"
+      },
+      "written": "image logo src=assets/logo.svg"
+    },
+    {
+      "line": 4,
+      "node": {
+        "at": [
+          400,
+          40
+        ],
+        "fit": "cover",
+        "kind": "image",
+        "name": "web",
+        "src": "https://example.com/a.png?w=640&h=480"
+      },
+      "written": "image web 400,40 src=https://example.com/a.png?w=640&h=480 fit=cover"
+    },
+    {
+      "line": 5,
+      "node": {
+        "at": [
+          400,
+          280
+        ],
+        "fit": "fill",
+        "flip": "h",
+        "kind": "image",
+        "name": "faint",
+        "opacity": 0.4,
+        "size": [
+          120,
+          120
+        ],
+        "src": "my%20pictures/a.webp"
+      },
+      "written": "image faint 400,280 120x120 src=my%20pictures/a.webp fit=fill opacity=0.4 flip=h"
+    },
+    {
+      "line": 6,
+      "node": {
+        "at": [
+          40,
+          280
+        ],
+        "dash": "dashed",
+        "fill": "gray-soft",
+        "kind": "image",
+        "locked": true,
+        "name": "boxed",
+        "size": [
+          160,
+          160
+        ],
+        "src": "a.png",
+        "stroke": "blue",
+        "width": 3
+      },
+      "written": "image boxed 40,280 160x160 src=a.png fill=gray-soft stroke=blue dashed width=3 locked"
+    },
+    {
+      "line": 7,
+      "node": {
+        "kind": "image",
+        "name": "b",
+        "size": [
+          160,
+          90
+        ],
+        "src": "a.png",
+        "text": "Read as image"
+      },
+      "written": "image b 160x90 \"Read as image\" src=a.png"
+    },
+    {
+      "line": 8,
+      "node": {
+        "fit": "cover",
+        "kind": "image",
+        "name": "c",
+        "src": "a \"b\".png"
+      },
+      "written": "image c src=\"a \\\"b\\\".png\" fit=cover"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "office",
+          "side": "right"
+        },
+        "label": "then",
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "logo"
+        }
+      },
+      "line": 9,
+      "written": "office.right -> logo \"then\""
+    },
+    {
+      "ignored": 1,
+      "line": 11,
+      "node": {
+        "at": [
+          0,
+          500
+        ],
+        "kind": "image",
+        "name": "none",
+        "size": [
+          100,
+          100
+        ],
+        "text": "Not yet"
+      },
+      "written": "image none 0,500 100x100 \"Not yet\""
+    },
+    {
+      "ignored": 1,
+      "line": 12,
+      "node": {
+        "at": [
+          120,
+          500
+        ],
+        "extra": "fit=stretch",
+        "kind": "image",
+        "name": "odd",
+        "size": [
+          100,
+          100
+        ],
+        "src": "a.png"
+      },
+      "written": "image odd 120,500 100x100 src=a.png fit=stretch"
+    },
+    {
+      "ignored": 2,
+      "line": 13,
+      "node": {
+        "extra": "src=a.png fit=cover",
+        "kind": "rect",
+        "name": "r",
+        "text": "r"
+      },
+      "written": "rect r \"r\" src=a.png fit=cover"
+    },
+    {
+      "ignored": 1,
+      "line": 14,
+      "node": {
+        "at": [
+          240,
+          500
+        ],
+        "extra": "\"over\"",
+        "kind": "image",
+        "name": "e",
+        "size": [
+          100,
+          100
+        ],
+        "src": "a.png",
+        "text": "Twice"
+      },
+      "written": "image e 240,500 100x100 \"Twice\" src=a.png \"over\""
+    }
+  ]
+}
