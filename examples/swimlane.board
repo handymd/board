@@ -1,0 +1,16 @@
+grid lanes 5: l1 order . sorry get l2 . ok bad . l3 . pack ship .
+text l1 "Customer" bold
+text l2 "Shop" bold
+text l3 "Warehouse" bold
+capsule order "Order"
+diamond ok "In stock?"
+rect bad "Write an apology" fill=red-soft
+rect sorry "Get a refund" fill=red-soft
+rect pack "Pack"
+rect ship "Send"
+capsule get "Receive"
+order -> ok
+ok -> bad "no"
+bad -> sorry
+ok -> pack "yes"
+pack -> ship -> get

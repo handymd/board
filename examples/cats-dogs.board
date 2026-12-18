@@ -1,0 +1,27 @@
+rect hc 20,20 215x30 "Cats" size=20 bold stroke=none fill=none
+rect hd 445,20 215x30 "Dogs" size=20 bold stroke=none fill=none
+rect cv1 20,70 70x30 "15 h" bold stroke=none fill=none
+rect cb1 95,70 140x30 " " fill=orange-soft
+rect f1 245,70 190x30 "Sleep per day" bold stroke=none fill=none
+rect db1 445,70 112x30 " " fill=blue-soft
+rect dv1 590,70 70x30 "12 h" bold stroke=none fill=none
+rect cv2 20,120 70x30 "4.5 kg" bold stroke=none fill=none
+rect cb2 203,120 32x30 " " fill=orange-soft
+rect f2 245,120 190x30 "Weight" bold stroke=none fill=none
+rect db2 445,120 140x30 " " fill=blue-soft
+rect dv2 590,120 70x30 "20 kg" bold stroke=none fill=none
+rect cv3 20,170 70x30 "48 km/h" bold stroke=none fill=none
+rect cb3 136,170 99x30 " " fill=orange-soft
+rect f3 245,170 190x30 "Top speed" bold stroke=none fill=none
+rect db3 445,170 140x30 " " fill=blue-soft
+rect dv3 590,170 70x30 "68 km/h" bold stroke=none fill=none
+rect cv4 20,220 70x30 "200 M" bold stroke=none fill=none
+rect cb4 142,220 93x30 " " fill=orange-soft
+rect f4 245,220 190x30 "Scent receptors" bold stroke=none fill=none
+rect db4 445,220 140x30 " " fill=blue-soft
+rect dv4 590,220 70x30 "300 M" bold stroke=none fill=none
+rect cv5 20,270 70x30 "9,500" bold stroke=none fill=none
+rect cb5 146,270 89x30 " " fill=orange-soft
+rect f5 245,270 190x30 "Years with humans" bold stroke=none fill=none
+rect db5 445,270 140x30 " " fill=blue-soft
+rect dv5 590,270 70x30 "15,000" bold stroke=none fill=none

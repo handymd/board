@@ -1,0 +1,12 @@
+layout right
+rect mill "Saw\n────\n2 min" align=left
+triangle w1 72x62 "3 d"
+rect sand "Sand\n────\n5 min" align=left
+triangle w2 72x62 "1 d"
+rect paint "Paint\n────\n8 min" align=left
+rect ship "Ship\n────\n4 min" align=left
+mill -> w1
+w1 -> sand
+sand -> w2
+w2 -> paint
+paint -> ship

@@ -1,0 +1,17 @@
+rect card 20,20 640x410 " " width=2
+text title 40,34 600x32 "Lemon Ricotta Pancakes" size=24 bold
+round-rect time 40,78 130x30 "Time: 25 min" fill=yellow-soft
+round-rect serves 180,78 110x30 "Serves 4" fill=yellow-soft
+40,122 -- 640,122 color=gray
+text ih 40,134 210x24 "Ingredients" size=16 bold
+text ing 40,166 210x170 "250 g ricotta\n2 eggs\n120 g flour\n1 tsp baking powder\n2 tbsp sugar\n1 lemon, zest and juice\n200 ml milk\nbutter for the pan" align=left
+262,134 -- 262,410 dotted color=gray
+text mh 280,134 300x24 "Method" size=16 bold
+circle n1 280,166 32x32 "1" bold
+circle n2 280,232 32x32 "2" bold
+circle n3 280,298 32x32 "3" bold
+circle n4 280,364 32x32 "4" bold
+text s1 326,166 314x42 "Whisk the ricotta, eggs, sugar and\nlemon zest until smooth." align=left
+text s2 326,232 314x42 "Fold in the flour, baking powder\nand milk. Rest 5 minutes." align=left
+text s3 326,298 314x42 "Fry 3 tbsp batter per pancake in\nbutter, 2 minutes a side." align=left
+text s4 326,364 314x42 "Stack, drizzle with lemon juice\nand serve with berries." align=left

@@ -1,0 +1,12 @@
+row top: front back
+column front: ft web phone
+column back: bt api store
+text ft "What people see" bold
+text bt "What runs behind it" bold
+rect web 200x56 "Website"
+rect phone 200x56 "Phone app"
+rect api 200x56 "API"
+cylinder store 200x72 "Store"
+web -> api
+phone -> api
+api -> store

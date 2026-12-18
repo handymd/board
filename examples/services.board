@@ -1,0 +1,17 @@
+hexagon gate "Gateway"
+rect users "Users"
+rect orders "Orders"
+rect stock "Stock"
+cylinder udb "Users"
+cylinder odb "Orders"
+cylinder sdb "Stock"
+queue bus "Events"
+rect mail "Email"
+gate -> users
+gate -> orders
+gate -> stock
+users -> udb
+orders -> odb
+stock -> sdb
+orders -> bus "placed"
+bus -> mail

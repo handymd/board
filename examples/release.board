@@ -1,0 +1,10 @@
+layout right
+chevron build "Build"
+chevron test "Test"
+diamond ok "Passed?"
+chevron live "Production" fill=green-soft
+rect fix "Fix it" fill=red-soft
+build -> test
+test -> ok
+ok -> live "yes"
+ok -> fix "no"

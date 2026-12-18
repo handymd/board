@@ -1,0 +1,20 @@
+text main 10,150 "main" bold color=blue
+text feat 150,40 "feature/search" bold color=green
+text hot 420,250 "hotfix" bold color=red
+60,200 -- 660,200 straight width=3 color=blue
+170,200 -- 230,90 straight width=3 color=green
+230,90 -- 390,90 straight width=3 color=green
+390,90 -- 450,200 straight width=3 color=green
+450,200 -- 500,290 straight width=3 color=red
+500,290 -- 560,200 straight width=3 color=red
+circle c1 50,190 20x20 "" fill=blue stroke=blue
+circle c2 160,190 20x20 "" fill=blue stroke=blue
+circle c3 300,190 20x20 "" fill=blue stroke=blue
+circle c4 440,190 20x20 "" fill=blue stroke=blue
+circle c5 550,190 20x20 "" fill=blue stroke=blue
+circle f1 220,80 20x20 "" fill=green stroke=green
+circle f2 300,80 20x20 "" fill=green stroke=green
+circle f3 380,80 20x20 "" fill=green stroke=green
+circle h1 490,280 20x20 "" fill=red stroke=red
+capsule t1 268,225 84x30 "v1.0" fill=yellow
+capsule t2 560,225 84x30 "v1.0.1" fill=yellow

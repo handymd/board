@@ -1,0 +1,16 @@
+layout right
+start a
+capsule minus "-"
+rect digit "digit"
+capsule dot "."
+rect more "digit"
+end z
+a -> digit
+a -> minus
+minus -> digit
+digit -> digit "again"
+digit -> dot
+digit -> z
+dot -> more
+more -> more "again"
+more -> z

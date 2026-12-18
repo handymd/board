@@ -1,0 +1,15 @@
+layout right
+actor reader "Reader"
+actor staff "Librarian"
+ellipse find "Find a book"
+ellipse borrow "Borrow a book"
+ellipse extend "Extend a loan"
+ellipse sign "Sign in"
+ellipse fine "Settle a fine"
+reader -- find
+reader -- borrow
+reader -- extend
+borrow -> sign "«include»" dashed
+extend -> sign "«include»" dashed
+staff -- fine
+fine -> sign "«include»" dashed

@@ -1,0 +1,5 @@
+rect complex 0,0 300x170 "Complex\nTry, watch, respond" fill=blue-soft valign=top
+rect hard 310,0 300x170 "Complicated\nWatch, analyse, respond" fill=green-soft valign=top
+rect chaos 0,180 300x170 "Chaotic\nAct, watch, respond" fill=red-soft valign=bottom
+rect clear 310,180 300x170 "Clear\nWatch, sort, respond" fill=yellow-soft valign=bottom
+ellipse centre 225,125 160x100 "Don't know yet"

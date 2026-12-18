@@ -1,0 +1,7 @@
+rect req "Requirement 1\n────\nLoads in one second\nRisk: high" align=left
+rect sub "Requirement 1.1\n────\nPictures are small\nRisk: low" align=left
+component-box img "Image server"
+document test "Speed test"
+req -> sub "contains"
+img -> sub "satisfies" dashed
+test -> req "verifies" dashed

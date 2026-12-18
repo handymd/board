@@ -1,0 +1,11 @@
+rect cen 270,195 140x76 "Water\ncycle" bold size=20 stroke=none fill=none
+round-rect evap 265,42 150x56 "Evaporation\nSun lifts water" 
+round-rect cond 446,146 150x56 "Condensation\nVapour cools down"
+round-rect prec 377,313 150x56 "Precipitation\nRain and snow" fill=blue-soft
+round-rect coll 153,313 150x56 "Collection\nGathers in seas"
+round-rect gw 84,146 150x56 "Groundwater\nSeeps into soil"
+evap.right -> cond.top curve color=blue
+cond.bottom -> prec.top curve color=blue
+prec.left -> coll.right curve color=blue
+coll.top -> gw.bottom curve color=blue
+gw.top -> evap.left curve color=blue

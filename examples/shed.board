@@ -1,0 +1,11 @@
+layout right
+rect a "Plan\n5 days"
+rect b "Permit\n15 days"
+rect c "Order wood\n10 days"
+rect d "Base\n4 days"
+rect e "Build\n6 days"
+a -> b color=red width=3
+a -> c
+b -> d color=red width=3
+d -> e color=red width=3
+c -> e

@@ -1,0 +1,30 @@
+170,44 -- 170,330 dotted color=gray
+230,44 -- 230,330 dotted color=gray
+290,44 -- 290,330 dotted color=gray
+350,44 -- 350,330 dotted color=gray
+410,44 -- 410,330 dotted color=gray
+470,44 -- 470,330 dotted color=gray
+530,44 -- 530,330 dotted color=gray
+590,44 -- 590,330 dotted color=gray
+650,44 -- 650,330 dotted color=gray
+rect w1 170,20 60x21 "W1" stroke=none fill=none bold
+rect w2 230,20 60x21 "W2" stroke=none fill=none bold
+rect w3 290,20 60x21 "W3" stroke=none fill=none bold
+rect w4 350,20 60x21 "W4" stroke=none fill=none bold
+rect w5 410,20 60x21 "W5" stroke=none fill=none bold
+rect w6 470,20 60x21 "W6" stroke=none fill=none bold
+rect w7 530,20 60x21 "W7" stroke=none fill=none bold
+rect w8 590,20 60x21 "W8" stroke=none fill=none bold
+text l1 20,60 140x21 "Research" align=left
+text l2 20,104 140x21 "Design" align=left
+text l3 20,148 140x21 "Build" align=left
+text l4 20,192 140x21 "Documentation" align=left
+text l5 20,236 140x21 "Testing" align=left
+text l6 20,280 140x21 "Launch" align=left bold
+round-rect research 170,56 120x28 "Research" fill=yellow-soft
+round-rect design 230,100 180x28 "Design" fill=yellow-soft
+round-rect build 350,144 240x28 "Build" fill=yellow-soft
+round-rect docs 410,188 120x28 "Docs"
+round-rect testing 530,232 120x28 "Testing" fill=yellow-soft
+rect golive 560,279 70x21 "Go live" stroke=none fill=none
+diamond launch 636,276 28x28 " " fill=yellow-soft

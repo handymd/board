@@ -1,0 +1,1 @@
+mindmap m 0,0 "- project\n  - docs\n    - guide.md\n  - src\n    - main.go\n    - store.go\n  - tests\n    - store_test.go\n  - README.md"

@@ -1,0 +1,10 @@
+layout right
+rect member "Member\n────\nid\nname\nemail\njoined_at" align=left
+rect loan "Loan\n────\nid\nmember_id\ncopy_id\nloaned_at\ndue_at\nreturned_at" align=left
+rect copy "Copy\n────\nid\nbook_id\nbarcode\ncondition" align=left
+rect book "Book\n────\nisbn\ntitle\nyear" align=left
+rect author "Author\n────\nid\nname\nborn" align=left
+member -- loan "1 : N" start=none end=none
+copy -- loan "1 : N"
+book -- copy "1 : N"
+book -- author "N : M"

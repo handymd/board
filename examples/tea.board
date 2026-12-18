@@ -1,0 +1,17 @@
+0,360 -> 660,360 width=2
+0,360 -> 0,0 width=2
+220,0 -- 220,360 dotted
+440,0 -- 440,360 dotted
+text vis -2,-34 140x28 "Seen by the user" color=gray
+text g 20,366 160x28 "New" color=gray
+text p 240,366 160x28 "A product" color=gray
+text c 460,366 180x28 "Taken for granted" color=gray
+capsule tea 300,20 110x40 "Cup of tea"
+capsule water 520,130 110x40 "Hot water"
+capsule leaf 300,130 110x40 "Tea leaves"
+capsule kettle 300,220 110x40 "Kettle"
+capsule power 520,300 110x40 "Electricity"
+tea -- water straight
+tea -- leaf straight
+water -- kettle straight
+kettle -- power straight

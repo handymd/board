@@ -1,0 +1,5 @@
+rect list "weekend : Playlist\n────\nname = \"Weekend\"" align=left
+rect t1 "t1 : Song\n────\ntitle = \"Morning\"\nseconds = 214" align=left
+rect t2 "t2 : Song\n────\ntitle = \"Rain\"\nseconds = 187" align=left
+list -- t1
+list -- t2

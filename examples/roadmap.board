@@ -1,0 +1,16 @@
+grid r 4: . now next later app a1 a2 a3 sync s1 s2 s3 site w1 w2 w3
+rect now "Now" fill=gray-soft
+rect next "Next" fill=gray-soft
+rect later "Later" fill=gray-soft
+text app "App" bold
+text sync "Sync" bold
+text site "Website" bold
+round-rect a1 "Write offline" fill=yellow-soft
+round-rect a2 "Widgets"
+round-rect a3 "Watch"
+round-rect s1 "Twice as fast" fill=yellow-soft
+round-rect s2 "Past versions"
+round-rect s3 "Your own server"
+round-rect w1 "New front page" fill=yellow-soft
+round-rect w2 "Gallery"
+round-rect w3 "Five languages"

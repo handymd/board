@@ -1,0 +1,19 @@
+ellipse hol 280,170 120x70 "Holiday in\nPortugal" bold fill=yellow-soft
+round-rect flights 130,60 110x44 "Flights"
+round-rect stay 130,183 110x44 "Stay"
+round-rect budget 130,310 110x44 "Budget"
+round-rect food 440,60 110x44 "Food"
+round-rect sights 440,183 110x44 "Sights"
+round-rect pack 440,310 110x44 "Packing"
+note n1 10,48 110x90 "Book before\n1 March" size=12
+note n2 560,48 110x90 "Pastel de nata\nat Manteigaria,\nbefore 9 am" size=12
+note n3 10,298 110x90 "About 1,800\neuros for two,\ntwo weeks" size=12
+hol -- flights
+hol -- stay
+hol -- budget
+hol -- food
+hol -- sights
+hol -- pack
+flights.left -- n1.right dashed
+food.right -- n2.left dashed
+budget.left -- n3.right dashed

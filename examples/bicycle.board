@@ -1,0 +1,27 @@
+circle rw 75,225 150x150 " " width=3
+circle fw 385,225 150x150 " " width=3
+150,300 -- 280,300 width=3 straight
+150,300 -- 255,195 width=3 straight
+255,195 -- 280,300 width=3 straight
+255,195 -- 410,200 width=3 straight
+280,300 -- 420,225 width=3 straight
+410,200 -- 460,300 width=3 straight
+255,164 -- 255,195 width=3 straight
+410,200 -- 405,172 width=3 straight
+392,170 -- 428,170 width=4 straight
+round-rect saddle 222,148 70x16 " " fill=gray
+circle crank 266,286 28x28 " " width=2
+circle hub1 144,294 12x12 " " fill=gray
+circle hub2 454,294 12x12 " " fill=gray
+rect lsad 80,120 80x21 "Saddle" stroke=none fill=none
+rect lbar 450,125 100x21 "Handlebars" stroke=none fill=none
+rect lfra 302,60 60x21 "Frame" stroke=none fill=none
+rect lrw 100,405 100x21 "Rear wheel" stroke=none fill=none
+rect lped 245,405 70x21 "Pedals" stroke=none fill=none
+rect lfw 410,405 100x21 "Front wheel" stroke=none fill=none
+lsad.right -> 222,155 dotted color=gray straight
+lbar.left -> 428,170 dotted color=gray straight
+lfra.bottom -> 332,197 dotted color=gray straight
+lrw.top -> 150,375 dotted color=gray straight
+lped.top -> 280,314 dotted color=gray straight
+lfw.top -> 460,375 dotted color=gray straight

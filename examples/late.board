@@ -1,0 +1,26 @@
+rect c1 40,20 130x56 "Carriers" bold
+rect c2 200,20 130x56 "Warehouse" bold
+rect c3 360,20 130x56 "Address data" bold
+rect c4 40,324 130x56 "Weather" bold
+rect c5 200,324 130x56 "Planning" bold
+rect c6 360,324 130x56 "Vehicles" bold
+rect head 520,165 140x70 "Late\ndeliveries" bold fill=yellow-soft
+40,200 -> 520,200 width=3
+105,76 -- 165,200
+265,76 -- 325,200
+425,76 -- 485,200
+105,324 -- 165,200
+265,324 -- 325,200
+425,324 -- 485,200
+text a1 128,96 150x21 "Strikes at hubs"
+text a2 150,140 150x21 "Missed pickups"
+text b1 288,96 150x21 "Picking errors"
+text b2 310,140 150x21 "Short staffing"
+text c1a 448,96 150x21 "Wrong addresses"
+text c2a 470,140 150x21 "Missing phone no."
+text d1 130,280 150x21 "Storm closures"
+text d2 152,236 150x21 "Flooded roads"
+text e1 290,280 150x21 "Late cutoff times"
+text e2 312,236 150x21 "No buffer time"
+text f1 450,280 150x21 "Van breakdowns"
+text f2 472,236 150x21 "Fuel shortages"

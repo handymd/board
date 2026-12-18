@@ -1,0 +1,10 @@
+cube phone "Phone\n────\nApp 2.1"
+cube edge "Edge\n────\nCDN, TLS"
+cube host1 "Server 1\n────\napi:8080"
+cube host2 "Server 2\n────\napi:8080"
+cube data "Database host\n────\nPostgres 17"
+phone -> edge "HTTPS"
+edge -> host1
+edge -> host2
+host1 -> data "TCP 5432"
+host2 -> data

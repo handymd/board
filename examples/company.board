@@ -1,0 +1,16 @@
+grid t 7: e1 . e3 . e5 . e7 y1 y2 y3 y4 y5 y6 y7 . e2 . e4 . e6 .
+circle y1 "2015" size=12
+circle y2 "2017" size=12
+circle y3 "2018" size=12
+circle y4 "2020" size=12
+circle y5 "2022" size=12
+circle y6 "2024" size=12
+circle y7 "2025" size=12 fill=yellow-soft
+text e1 "Three people\nin a garage" align=center
+text e2 "First 100\ncustomers" align=center
+text e3 "An office" align=center
+text e4 "On phones" align=center
+text e5 "Berlin" align=center
+text e6 "50,000\npeople" align=center
+text e7 "First profit" align=center
+y1 -- y2 -- y3 -- y4 -- y5 -- y6 -- y7

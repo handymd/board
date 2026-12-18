@@ -101,50 +101,88 @@ note boots 490,-90 150x110 "Bring dry socks!"
 
 ## 能画什么
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<b>手写和手绘</b> · <a href="examples/balcony.board">源文字</a><br><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="examples/balcony-dark.png"><img src="examples/balcony-light.png" width="390" alt="一幅手绘：三盆番茄、罗勒和薄荷，一个太阳，手写着星期天浇水。"></picture>
-</td>
-<td width="50%" valign="top">
-<b>思维导图</b> · <a href="examples/kyoto.board">源文字</a><br><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="examples/kyoto-dark.png"><img src="examples/kyoto-light.png" width="390" alt="京都旅行的思维导图，其中两个节点连到便签。"></picture>
-</td>
-</tr>
-<tr>
-<td valign="top">
-<b>文字和便签</b> · <a href="examples/birthday.board">源文字</a><br><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="examples/birthday-dark.png"><img src="examples/birthday-light.png" width="390" alt="生日计划：标题、四张便签、虚线框里的购物清单和一朵云。"></picture>
-</td>
-<td valign="top">
-<b>流程图和架构图</b> · <a href="examples/shop.board">源文字</a><br><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="examples/shop-dark.png"><img src="examples/shop-light.png" width="250" alt="一个商店系统的组成：顾客、API、两个各有数据库的服务，以及通向邮件的队列。"></picture>
-</td>
-</tr>
-<tr>
-<td valign="top">
-<b>类图</b> · <a href="examples/playlist.board">源文字</a><br><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="examples/playlist-dark.png"><img src="examples/playlist-light.png" width="340" alt="音乐播放器的类图。"></picture>
-</td>
-<td valign="top">
-<b>状态图</b> · <a href="examples/sourdough.board">源文字</a><br><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="examples/sourdough-dark.png"><img src="examples/sourdough-light.png" width="260" alt="酸面团的各个状态，从新建到烘烤。"></picture>
-</td>
-</tr>
-<tr>
-<td valign="top">
-<b>对比和卡片</b> · <a href="examples/coast.board">源文字</a><br><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="examples/coast-dark.png"><img src="examples/coast-light.png" width="390" alt="去海边坐火车还是开车：多久、花多少、路上、回来，逐项对比。"></picture>
-</td>
-<td valign="top">
-<b>简单的图表</b> · <a href="examples/reading.board">源文字</a><br><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="examples/reading-dark.png"><img src="examples/reading-light.png" width="320" alt="一月到六月每个月读完几本书的柱状图，六月最多。"></picture>
-</td>
-</tr>
-</table>
+下面每个场景都附有图和源文字，大多数由应用自动排好。名字后面有 † 的，每样东西都写明了位置：要么位置本身有含义，要么还没有合适的自动排版。每个场景怎样写，见[索引](examples/README.md)（英文）。
 
-[全部示例](examples/README.md)都附有源文字，还包括时序图、户型图、家谱、时间线、各种走线和箭头，以及一块有 31 个节点的大画板。图片由 handy.md 绘制。
+<!-- scenes -->
+
+### 流程
+
+<table><tr>
+<td width="33%" valign="top"><b>流程图</b><br><br><a href="examples/flows.md#flow-chart"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/feedback-dark.png"><img src="examples/feedback-light.png" width="250" alt="Feedback arrives, a decision asks whether it can be reproduced; yes leads to fixing and shipping it, no to asking for details and back."></picture></a></td>
+<td width="33%" valign="top"><b>活动图</b><br><br><a href="examples/flows.md#activity-diagram"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/bookshop-dark.png"><img src="examples/bookshop-light.png" width="250" alt="An order is packed, invoiced and labelled at the same time, then checked for size."></picture></a></td>
+<td width="33%" valign="top"><b>决策树</b><br><br><a href="examples/flows.md#decision-tree"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/way-to-go-dark.png"><img src="examples/way-to-go-light.png" width="250" alt="How to get there: on foot, by bus, by car or by bike, by distance, rain and bags."></picture></a></td>
+</tr></table>
+
+[流程图](examples/flows.md#flow-chart) · [泳道图](examples/flows.md#swimlanes) · [活动图](examples/flows.md#activity-diagram) · [业务流程（BPMN）](examples/flows.md#business-process) · [决策树](examples/flows.md#decision-tree) · [发布流水线（CI/CD）](examples/flows.md#release-pipeline) · [数据管道](examples/flows.md#data-pipeline) · [价值流图](examples/flows.md#value-stream) · [AI Agent 流程](examples/flows.md#ai-agent) · [大型流程图](examples/flows.md#large-flow-chart)
+
+### 软件设计
+
+<table><tr>
+<td width="33%" valign="top"><b>时序图</b><br><br><a href="examples/software.md#sequence-diagram"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/sign-in-dark.png"><img src="examples/sign-in-light.png" width="250" alt="Signing in with a code sent by email, as messages between a user, an app and a server."></picture></a></td>
+<td width="33%" valign="top"><b>ER 图</b><br><br><a href="examples/software.md#entity-relationship-diagram"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/loans-dark.png"><img src="examples/loans-light.png" width="250" alt="The tables of a library: members, loans, copies, books and authors."></picture></a></td>
+<td width="33%" valign="top"><b>C4 容器图</b><br><br><a href="examples/software.md#c4-containers"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/containers-dark.png"><img src="examples/containers-light.png" width="250" alt="A cloud with a frontend and a backend in it, a browser and a phone outside, and a payment service."></picture></a></td>
+</tr></table>
+
+[时序图](examples/software.md#sequence-diagram) · [类图](examples/software.md#class-diagram) · [手工排列的类图](examples/software.md#class-diagram-arranged)† · [对象图](examples/software.md#object-diagram) · [ER 图](examples/software.md#entity-relationship-diagram) · [状态图](examples/software.md#state-diagram) · [用例图](examples/software.md#use-case-diagram) · [组件图](examples/software.md#component-diagram) · [部署图](examples/software.md#deployment-diagram) · [架构图](examples/software.md#architecture) · [C4 容器图](examples/software.md#c4-containers)† · [微服务](examples/software.md#microservices) · [健壮性图](examples/software.md#robustness-diagram) · [事件模型](examples/software.md#event-model) · [需求图](examples/software.md#requirements) · [Git 分支图](examples/software.md#git-branches)† · [报文格式](examples/software.md#packet) · [语法图](examples/software.md#syntax-diagram) · [框图](examples/software.md#blocks)
+
+### 工程与计划
+
+<table><tr>
+<td width="33%" valign="top"><b>鱼骨图</b><br><br><a href="examples/engineering.md#fishbone"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/late-dark.png"><img src="examples/late-light.png" width="250" alt="Causes of late deliveries in six groups along a spine."></picture></a></td>
+<td width="33%" valign="top"><b>故障树</b><br><br><a href="examples/engineering.md#fault-tree"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/no-light-dark.png"><img src="examples/no-light-light.png" width="250" alt="Why there is no light in a room: the bulb is dead, or the power cut and the battery is flat."></picture></a></td>
+<td width="33%" valign="top"><b>甘特图</b><br><br><a href="examples/engineering.md#gantt-chart"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/plan-dark.png"><img src="examples/plan-light.png" width="250" alt="A plan of eight weeks from research to launch."></picture></a></td>
+</tr></table>
+
+[网络拓扑](examples/engineering.md#network) · [数据流图](examples/engineering.md#data-flow-diagram) · [控制回路](examples/engineering.md#control-loop)† · [故障树](examples/engineering.md#fault-tree) · [鱼骨图](examples/engineering.md#fishbone)† · [关键路径（PERT）](examples/engineering.md#critical-path) · [甘特图](examples/engineering.md#gantt-chart)† · [路线图](examples/engineering.md#roadmap) · [平面图](examples/engineering.md#floor-plan)† · [标注图](examples/engineering.md#labelled-drawing)†
+
+### 思维导图
+
+<table><tr>
+<td width="33%" valign="top"><b>旅行计划</b><br><br><a href="examples/mind-maps.md#trip"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/kyoto-dark.png"><img src="examples/kyoto-light.png" width="250" alt="A mind map of a trip to Kyoto, with lines from two of its nodes to sticky notes."></picture></a></td>
+<td width="33%" valign="top"><b>会议记录</b><br><br><a href="examples/mind-maps.md#meeting-notes"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/meeting-dark.png"><img src="examples/meeting-light.png" width="250" alt="A team meeting: two decisions, two tasks and a question."></picture></a></td>
+<td width="33%" valign="top"><b>任务分解（WBS）</b><br><br><a href="examples/mind-maps.md#work-breakdown"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/shed-tasks-dark.png"><img src="examples/shed-tasks-light.png" width="250" alt="A garden shed broken down into plan, base, build and finish."></picture></a></td>
+</tr></table>
+
+[旅行计划](examples/mind-maps.md#trip)† · [会议记录](examples/mind-maps.md#meeting-notes) · [读书笔记](examples/mind-maps.md#book-notes) · [任务分解（WBS）](examples/mind-maps.md#work-breakdown) · [权衡决定](examples/mind-maps.md#weighing-a-choice) · [知识梳理](examples/mind-maps.md#study-outline) · [目录结构](examples/mind-maps.md#folders-and-files) · [两侧展开](examples/mind-maps.md#branches-on-both-sides)†
+
+### 对比、卡片与图表
+
+<table><tr>
+<td width="33%" valign="top"><b>对比表</b><br><br><a href="examples/cards-and-charts.md#comparison"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/coast-dark.png"><img src="examples/coast-light.png" width="250" alt="A trip to the coast by train and by car compared: how long, what it costs, on the way, and coming home."></picture></a></td>
+<td width="33%" valign="top"><b>看板</b><br><br><a href="examples/cards-and-charts.md#kanban"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/kanban-dark.png"><img src="examples/kanban-light.png" width="250" alt="Nine cards in four columns: to do, doing, to check and done."></picture></a></td>
+<td width="33%" valign="top"><b>柱状图</b><br><br><a href="examples/cards-and-charts.md#bar-chart"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/reading-dark.png"><img src="examples/reading-light.png" width="250" alt="A bar chart of the books finished in each month from January to June, the most in June."></picture></a></td>
+</tr></table>
+
+[对比表](examples/cards-and-charts.md#comparison) · [看板](examples/cards-and-charts.md#kanban) · [复盘便签墙](examples/cards-and-charts.md#retrospective) · [用户旅程](examples/cards-and-charts.md#user-journey) · [关键数字](examples/cards-and-charts.md#key-numbers) · [步骤](examples/cards-and-charts.md#steps) · [时间线](examples/cards-and-charts.md#timeline) · [里程碑](examples/cards-and-charts.md#milestones) · [柱状图](examples/cards-and-charts.md#bar-chart) · [占比条](examples/cards-and-charts.md#parts-of-a-whole) · [矩形树图](examples/cards-and-charts.md#treemap)† · [双向条形图](examples/cards-and-charts.md#two-sets-of-numbers)† · [漏斗](examples/cards-and-charts.md#funnel) · [金字塔](examples/cards-and-charts.md#pyramid)† · [冰山图](examples/cards-and-charts.md#iceberg)† · [循环图](examples/cards-and-charts.md#cycle)† · [四象限](examples/cards-and-charts.md#quadrants)† · [Cynefin 框架](examples/cards-and-charts.md#kinds-of-problem)† · [Wardley 地图](examples/cards-and-charts.md#value-chain-map)† · [韦恩图](examples/cards-and-charts.md#venn-diagram)† · [商业画布](examples/cards-and-charts.md#business-model-canvas)† · [食谱卡片](examples/cards-and-charts.md#recipe-card)†
+
+### 人物关系与手绘
+
+<table><tr>
+<td width="33%" valign="top"><b>手写与手绘</b><br><br><a href="examples/people-and-drawings.md#handwriting"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/balcony-dark.png"><img src="examples/balcony-light.png" width="250" alt="Three pots with tomatoes, basil and mint, the sun, and handwriting that says to water on Sunday, with Sunday highlighted."></picture></a></td>
+<td width="33%" valign="top"><b>文本与便签</b><br><br><a href="examples/people-and-drawings.md#text-and-sticky-notes"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/birthday-dark.png"><img src="examples/birthday-light.png" width="250" alt="Plans for a birthday: a title, four sticky notes, a shopping list with a dashed outline, and a cloud."></picture></a></td>
+<td width="33%" valign="top"><b>家谱</b><br><br><a href="examples/people-and-drawings.md#family-tree"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/family-dark.png"><img src="examples/family-light.png" width="250" alt="A family tree of three generations."></picture></a></td>
+</tr></table>
+
+[家谱](examples/people-and-drawings.md#family-tree) · [组织架构](examples/people-and-drawings.md#organization-chart) · [手写与手绘](examples/people-and-drawings.md#handwriting) · [文本与便签](examples/people-and-drawings.md#text-and-sticky-notes)† · [固定位置](examples/people-and-drawings.md#placed-nodes)† · [连线与箭头](examples/people-and-drawings.md#routes-and-arrowheads)†
+
+<!-- /scenes -->
+
+### 如果你熟悉 Mermaid
+
+[Mermaid 13 的每一种图](examples/mermaid.md)都有对应的说明：
+
+| | |
+|---|---|
+| **应用自动排好** | 流程图、泳道图、时序图、ZenUML、类图、状态图、ER 图、用例图、需求图、架构图、框图、Agentflow、事件模型、报文格式、语法图、思维导图、目录树、JSON 和 YAML、看板、时间线、用户旅程、XY 图（只有柱状） |
+| **要自己写位置** | C4、Git 分支图、鱼骨图、甘特图、四象限、Cynefin、Wardley 地图、韦恩图、矩形树图 |
+| **画不了** | 饼图、雷达图、桑基图 |
+
+### 画不了什么
+
+- **由数据生成的图表**：画板没有坐标轴、日期和折线图。柱子就是矩形，大小要自己算。
+- **行业专用符号**：没有电路、逻辑门、管道仪表和 BPMN 事件的符号，只能用带文字的形状代替。
+- **自动包住内容的框**：例如时序图里的循环、状态里的子状态、泳道的边框。可以自己放一个矩形。
+- **鸦脚箭头**：在线上写 `1 : N` 代替。
 
 ## 语法速览
 
@@ -175,12 +213,12 @@ note boots 490,-90 150x110 "Bring dry socks!"
 | 谁来摆放 | 先由渲染器排好，你再随意挪动 | 由渲染器排，或由你指定行和列 | 由你随意摆放 |
 | 用笔画的笔迹 | 有 | 没有 | 没有 |
 | 放文件和网页 | 不能 | 不能 | 能 |
-| 数据和日期图表 | 没有 | 有 | 没有 |
+| 由数据和日期生成图表 | 不能 | 能 | 不能 |
 | 现在哪里能显示 | handy.md | GitHub 等很多地方 | Obsidian 等应用 |
 
 **适合用 Board**：一张图从几行文字开始，由你或大语言模型写出来，之后你还想亲手摆一摆、画几笔，并把它留在 Markdown 文件里。
 
-**适合用 Mermaid**：甘特图、饼图这类图表，或者现在就要在 GitHub 上显示出来。**适合用 JSON Canvas**：要摆放的是文件、图片和网页。
+**适合用 Mermaid**：饼图、带真实日期的甘特图这类图表，或者现在就要在 GitHub 上显示出来。**适合用 JSON Canvas**：要摆放的是文件、图片和网页。
 
 第 1 版有意不包括图片、画框、旋转、富文本和链接。规范里写了[以后的版本可以怎样加上它们](SPEC.md#17-what-version-1-leaves-out)。
 

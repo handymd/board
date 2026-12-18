@@ -1,0 +1,10 @@
+layout right
+actor user "Reader"
+boundary page "Search page"
+control find "Find books"
+entity book "Book"
+entity loan "Loan"
+user -> page
+page -> find
+find -> book
+find -> loan

@@ -1,0 +1,13 @@
+capsule ask "A question"
+hexagon model "Language model"
+diamond need "Needs a tool?"
+rect search "Search the notes"
+rect calc "Run a sum"
+capsule answer "The answer" fill=green-soft
+ask -> model
+model -> need
+need -> answer "no"
+need -> search "yes"
+need -> calc "yes"
+search -> model "result"
+calc -> model "result"

@@ -1,0 +1,20 @@
+grid j 5: . s1 s2 s3 s4 does d1 d2 d3 d4 thinks t1 t2 t3 t4 feels f1 f2 f3 f4
+rect s1 "Hears of it" fill=gray-soft
+rect s2 "Signs up" fill=gray-soft
+rect s3 "First note" fill=gray-soft
+rect s4 "Next day" fill=gray-soft
+text does "Does" bold
+text thinks "Thinks" bold
+text feels "Feels" bold
+rect d1 "Opens a link"
+rect d2 "Types a code"
+rect d3 "Writes a list"
+rect d4 "Opens the list"
+rect t1 "What is this?"
+rect t2 "Not again"
+rect t3 "That was quick"
+rect t4 "Still there"
+rect f1 "Curious" fill=green-soft
+rect f2 "Annoyed" fill=red-soft
+rect f3 "At ease" fill=green-soft
+rect f4 "Sure" fill=green-soft

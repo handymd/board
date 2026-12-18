@@ -1,0 +1,20 @@
+capsule order "Order comes in"
+fork split
+rect pack "Pack the books"
+rect bill "Write the invoice"
+rect label "Print the label"
+fork join
+diamond fits "Fits in one box?"
+rect two "Split it in two"
+end done
+order -> split
+split -> pack
+split -> bill
+split -> label
+pack -> join
+bill -> join
+label -> join
+join -> fits
+fits -> done "yes"
+fits -> two "no"
+two -> done

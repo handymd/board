@@ -1,0 +1,6 @@
+text title "The year in numbers" bold size=20
+row cards: a b c d
+rect a "2.4 M\nrevenue, +23%"
+rect b "186 k\npeople, +31%"
+rect c "92%\nstayed, +3"
+rect d "4.7\nstars, +0.2" fill=green-soft
