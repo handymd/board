@@ -1,0 +1,8 @@
+grid f 2 gap=6: a . b rb c rc d rd
+trapezoid a 420x60 "Visited\n48,000"
+trapezoid b 336x60 "Signed up\n12,000"
+trapezoid c 252x60 "Tried it\n3,600"
+trapezoid d 168x60 "Paid\n720" fill=yellow-soft
+text rb "↓ 25%"
+text rc "↓ 30%"
+text rd "↓ 20%"

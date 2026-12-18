@@ -1,0 +1,15 @@
+triangle p1 180,20 120x64 "Automate" size=12
+trapezoid p2 140,88 200x64 "Predict" flip=v
+trapezoid p3 100,156 280x64 "Report" flip=v
+trapezoid p4 60,224 360x64 "Clean" flip=v
+trapezoid p5 20,292 440x64 "Collect" fill=yellow-soft flip=v
+text n1 490,31 180x42 "Systems act alone,\npeople review" 
+text n2 490,99 180x42 "Forecasts and models\nguide planning"
+text n3 490,167 180x42 "Weekly dashboards\nfor every team"
+text n4 490,235 180x42 "One definition for\nevery number"
+text n5 490,303 180x42 "Events logged from\napp and website"
+p1.right -- n1.left dotted color=gray
+p2.right -- n2.left dotted color=gray
+p3.right -- n3.left dotted color=gray
+p4.right -- n4.left dotted color=gray
+p5.right -- n5.left dotted color=gray

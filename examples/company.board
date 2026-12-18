@@ -1,0 +1,11 @@
+circle y1 30,0 72x72 "2015"
+circle y2 170,0 72x72 "2017"
+circle y3 310,0 72x72 "2020"
+circle y4 450,0 72x72 "2022"
+circle y5 590,0 72x72 "2025" fill=yellow-soft
+text e1 0,86 132x44 "Three people\nin a garage" align=center
+text e2 140,86 132x44 "First 100\ncustomers" align=center
+text e3 280,86 132x44 "The app goes\non phones" align=center
+text e4 420,86 132x44 "An office\nin Berlin" align=center
+text e5 560,86 132x44 "First\nprofit" align=center
+y1 -- y2 -- y3 -- y4 -- y5

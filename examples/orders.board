@@ -1,0 +1,12 @@
+layout right
+component-box web "Website"
+component-box app "Phone app"
+component-box api "Orders API"
+component-box pay "Payments"
+component-box mail "Mailer"
+cylinder db "Orders"
+web -> api "REST"
+app -> api "REST"
+api -> db "SQL"
+api -> pay "charge" dashed
+api -> mail "receipt" dashed

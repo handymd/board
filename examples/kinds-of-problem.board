@@ -1,0 +1,13 @@
+rect complex 0,0 280x170 " " fill=gray-soft
+rect hard 290,0 280x170 " " fill=gray-soft
+rect chaos 0,180 280x170 " " fill=gray-soft
+rect clear 290,180 280x170 " " fill=gray-soft
+text a1 20,36 240x26 "Complex" align=center bold
+text a2 20,64 240x24 "Try, watch, respond" align=center
+text b1 310,36 240x26 "Complicated" align=center bold
+text b2 310,64 240x24 "Watch, analyse, respond" align=center
+text c1 20,262 240x26 "Chaotic" align=center bold
+text c2 20,290 240x24 "Act, watch, respond" align=center
+text d1 310,262 240x26 "Clear" align=center bold
+text d2 310,290 240x24 "Watch, sort, respond" align=center
+ellipse centre 205,130 160x90 "Don't know yet" fill=yellow-soft

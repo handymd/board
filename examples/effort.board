@@ -1,0 +1,18 @@
+rect tl 80,40 280x170 "Quick wins" valign=top align=left bold fill=yellow-soft
+rect tr 370,40 280x170 "Big bets" valign=top align=left bold
+rect bl 80,220 280x170 "Fill-ins" valign=top align=left bold
+rect br 370,220 280x170 "Money pits" valign=top align=left bold
+round-rect i1 110,96 130x34 "Export to PDF"
+round-rect i2 200,150 130x34 "Dark mode"
+round-rect i3 400,92 130x34 "Offline sync"
+round-rect i4 500,146 130x34 "Team sharing"
+round-rect i5 110,270 130x34 "New icons"
+round-rect i6 200,330 130x34 "Emoji picker"
+round-rect i7 420,276 130x34 "Voice notes"
+round-rect i8 480,334 130x34 "Plugin API"
+text av 10,100 "High\nvalue" size=12
+text al 10,280 "Low\nvalue" size=12
+64,390 -> 64,40
+rect ae1 80,398 100x21 "Low effort" stroke=none fill=none size=12
+rect ae2 550,398 100x21 "High effort" stroke=none fill=none size=12
+190,409 -> 540,409

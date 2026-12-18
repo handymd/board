@@ -179,4 +179,4 @@ Read the block once more for these, the usual mistakes:
 
 If a handy.md tool wrote the note for you, look at `problems` in its answer: it names each line that couldn't be read, and why.
 
-For every kind, color, option and head, and for boards with mind maps in them, read [references/reference.md](references/reference.md). The whole specification is at [github.com/handymd/board](https://github.com/handymd/board/blob/main/SPEC.md).
+For every kind, color, option and head, and for boards with mind maps in them, read [references/reference.md](references/reference.md). For a kind of diagram that isn't here, find it among [75 scenes with their texts](https://github.com/handymd/board/blob/main/examples/README.md). The whole specification is at [github.com/handymd/board](https://github.com/handymd/board/blob/main/SPEC.md).

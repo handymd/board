@@ -1,0 +1,6 @@
+text title 0,0 400x28 "What fills the disk, 500 GB" bold
+rect photos 0,40 340x190 "Photos\n210 GB" fill=blue-soft
+rect video 0,230 340x110 "Videos\n120 GB" fill=indigo-soft
+rect apps 340,40 260x140 "Apps\n90 GB" fill=green-soft
+rect docs 340,180 150x160 "Documents\n50 GB" fill=yellow-soft
+rect rest 490,180 110x160 "Other\n30 GB" fill=gray-soft

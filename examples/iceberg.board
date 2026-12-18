@@ -1,0 +1,11 @@
+0,170 -- 720,170 dotted color=blue width=2
+triangle tip 210,30 180x140 " " fill=gray-soft
+trapezoid deep 130,170 340x220 " " fill=blue-soft
+text a 500,40 220x24 "What people see" bold
+text s1 500,74 220x22 "A smooth launch day"
+text s2 500,104 220x22 "Five-star reviews"
+text b 500,200 200x24 "What it took" bold
+text d1 180,200 240x24 "Late nights" align=center
+text d2 180,242 240x24 "Two rewrites" align=center
+text d3 180,284 240x24 "A long list of bugs" align=center
+text d4 180,326 240x24 "Ideas thrown away" align=center

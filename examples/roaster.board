@@ -1,0 +1,18 @@
+rect kp 20,20 124x300 "Key partners" valign=top bold
+rect ka 148,20 124x148 "Key activities" valign=top bold
+rect kr 148,172 124x148 "Key resources" valign=top bold
+rect vp 276,20 124x300 "What it's worth" valign=top bold fill=yellow-soft
+rect cr 404,20 124x148 "Relations" valign=top bold
+rect ch 404,172 124x148 "Channels" valign=top bold
+rect cs 532,20 124x300 "Customers" valign=top bold
+rect co 20,324 318x100 "Cost structure" valign=top bold
+rect re 342,324 314x100 "Revenue streams" valign=top bold
+text kpb 28,50 108x100 "Family roasters\nin 6 countries\n\nRegional\nparcel courier" size=12 align=left
+text kab 156,50 108x100 "Roasting weekly\n\nCurating each\nmonth's box" size=12 align=left
+text krb 156,202 108x100 "Roastery lease\n\nSubscriber data" size=12 align=left
+text vpb 284,50 108x140 "Fresh coffee,\nroasted within\n5 days of\nshipping\n\nA new origin\nevery month" size=12 align=left
+text crb 412,50 108x100 "Tasting notes\nin every box\n\nSupport chat" size=12 align=left
+text chb 412,202 108x100 "Website and\napp\n\nInstagram\ncollabs" size=12 align=left
+text csb 540,50 108x140 "Home brewers\nwho want to\nlearn\n\nOffice kitchens\nof 10+ people" size=12 align=left
+text cob 30,358 296x54 "Green beans (46% of costs)\nPackaging and postage (31%)" size=12 align=left
+text reb 352,358 296x54 "Monthly plans from 14 euros\nGift boxes and one-off orders" size=12 align=left

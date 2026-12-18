@@ -1,0 +1,26 @@
+rect c1 8,0 104x40 "Carriers"
+rect c2 178,0 104x40 "Warehouse"
+rect c3 348,0 104x40 "Addresses"
+rect c4 8,312 104x40 "Weather"
+rect c5 178,312 104x40 "Planning"
+rect c6 348,312 104x40 "Vehicles"
+rect head 530,140 110x72 "Late\ndeliveries" fill=yellow-soft bold
+8,176 -> 530,176 width=3
+60,40 -- 120,176 color=gray
+230,40 -- 290,176 color=gray
+400,40 -- 460,176 color=gray
+60,312 -- 120,176 color=gray
+230,312 -- 290,176 color=gray
+400,312 -- 460,176 color=gray
+text c1a 88,74 120x22 "Strikes at hubs"
+text c1b 108,120 120x22 "Missed pickups"
+text c2a 258,74 120x22 "Picking errors"
+text c2b 278,120 120x22 "Short staffing"
+text c3a 428,74 120x22 "Wrong street"
+text c3b 448,120 120x22 "No phone"
+text c4a 88,256 120x22 "Storm closures"
+text c4b 108,210 120x22 "Flooded roads"
+text c5a 258,256 120x22 "Late cutoffs"
+text c5b 278,210 120x22 "No buffer"
+text c6a 428,256 120x22 "Breakdowns"
+text c6b 448,210 120x22 "No fuel"

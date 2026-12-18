@@ -1,0 +1,19 @@
+rect top "No light in the room" fill=red-soft
+hexagon or1 "OR"
+rect bulb "The bulb is dead"
+rect power "No power"
+hexagon or2 "OR"
+hexagon and1 "AND"
+ellipse worn "Worn out"
+ellipse knock "Broken"
+ellipse grid "Power cut"
+ellipse spare "Battery flat"
+top -- or1
+or1 -- bulb
+or1 -- power
+bulb -- or2
+or2 -- worn
+or2 -- knock
+power -- and1
+and1 -- grid
+and1 -- spare

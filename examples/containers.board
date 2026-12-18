@@ -1,0 +1,19 @@
+rect front 136,0 350x116 "Frontend" valign=top align=left dashed stroke=gray
+rect back 136,160 350x220 "Backend" valign=top align=left dashed stroke=gray
+actor browser 0,34 70x68 "Browser"
+actor phone 0,200 70x68 "Phone"
+round-rect web 156,40 104x56 "Web server"
+round-rect cdn 362,40 104x56 "CDN"
+round-rect api 156,206 104x56 "API" fill=yellow-soft
+round-rect worker 362,206 104x56 "Worker"
+cylinder cache 156,306 104x54 "Cache"
+cylinder db 362,306 104x54 "Database"
+cloud pay 546,178 124x80 "Payments"
+browser.right -> web.left "HTTPS"
+phone.right -> api.left "REST"
+web.right -> cdn.left "pictures"
+web.bottom -> api.top "calls"
+api.right -> worker.left "queue"
+api.bottom -> cache.top
+worker.bottom -> db.top
+worker.right -> pay.left "bill"

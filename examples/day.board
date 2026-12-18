@@ -1,0 +1,7 @@
+text title "A day, 24 hours" bold size=18
+row bar gap=0: a b c d e
+rect a 200x56 "Sleep 8" fill=purple-soft
+rect b 200x56 "Work 8" fill=blue-soft
+rect c 100x56 "Meals 4" fill=green-soft
+rect d 75x56 "Play 3" fill=yellow-soft
+rect e 25x56 "1" fill=gray-soft

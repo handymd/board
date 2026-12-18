@@ -1,0 +1,14 @@
+text want 0,38 88x24 "Set to 21 °C" align=center
+circle sum 124,30 40x40 "Σ"
+rect ctl 246,22 104x56 "Thermostat" fill=yellow-soft
+rect heat 390,22 90x56 "Heater"
+ellipse room 520,16 100x68 "Room"
+rect sensor 300,130 110x46 "Thermometer"
+want -> sum
+sum -> ctl "error"
+ctl -> heat
+heat -> room
+room.bottom -> sensor.right
+sensor.left -> sum.bottom
+text plus 102,22 20x24 "+" align=center
+text minus 150,76 20x24 "−" align=center

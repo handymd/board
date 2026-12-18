@@ -1,0 +1,17 @@
+rect ana "Ana\nDirector" fill=yellow-soft
+rect ben "Ben\nKitchen"
+rect chen "Chen\nFront of house"
+rect dia "Dia\nOffice"
+rect eli "Eli\nCook"
+rect fay "Fay\nBaker"
+rect gus "Gus\nWaiter"
+rect hana "Hana\nBar"
+rect ivo "Ivo\nBooks"
+ana -- ben
+ana -- chen
+ana -- dia
+ben -- eli
+ben -- fay
+chen -- gus
+chen -- hana
+dia -- ivo

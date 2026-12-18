@@ -101,50 +101,88 @@ note boots 490,-90 150x110 "Bring dry socks!"
 
 ## What it can draw
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<b>Handwriting</b> · <a href="examples/balcony.board">text</a><br><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="examples/balcony-dark.png"><img src="examples/balcony-light.png" width="390" alt="A drawing by hand: three pots with tomatoes, basil and mint, the sun, and handwriting that says to water on Sunday, with Sunday highlighted."></picture>
-</td>
-<td width="50%" valign="top">
-<b>Mind maps</b> · <a href="examples/kyoto.board">text</a><br><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="examples/kyoto-dark.png"><img src="examples/kyoto-light.png" width="390" alt="A mind map of a trip to Kyoto, with lines from two of its nodes to sticky notes."></picture>
-</td>
-</tr>
-<tr>
-<td valign="top">
-<b>Text and sticky notes</b> · <a href="examples/birthday.board">text</a><br><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="examples/birthday-dark.png"><img src="examples/birthday-light.png" width="390" alt="Plans for a birthday: a title, four sticky notes, a shopping list with a dashed outline, and a cloud."></picture>
-</td>
-<td valign="top">
-<b>Flow charts and architecture</b> · <a href="examples/shop.board">text</a><br><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="examples/shop-dark.png"><img src="examples/shop-light.png" width="250" alt="The parts of a shop: customers, an API, two services with a database each, and a queue that leads to email."></picture>
-</td>
-</tr>
-<tr>
-<td valign="top">
-<b>Class diagrams</b> · <a href="examples/playlist.board">text</a><br><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="examples/playlist-dark.png"><img src="examples/playlist-light.png" width="340" alt="A class diagram of a music player: playlists and albums have tracks, and songs and episodes are tracks."></picture>
-</td>
-<td valign="top">
-<b>State diagrams</b> · <a href="examples/sourdough.board">text</a><br><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="examples/sourdough-dark.png"><img src="examples/sourdough-light.png" width="260" alt="The states of a sourdough starter, from new to baked, with the ways back to hungry."></picture>
-</td>
-</tr>
-<tr>
-<td valign="top">
-<b>Comparisons and cards</b> · <a href="examples/coast.board">text</a><br><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="examples/coast-dark.png"><img src="examples/coast-light.png" width="390" alt="A trip to the coast by train and by car compared: how long, what it costs, on the way, and coming home."></picture>
-</td>
-<td valign="top">
-<b>Simple charts</b> · <a href="examples/reading.board">text</a><br><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="examples/reading-dark.png"><img src="examples/reading-light.png" width="320" alt="A bar chart of the books finished in each month from January to June, the most in June."></picture>
-</td>
-</tr>
-</table>
+Each scene below has its text beside the picture. The app arranges most of them. Where a name has a †, each thing says where it is, because places mean something there or no layout does it yet. [The index](examples/README.md) says how each is written.
 
-**[All the examples](examples/README.md)** have their text beside the picture: also a sequence diagram, a floor plan, a family tree, a timeline, routes and arrowheads, and a board of 31 nodes. handy.md drew the pictures.
+<!-- scenes -->
+
+### Flows and processes
+
+<table><tr>
+<td width="33%" valign="top"><b>Flow chart</b><br><br><a href="examples/flows.md#flow-chart"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/feedback-dark.png"><img src="examples/feedback-light.png" width="250" alt="Feedback arrives, a decision asks whether it can be reproduced; yes leads to fixing and shipping it, no to asking for details and back."></picture></a></td>
+<td width="33%" valign="top"><b>Activity diagram</b><br><br><a href="examples/flows.md#activity-diagram"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/bookshop-dark.png"><img src="examples/bookshop-light.png" width="250" alt="An order is packed, invoiced and labelled at the same time, then checked for size."></picture></a></td>
+<td width="33%" valign="top"><b>Decision tree</b><br><br><a href="examples/flows.md#decision-tree"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/way-to-go-dark.png"><img src="examples/way-to-go-light.png" width="250" alt="How to get there: on foot, by bus, by car or by bike, by distance, rain and bags."></picture></a></td>
+</tr></table>
+
+[Flow chart](examples/flows.md#flow-chart) · [Swimlanes](examples/flows.md#swimlanes) · [Activity diagram](examples/flows.md#activity-diagram) · [Business process](examples/flows.md#business-process) · [Decision tree](examples/flows.md#decision-tree) · [Release pipeline](examples/flows.md#release-pipeline) · [Data pipeline](examples/flows.md#data-pipeline) · [Value stream](examples/flows.md#value-stream) · [AI agent](examples/flows.md#ai-agent) · [Large flow chart](examples/flows.md#large-flow-chart)
+
+### Software
+
+<table><tr>
+<td width="33%" valign="top"><b>Sequence diagram</b><br><br><a href="examples/software.md#sequence-diagram"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/sign-in-dark.png"><img src="examples/sign-in-light.png" width="250" alt="Signing in with a code sent by email, as messages between a user, an app and a server."></picture></a></td>
+<td width="33%" valign="top"><b>Entity relationship diagram</b><br><br><a href="examples/software.md#entity-relationship-diagram"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/loans-dark.png"><img src="examples/loans-light.png" width="250" alt="The tables of a library: members, loans, copies, books and authors."></picture></a></td>
+<td width="33%" valign="top"><b>C4 containers</b><br><br><a href="examples/software.md#c4-containers"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/containers-dark.png"><img src="examples/containers-light.png" width="250" alt="A cloud with a frontend and a backend in it, a browser and a phone outside, and a payment service."></picture></a></td>
+</tr></table>
+
+[Sequence diagram](examples/software.md#sequence-diagram) · [Class diagram](examples/software.md#class-diagram) · [Class diagram, arranged](examples/software.md#class-diagram-arranged)† · [Object diagram](examples/software.md#object-diagram) · [Entity relationship diagram](examples/software.md#entity-relationship-diagram) · [State diagram](examples/software.md#state-diagram) · [Use case diagram](examples/software.md#use-case-diagram) · [Component diagram](examples/software.md#component-diagram) · [Deployment diagram](examples/software.md#deployment-diagram) · [Architecture](examples/software.md#architecture) · [C4 containers](examples/software.md#c4-containers)† · [Microservices](examples/software.md#microservices) · [Robustness diagram](examples/software.md#robustness-diagram) · [Event model](examples/software.md#event-model) · [Requirements](examples/software.md#requirements) · [Git branches](examples/software.md#git-branches)† · [Packet](examples/software.md#packet) · [Syntax diagram](examples/software.md#syntax-diagram) · [Blocks](examples/software.md#blocks)
+
+### Engineering and planning
+
+<table><tr>
+<td width="33%" valign="top"><b>Fishbone</b><br><br><a href="examples/engineering.md#fishbone"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/late-dark.png"><img src="examples/late-light.png" width="250" alt="Causes of late deliveries in six groups along a spine."></picture></a></td>
+<td width="33%" valign="top"><b>Fault tree</b><br><br><a href="examples/engineering.md#fault-tree"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/no-light-dark.png"><img src="examples/no-light-light.png" width="250" alt="Why there is no light in a room: the bulb is dead, or the power cut and the battery is flat."></picture></a></td>
+<td width="33%" valign="top"><b>Gantt chart</b><br><br><a href="examples/engineering.md#gantt-chart"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/plan-dark.png"><img src="examples/plan-light.png" width="250" alt="A plan of eight weeks from research to launch."></picture></a></td>
+</tr></table>
+
+[Network](examples/engineering.md#network) · [Data flow diagram](examples/engineering.md#data-flow-diagram) · [Control loop](examples/engineering.md#control-loop)† · [Fault tree](examples/engineering.md#fault-tree) · [Fishbone](examples/engineering.md#fishbone)† · [Critical path](examples/engineering.md#critical-path) · [Gantt chart](examples/engineering.md#gantt-chart)† · [Roadmap](examples/engineering.md#roadmap) · [Floor plan](examples/engineering.md#floor-plan)† · [Labelled drawing](examples/engineering.md#labelled-drawing)†
+
+### Mind maps
+
+<table><tr>
+<td width="33%" valign="top"><b>Trip</b><br><br><a href="examples/mind-maps.md#trip"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/kyoto-dark.png"><img src="examples/kyoto-light.png" width="250" alt="A mind map of a trip to Kyoto, with lines from two of its nodes to sticky notes."></picture></a></td>
+<td width="33%" valign="top"><b>Meeting notes</b><br><br><a href="examples/mind-maps.md#meeting-notes"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/meeting-dark.png"><img src="examples/meeting-light.png" width="250" alt="A team meeting: two decisions, two tasks and a question."></picture></a></td>
+<td width="33%" valign="top"><b>Work breakdown</b><br><br><a href="examples/mind-maps.md#work-breakdown"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/shed-tasks-dark.png"><img src="examples/shed-tasks-light.png" width="250" alt="A garden shed broken down into plan, base, build and finish."></picture></a></td>
+</tr></table>
+
+[Trip](examples/mind-maps.md#trip)† · [Meeting notes](examples/mind-maps.md#meeting-notes) · [Book notes](examples/mind-maps.md#book-notes) · [Work breakdown](examples/mind-maps.md#work-breakdown) · [Weighing a choice](examples/mind-maps.md#weighing-a-choice) · [Study outline](examples/mind-maps.md#study-outline) · [Folders and files](examples/mind-maps.md#folders-and-files) · [Branches on both sides](examples/mind-maps.md#branches-on-both-sides)†
+
+### Comparisons, cards and charts
+
+<table><tr>
+<td width="33%" valign="top"><b>Comparison</b><br><br><a href="examples/cards-and-charts.md#comparison"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/coast-dark.png"><img src="examples/coast-light.png" width="250" alt="A trip to the coast by train and by car compared: how long, what it costs, on the way, and coming home."></picture></a></td>
+<td width="33%" valign="top"><b>Kanban</b><br><br><a href="examples/cards-and-charts.md#kanban"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/kanban-dark.png"><img src="examples/kanban-light.png" width="250" alt="Nine cards in four columns: to do, doing, to check and done."></picture></a></td>
+<td width="33%" valign="top"><b>Bar chart</b><br><br><a href="examples/cards-and-charts.md#bar-chart"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/reading-dark.png"><img src="examples/reading-light.png" width="250" alt="A bar chart of the books finished in each month from January to June, the most in June."></picture></a></td>
+</tr></table>
+
+[Comparison](examples/cards-and-charts.md#comparison) · [Kanban](examples/cards-and-charts.md#kanban) · [Retrospective](examples/cards-and-charts.md#retrospective) · [User journey](examples/cards-and-charts.md#user-journey) · [Key numbers](examples/cards-and-charts.md#key-numbers) · [Steps](examples/cards-and-charts.md#steps) · [Timeline](examples/cards-and-charts.md#timeline)† · [Milestones](examples/cards-and-charts.md#milestones) · [Bar chart](examples/cards-and-charts.md#bar-chart) · [Parts of a whole](examples/cards-and-charts.md#parts-of-a-whole) · [Treemap](examples/cards-and-charts.md#treemap)† · [Two sets of numbers](examples/cards-and-charts.md#two-sets-of-numbers)† · [Funnel](examples/cards-and-charts.md#funnel) · [Pyramid](examples/cards-and-charts.md#pyramid)† · [Iceberg](examples/cards-and-charts.md#iceberg)† · [Cycle](examples/cards-and-charts.md#cycle)† · [Quadrants](examples/cards-and-charts.md#quadrants)† · [Kinds of problem](examples/cards-and-charts.md#kinds-of-problem)† · [Value chain map](examples/cards-and-charts.md#value-chain-map)† · [Venn diagram](examples/cards-and-charts.md#venn-diagram)† · [Business model canvas](examples/cards-and-charts.md#business-model-canvas)† · [Recipe card](examples/cards-and-charts.md#recipe-card)†
+
+### People and drawing by hand
+
+<table><tr>
+<td width="33%" valign="top"><b>Handwriting</b><br><br><a href="examples/people-and-drawings.md#handwriting"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/balcony-dark.png"><img src="examples/balcony-light.png" width="250" alt="Three pots with tomatoes, basil and mint, the sun, and handwriting that says to water on Sunday, with Sunday highlighted."></picture></a></td>
+<td width="33%" valign="top"><b>Text and sticky notes</b><br><br><a href="examples/people-and-drawings.md#text-and-sticky-notes"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/birthday-dark.png"><img src="examples/birthday-light.png" width="250" alt="Plans for a birthday: a title, four sticky notes, a shopping list with a dashed outline, and a cloud."></picture></a></td>
+<td width="33%" valign="top"><b>Family tree</b><br><br><a href="examples/people-and-drawings.md#family-tree"><picture><source media="(prefers-color-scheme: dark)" srcset="examples/family-dark.png"><img src="examples/family-light.png" width="250" alt="A family tree of three generations."></picture></a></td>
+</tr></table>
+
+[Family tree](examples/people-and-drawings.md#family-tree) · [Organization chart](examples/people-and-drawings.md#organization-chart) · [Handwriting](examples/people-and-drawings.md#handwriting) · [Text and sticky notes](examples/people-and-drawings.md#text-and-sticky-notes)† · [Placed nodes](examples/people-and-drawings.md#placed-nodes)† · [Routes and arrowheads](examples/people-and-drawings.md#routes-and-arrowheads)†
+
+<!-- /scenes -->
+
+### If you know Mermaid
+
+[Every kind of diagram in Mermaid 13](examples/mermaid.md) has its answer:
+
+| | |
+|---|---|
+| **The app arranges it** | flowchart, swimlanes, sequence, ZenUML, class, state, entity relationship, use case, requirement, architecture, block, agentflow, event modeling, packet, railroad, mindmap, TreeView, JSON and YAML, kanban, timeline, user journey, XY chart (bars only) |
+| **You give the places** | C4, git graph, fishbone, Gantt, quadrant, Cynefin, Wardley, Venn, treemap |
+| **Not drawn** | pie, radar, Sankey |
+
+### What it doesn't draw
+
+- **Charts from data.** A board has no axes, dates or line graphs. Bars are rectangles whose sizes you work out.
+- **Symbols of a trade.** There are none for electric circuits, logic gates, piping or BPMN's events. Shapes with a text stand in for them.
+- **Frames that fit themselves** around other nodes, such as a loop in a sequence diagram, a state inside a state, or a lane's outline. A rectangle you place does it by hand.
+- **Crow's feet** at the end of a line. Write `1 : N` on it.
 
 ## The format in short
 
@@ -175,12 +213,12 @@ The [specification](SPEC.md) has the rest.
 | Who places things | the renderer, then you, anywhere | the renderer, or you by row and column | you, anywhere |
 | Strokes drawn with a pen | yes | no | no |
 | Files and web pages on it | no | no | yes |
-| Charts of numbers and dates | no | yes | no |
+| Charts made from numbers and dates | no | yes | no |
 | Where it is drawn today | handy.md | GitHub and many other places | Obsidian and other apps |
 
 **Choose Board** when a diagram starts as a few lines of text, from you or from a language model, and you then want to arrange it, draw on it and keep it in a Markdown file.
 
-**Choose Mermaid** for Gantt charts, pie charts and the like, or when the diagram must show on GitHub today. **Choose JSON Canvas** to lay out files, pictures and web pages.
+**Choose Mermaid** for pie charts, for Gantt charts with real dates and the like, or when the diagram must show on GitHub today. **Choose JSON Canvas** to lay out files, pictures and web pages.
 
 Version 1 leaves out pictures, frames, rotation, rich text and links on purpose. The specification says [how a later version can add them](SPEC.md#17-what-version-1-leaves-out).
 

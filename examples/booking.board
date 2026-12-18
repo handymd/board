@@ -1,0 +1,10 @@
+layout right
+rect ui1 "Screen\nBook a room"
+rect cmd "Command\nBook room" fill=blue-soft
+rect ev "Event\nRoom booked" fill=orange-soft
+rect view "View\nMy bookings" fill=green-soft
+rect ui2 "Screen\nMy bookings"
+ui1 -> cmd
+cmd -> ev
+ev -> view
+view -> ui2

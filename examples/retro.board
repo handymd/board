@@ -1,0 +1,16 @@
+row wall: good bad try
+column good: g0 g1 g2 g3
+column bad: b0 b1 b2 b3
+column try: t0 t1 t2 t3
+rect g0 "Went well" fill=green-soft
+rect b0 "Went badly" fill=red-soft
+rect t0 "Try next" fill=yellow-soft
+note g1 "Out two days early" fill=green
+note g2 "Reviews in pairs"
+note g3 "Tests run faster"
+note b1 "Two outages on Friday" fill=pink
+note b2 "Meetings all Wednesday"
+note b3 "We guessed too low"
+note t1 "No releases on Friday"
+note t2 "One name for each bug"
+note t3 "Cut big jobs up"

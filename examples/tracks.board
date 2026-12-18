@@ -1,0 +1,9 @@
+rect listener "Listener\n────\n+ name" align=left
+rect playlist "Playlist\n────\n+ title\n────\n+ add(Track)" align=left
+rect track "Track\n────\n+ title\n+ seconds" align=left
+rect song "Song\n────\n+ artist" align=left
+rect episode "Episode\n────\n+ show" align=left
+listener -> playlist "makes"
+playlist -- track start=diamond-open
+track <- song start=triangle-open
+track <- episode start=triangle-open

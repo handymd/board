@@ -1,0 +1,22 @@
+row steps: s1 s2 s3 s4 s5
+column s1: n1 t1 x1
+column s2: n2 t2 x2
+column s3: n3 t3 x3
+column s4: n4 t4 x4
+column s5: n5 t5 x5
+circle n1 "1"
+circle n2 "2"
+circle n3 "3" fill=yellow-soft
+circle n4 "4"
+circle n5 "5"
+text t1 "Grind" bold align=center
+text t2 "Heat" bold align=center
+text t3 "Bloom" bold align=center
+text t4 "Pour" bold align=center
+text t5 "Drink" bold align=center
+text x1 "15 g\nmedium" size=12 align=center
+text x2 "92 °C" size=12 align=center
+text x3 "30 ml\nfor 30 s" size=12 align=center
+text x4 "three times\nto 250 ml" size=12 align=center
+text x5 "while hot" size=12 align=center
+n1 -> n2 -> n3 -> n4 -> n5

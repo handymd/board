@@ -1,0 +1,16 @@
+layout right
+cylinder crm "Customers"
+document logs "Logs"
+cloud api "Partner API"
+queue in "Queue"
+rect clean "Clean"
+cylinder wh "Warehouse"
+rect dash "Dashboard"
+hexagon alert "Alerts"
+crm -> in
+logs -> in
+api -> in
+in -> clean
+clean -> wh
+wh -> dash
+wh -> alert

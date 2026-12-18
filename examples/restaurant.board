@@ -1,0 +1,17 @@
+layout right
+circle s 40x40 ""
+rect take "Order"
+diamond split "+"
+rect cook "Cook"
+rect drink "Pour"
+diamond join "+"
+rect serve "Serve"
+circle e 40x40 "" width=4
+s -> take
+take -> split
+split -> cook
+split -> drink
+cook -> join
+drink -> join
+join -> serve
+serve -> e

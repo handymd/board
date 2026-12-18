@@ -1,0 +1,17 @@
+cloud net "Internet"
+hexagon wall "Firewall"
+rect router "Router"
+rect sw1 "Switch\nFloor 1"
+rect sw2 "Switch\nFloor 2"
+rect pc "Desks 1–8"
+rect printer "Printer"
+cylinder nas "File server"
+rect wifi "Wi-Fi"
+net -- wall
+wall -- router
+router -- sw1 "1 Gb"
+router -- sw2 "1 Gb"
+sw1 -- pc
+sw1 -- printer
+sw2 -- nas
+sw2 -- wifi
