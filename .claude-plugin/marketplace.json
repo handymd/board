@@ -1,0 +1,12 @@
+{
+  "name": "handymd-board",
+  "owner": { "name": "handy.md", "url": "https://handy.md" },
+  "description": "The skill that writes boards, diagrams as plain text in Markdown",
+  "plugins": [
+    {
+      "name": "board",
+      "source": "./",
+      "description": "Writes and edits boards: diagrams as plain text in a Markdown code block"
+    }
+  ]
+}

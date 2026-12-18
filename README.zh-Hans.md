@@ -184,6 +184,13 @@ note boots 490,-90 150x110 "Bring dry socks!"
 
 第 1 版有意不包括图片、画框、旋转、富文本和链接。规范里写了[以后的版本可以怎样加上它们](SPEC.md#17-what-version-1-leaves-out)。
 
+## 让 AI 应用写画板
+
+这个仓库带一个 [skill](skills/board/SKILL.md)，教 AI 应用写画板、改画板。写的时候不需要 handy.md，要看到画出来的样子，需要一个能画画板的应用。
+
+- **Claude Code**：输入 `/plugin install board --marketplace handymd/board`。
+- **其他支持 skill 的应用**：把 [`skills/board`](skills/board) 文件夹复制到该应用存放 skill 的位置。
+
 ## 怎样实现
 
 可以先做“核心读取”，再按需要往上加：
