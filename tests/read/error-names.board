@@ -1,0 +1,20 @@
+# A line that is an error still takes the name it gives its node
+# (section 8.8): no node is made for a line between nodes that names it.
+rect a "A"
+rect b 0,0 10x10 "open
+rect c "open
+rect d here 10x10
+a -> b
+a -> c
+a -> d
+b -> c
+
+# Nor for a group's name.
+group g a
+a -> g
+
+# What is not the name of a node takes none: these make down and dashed.
+layout down right
+a->a.middle dashed "open
+a -> down
+a -> dashed

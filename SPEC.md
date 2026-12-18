@@ -477,7 +477,7 @@ An end may name a node that no line declares.
 
 - The board then has a `round-rect` of that name, showing its name, placed and sized by the renderer. So `a -> b` alone is a board of two nodes.
 - No node is made for a group's name.
-- No node is made when the name belongs to a node whose line is an error (section 13.1). The line between nodes then isn't drawn, and a renderer SHOULD say so.
+- No node is made when the name belongs to a node whose line is an error (section 13.1). Such a line still takes the name it gives, as its second word, whatever is wrong after it: `rect e "open` takes the name `e`. The line between nodes then isn't drawn, and a renderer SHOULD say so.
 - An `m/N` end with N greater than 0 never makes a node. `m/0` is `m`.
 
 ## 9. Groups

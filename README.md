@@ -85,7 +85,7 @@ The pictures were drawn by handy.md.
 ## What there is
 
 - **[The specification](SPEC.md)**, version 1. It has a core of 16 kinds that is quick to implement, and extensions: 45 more kinds, mind maps, handwriting and sequence diagrams.
-- **[Test files](tests)**: 25 boards with the answer a reader gives for each, so that an implementation can check itself.
+- **[Test files](tests)**: 26 boards with the answer a reader gives for each, so that an implementation can check itself.
 
 Automatic layout is left to each renderer: two of them should show the same nodes and lines, not the same pixels.
 
