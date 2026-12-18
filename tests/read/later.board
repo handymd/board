@@ -7,3 +7,6 @@ rect b 240,280 150x56 "See the **plan**" markup=markdown link=https://example.co
 a -> b "by" link=https://example.com/why
 note c 440,280 160x160 "In the frame" in=f
 100,560 -> 300,560 "Signs in" from=user to=app
+path plot 0,640 120x100 "Plot" d=M0,0L120,20L80,100Z fill=blue-soft
+note once 160,640 160x100 "Only the first time" over=user,app
+fragment loop 360,640 300x100 "Until it is right" messages=3
