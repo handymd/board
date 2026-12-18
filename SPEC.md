@@ -205,7 +205,7 @@ Alignment:
 
 Defaults:
 
-- **Font size:** the renderer's choice. handy.md uses 14, and 24 on sticky notes.
+- **Font size:** the renderer's choice. handy.md uses 14, and 16 on sticky notes.
 - **Outline width:** the renderer's choice.
 - **Fill and outline:** see the kind (section 7) and section 11.
 
