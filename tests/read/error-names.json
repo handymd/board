@@ -1,0 +1,146 @@
+{
+  "implied": [
+    "down",
+    "dashed"
+  ],
+  "items": [
+    {
+      "line": 3,
+      "node": {
+        "kind": "rect",
+        "name": "a",
+        "text": "A"
+      },
+      "written": "rect a \"A\""
+    },
+    {
+      "error": true,
+      "line": 4
+    },
+    {
+      "error": true,
+      "line": 5
+    },
+    {
+      "error": true,
+      "line": 6
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "b"
+        }
+      },
+      "line": 7,
+      "written": "a -> b"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "c"
+        }
+      },
+      "line": 8,
+      "written": "a -> c"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "d"
+        }
+      },
+      "line": 9,
+      "written": "a -> d"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "b"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "c"
+        }
+      },
+      "line": 10,
+      "written": "b -> c"
+    },
+    {
+      "error": true,
+      "line": 13
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "g"
+        }
+      },
+      "line": 14,
+      "written": "a -> g"
+    },
+    {
+      "error": true,
+      "line": 17
+    },
+    {
+      "error": true,
+      "line": 18
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "down"
+        }
+      },
+      "line": 19,
+      "written": "a -> down"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "a"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "dashed"
+        }
+      },
+      "line": 20,
+      "written": "a -> dashed"
+    }
+  ]
+}

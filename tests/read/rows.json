@@ -1,0 +1,184 @@
+{
+  "implied": [
+    "bread",
+    "stamps",
+    "am",
+    "run",
+    "swim",
+    "b",
+    "c"
+  ],
+  "items": [
+    {
+      "arrange": {
+        "members": [
+          "todo",
+          "doing",
+          "done"
+        ],
+        "name": "wall",
+        "way": "row"
+      },
+      "line": 1,
+      "written": "row wall: todo doing done"
+    },
+    {
+      "error": true,
+      "line": 2
+    },
+    {
+      "arrange": {
+        "members": [
+          "t1",
+          "bread",
+          "stamps"
+        ],
+        "name": "doing",
+        "way": "column"
+      },
+      "line": 3,
+      "written": "column doing: t1 bread stamps"
+    },
+    {
+      "arrange": {
+        "align": "center",
+        "members": [],
+        "name": "done",
+        "valign": "bottom",
+        "way": "column"
+      },
+      "line": 4,
+      "written": "column done align=center valign=bottom:"
+    },
+    {
+      "arrange": {
+        "columns": 3,
+        "members": [
+          ".",
+          "mon",
+          "tue",
+          "am",
+          "run",
+          "swim"
+        ],
+        "name": "g",
+        "way": "grid"
+      },
+      "line": 5,
+      "written": "grid g 3: . mon tue am run swim"
+    },
+    {
+      "arrange": {
+        "align": "right",
+        "columns": 2,
+        "gap": 0,
+        "members": [
+          "a",
+          "b",
+          "c"
+        ],
+        "name": "h",
+        "way": "grid"
+      },
+      "line": 6,
+      "written": "grid h 2 gap=0 align=right: a b c"
+    },
+    {
+      "error": true,
+      "line": 7
+    },
+    {
+      "error": true,
+      "line": 8
+    },
+    {
+      "error": true,
+      "line": 9
+    },
+    {
+      "error": true,
+      "line": 10
+    },
+    {
+      "arrange": {
+        "extra": "wrap gap=-2 align=middle",
+        "members": [
+          "a",
+          "a"
+        ],
+        "name": "m",
+        "way": "row"
+      },
+      "ignored": 3,
+      "line": 11,
+      "written": "row m wrap gap=-2 align=middle: a a"
+    },
+    {
+      "arrange": {
+        "extra": "b",
+        "members": [
+          "c"
+        ],
+        "name": "a",
+        "way": "row"
+      },
+      "ignored": 1,
+      "line": 12,
+      "written": "row a b: c"
+    },
+    {
+      "error": true,
+      "line": 13
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "row"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "wall"
+        }
+      },
+      "line": 14,
+      "written": "row -> wall"
+    },
+    {
+      "line": 15,
+      "node": {
+        "kind": "rect",
+        "name": "row",
+        "text": "A node named row"
+      },
+      "written": "rect row \"A node named row\""
+    },
+    {
+      "line": 16,
+      "node": {
+        "kind": "text",
+        "name": "t1",
+        "text": "To do"
+      },
+      "written": "text t1 \"To do\""
+    },
+    {
+      "line": 17,
+      "node": {
+        "kind": "rect",
+        "name": "mon"
+      },
+      "written": "rect mon \"\""
+    },
+    {
+      "line": 18,
+      "node": {
+        "kind": "rect",
+        "name": "tue",
+        "text": "tue"
+      },
+      "written": "rect tue \"tue\""
+    }
+  ]
+}

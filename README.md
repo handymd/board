@@ -132,6 +132,16 @@ note boots 490,-90 150x110 "Bring dry socks!"
 <picture><source media="(prefers-color-scheme: dark)" srcset="examples/sourdough-dark.png"><img src="examples/sourdough-light.png" width="260" alt="The states of a sourdough starter, from new to baked, with the ways back to hungry."></picture>
 </td>
 </tr>
+<tr>
+<td valign="top">
+<b>Comparisons and cards</b> · <a href="examples/coast.board">text</a><br><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="examples/coast-dark.png"><img src="examples/coast-light.png" width="390" alt="A trip to the coast by train and by car compared: how long, what it costs, on the way, and coming home."></picture>
+</td>
+<td valign="top">
+<b>Simple charts</b> · <a href="examples/reading.board">text</a><br><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="examples/reading-dark.png"><img src="examples/reading-light.png" width="320" alt="A bar chart of the books finished in each month from January to June, the most in June."></picture>
+</td>
+</tr>
 </table>
 
 **[All the examples](examples/README.md)** have their text beside the picture: also a sequence diagram, a floor plan, a family tree, a timeline, routes and arrowheads, and a board of 31 nodes. handy.md drew the pictures.
@@ -145,6 +155,7 @@ note boots 490,-90 150x110 "Bring dry socks!"
 | A color or a style | options at the end: `fill=blue-soft` `color=red` `dashed` `bold` |
 | Another direction | `layout right`, or `down`, `up`, `left` |
 | A sequence diagram | `layout sequence` |
+| Things side by side, one under another, or in a grid | `row name: a b c`, `column name: a b c`, `grid name 3: a b c d e f` |
 | Things that move together | `group name: a b c` |
 | A fixed place and size | `rect a 40,20 150x56 "Text"` |
 | A comment | `# at the start of a line` |
@@ -179,8 +190,8 @@ Start with a core reader, and add the rest as you need it:
 
 | Level | What it does | Check it with |
 |---|---|---|
-| **Core reader** | reads every line, and keeps what it doesn't know | [`tests/read`](tests/README.md): 25 boards and what is read from each |
-| **Core renderer** | also draws 16 kinds and the lines, and places what has no position | [`tests/render`](tests/render/README.md): 20 boards, what is drawn of each, and a script that checks it |
+| **Core reader** | reads every line, and keeps what it doesn't know | [`tests/read`](tests/README.md): 28 boards and what is read from each |
+| **Core renderer** | also draws 16 kinds and the lines, and places what has no position | [`tests/render`](tests/render/README.md): 21 boards, what is drawn of each, and a script that checks it |
 | **Full** | also draws 45 more kinds, mind maps, handwriting and sequence diagrams | the same tests, with none left out |
 
 Layout is each renderer's own: two of them show the same nodes and lines, not the same pixels. If yours passes the tests of a level, say so by its name: "Board version 1, core renderer". The [conformance section](SPEC.md#16-conformance) defines the levels.

@@ -142,6 +142,73 @@ jan -> mar "swimming"
 mar -> apr
 ```
 
+### A comparison
+
+A `grid` of three columns, with `.` for the empty corner. No line joins the boxes, and none has a position.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="coast-dark.png"><img src="coast-light.png" width="460" alt="A trip to the coast by train and by car compared: how long, what it costs, on the way, and coming home."></picture>
+
+[`coast.board`](coast.board)
+
+```
+text title "How to get to the coast" bold size=20
+grid trip 3: . train car time t1 c1 cost t2 c2 way t3 c3 back t4 c4
+rect train "By train" fill=gray-soft
+rect car "By car" fill=gray-soft
+text time "How long"
+text cost "What it costs"
+text way "On the way"
+text back "Coming home"
+rect t1 "2 h 10, one change"
+rect c1 "1 h 40 without traffic" fill=green-soft
+rect t2 "€38 for two" fill=green-soft
+rect c2 "€45 and the parking"
+rect t3 "Read, sleep, look out" fill=green-soft
+rect c3 "Stop at the farm shop"
+rect t4 "Last train at 21:14"
+rect c4 "Whenever we like" fill=green-soft
+```
+
+### A bar chart
+
+A `row` of `column`s, set on one line by `valign=bottom`. A bar is a rectangle with a size.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="reading-dark.png"><img src="reading-light.png" width="420" alt="A bar chart of the books finished in each month from January to June, the most in June."></picture>
+
+<details>
+<summary>The text of <code>reading.board</code>, 26 lines</summary>
+
+```
+text title "Books I finished" bold size=20
+row year valign=bottom: jan feb mar apr may jun
+column jan gap=6 align=center: n1 b1 m1
+column feb gap=6 align=center: n2 b2 m2
+column mar gap=6 align=center: n3 b3 m3
+column apr gap=6 align=center: n4 b4 m4
+column may gap=6 align=center: n5 b5 m5
+column jun gap=6 align=center: n6 b6 m6
+text n1 "4"
+text n2 "2"
+text n3 "3"
+text n4 "1"
+text n5 "3"
+text n6 "6" bold
+rect b1 52x96 "" fill=blue-soft
+rect b2 52x48 "" fill=blue-soft
+rect b3 52x72 "" fill=blue-soft
+rect b4 52x24 "" fill=blue-soft
+rect b5 52x72 "" fill=blue-soft
+rect b6 52x144 "" fill=blue
+text m1 "Jan"
+text m2 "Feb"
+text m3 "Mar"
+text m4 "Apr"
+text m5 "May"
+text m6 "Jun"
+```
+
+</details>
+
 ### A large board
 
 31 nodes, and not one position.

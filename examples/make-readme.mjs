@@ -18,6 +18,8 @@ const parts = [
     ["A state diagram", "sourdough", 380, "`start` and `end` are the dots.", "The states of a sourdough starter, from new to baked, with the ways back to hungry."],
     ["A family tree", "family", 520, "Names that no line declares are nodes too, so a tree is little more than its lines.", "A family tree of three generations."],
     ["A timeline", "half-marathon", 640, "Written as one chain.", "A timeline from September to April."],
+    ["A comparison", "coast", 460, "A `grid` of three columns, with `.` for the empty corner. No line joins the boxes, and none has a position.", "A trip to the coast by train and by car compared: how long, what it costs, on the way, and coming home."],
+    ["A bar chart", "reading", 420, "A `row` of `column`s, set on one line by `valign=bottom`. A bar is a rectangle with a size.", "A bar chart of the books finished in each month from January to June, the most in June."],
     ["A large board", "moving", 560, "31 nodes, and not one position.", "A large flow chart of moving house, from the first idea to the housewarming."],
   ]],
   ["Boards arranged by hand", [

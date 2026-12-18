@@ -1,0 +1,19 @@
+{
+  "draws": [
+    {"node": "title", "shape": "text", "text": "The weekend", "dash": "solid"},
+    {"node": "sat", "shape": "rect", "text": "Saturday", "dash": "solid"},
+    {"node": "sun", "shape": "rect", "text": "Sunday", "dash": "solid"},
+    {"node": "am", "shape": "text", "text": "Morning", "dash": "solid"},
+    {"node": "pm", "shape": "text", "text": "Afternoon", "dash": "solid"},
+    {"node": "run", "shape": "rect", "text": "A run by the river", "dash": "solid"},
+    {"node": "bake", "shape": "rect", "text": "Bake bread", "dash": "solid"},
+    {"node": "read", "shape": "rect", "text": "Read", "dash": "solid"},
+    {"node": "rest", "shape": "rect", "text": "Rest", "dash": "solid"},
+    {"from": "run", "to": "bake", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow", "label": "if it is dry"}
+  ],
+  "cells": [
+    [null, "sat", "sun", null],
+    ["am", "run", null, null],
+    ["pm", "bake", "read", "rest"]
+  ]
+}

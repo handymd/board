@@ -132,6 +132,16 @@ note boots 490,-90 150x110 "Bring dry socks!"
 <picture><source media="(prefers-color-scheme: dark)" srcset="examples/sourdough-dark.png"><img src="examples/sourdough-light.png" width="260" alt="酸面团的各个状态，从新建到烘烤。"></picture>
 </td>
 </tr>
+<tr>
+<td valign="top">
+<b>对比和卡片</b> · <a href="examples/coast.board">源文字</a><br><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="examples/coast-dark.png"><img src="examples/coast-light.png" width="390" alt="去海边坐火车还是开车：多久、花多少、路上、回来，逐项对比。"></picture>
+</td>
+<td valign="top">
+<b>简单的图表</b> · <a href="examples/reading.board">源文字</a><br><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="examples/reading-dark.png"><img src="examples/reading-light.png" width="320" alt="一月到六月每个月读完几本书的柱状图，六月最多。"></picture>
+</td>
+</tr>
 </table>
 
 [全部示例](examples/README.md)都附有源文字，还包括时序图、户型图、家谱、时间线、各种走线和箭头，以及一块有 31 个节点的大画板。图片由 handy.md 绘制。
@@ -145,6 +155,7 @@ note boots 490,-90 150x110 "Bring dry socks!"
 | 颜色和样式 | 写在行末：`fill=blue-soft` `color=red` `dashed` `bold` |
 | 换个方向 | `layout right`，或 `down`、`up`、`left` |
 | 时序图 | `layout sequence` |
+| 几样东西横排、竖排或排成网格 | `row 名字: a b c`、`column 名字: a b c`、`grid 名字 3: a b c d e f` |
 | 几样东西一起移动 | `group 名字: a b c` |
 | 固定的位置和大小 | `rect a 40,20 150x56 "文字"` |
 | 注释 | `# 写在一行的开头` |
@@ -179,8 +190,8 @@ note boots 490,-90 150x110 "Bring dry socks!"
 
 | 级别 | 做什么 | 用什么检查 |
 |---|---|---|
-| **核心读取**（core reader） | 读懂每一行，不认识的内容原样保留 | [`tests/read`](tests/README.md)：25 块画板，以及各自该读出什么 |
-| **核心渲染**（core renderer） | 还能画 16 种形状和连线，并安排没写位置的东西 | [`tests/render`](tests/render/README.md)：20 块画板，各自该画出什么，以及检查脚本 |
+| **核心读取**（core reader） | 读懂每一行，不认识的内容原样保留 | [`tests/read`](tests/README.md)：28 块画板，以及各自该读出什么 |
+| **核心渲染**（core renderer） | 还能画 16 种形状和连线，并安排没写位置的东西 | [`tests/render`](tests/render/README.md)：21 块画板，各自该画出什么，以及检查脚本 |
 | **完整**（full） | 还能画另外 45 种形状、思维导图、手写和时序图 | 同样的测试，一项也不跳过 |
 
 怎样排版由各个渲染器自己决定：两个渲染器画出的节点和连线相同，像素不必相同。通过了某一级的测试，就可以用级别的名字说明，例如“Board version 1, core renderer”。各级别的定义见[规范第 16 节](SPEC.md#16-conformance)。

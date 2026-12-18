@@ -6,3 +6,4 @@ rect a 40,280 150x56 "Tilted" rotate=30
 rect b 240,280 150x56 "See the **plan**" markup=markdown link=https://example.com/plan
 a -> b "by" link=https://example.com/why
 note c 440,280 160x160 "In the frame" in=f
+100,560 -> 300,560 "Signs in" from=user to=app

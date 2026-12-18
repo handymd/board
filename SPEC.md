@@ -81,7 +81,7 @@ Each line is one of these:
 
 - **Blank:** empty, or only white space.
 - **A comment:** its first characters other than white space are `#`, `%%` or `//`.
-- **An item:** a node, a line between nodes, a group, or a layout line (section 5).
+- **An item:** a node, a line between nodes, a group, a layout line, or a row, column or grid (section 5).
 
 Comments and blank lines mean nothing, but a writer keeps them (section 14).
 
@@ -103,7 +103,7 @@ A reader splits an item's line into words.
 
 ### 4.3 Names
 
-A node or a group has a **name**: one or more Unicode letters (category L), decimal digits (category Nd), `-` and `_`. Combining marks (category M) are not allowed, so a word such as `नमस्ते` is not a name.
+A node, a group, or a row, column or grid has a **name**: one or more Unicode letters (category L), decimal digits (category Nd), `-` and `_`. Combining marks (category M) are not allowed, so a word such as `नमस्ते` is not a name.
 
 - `a`, `api-1`, `user_db` and `甲` are names.
 - `my.node`, `a b` and `"a"` are not.
@@ -131,7 +131,8 @@ A reader decides what an item's line is in this order:
    Before deciding, the reader splits words written without spaces (section 8.6).
 2. **A group** (section 9), if the first word is `group`.
 3. **A layout line** (section 10), if the first word is `layout`, or the line is `direction` followed by a single word.
-4. **A node** (section 6), otherwise.
+4. **A row, a column or a grid** (section 12.1), if the first word is `row`, `column` or `grid`.
+5. **A node** (section 6), otherwise.
 
 ## 6. Nodes
 
@@ -149,7 +150,7 @@ note d "A sticky note" fill=pink
 ### 6.1 The parts in order
 
 1. **The kind**: what the node is (section 7). It MUST NOT be quoted, and MUST be made of the characters a name is made of (section 4.3). Otherwise the line is an error.
-2. **The name** (section 4.3). Nodes and groups share one set of names. A second line that uses a name already used is an error. The first line keeps the name.
+2. **The name** (section 4.3). Nodes, groups, rows, columns and grids share one set of names. A second line that uses a name already used is an error. The first line keeps the name.
 3. **The position**, `x,y`, optional: the top left corner of the node's box.
 4. **The size**, `WxH`, optional: the box's width and height. Both MUST be greater than 0.
 5. **The text**, optional: one quoted word. It may hold several lines (`\n`).
@@ -175,7 +176,7 @@ Any other word there makes the line an error when the line gives no size, as the
 
 ### 6.2 Text
 
-A node shows its text. **A node with no position and no text shows its name.** So `rect a` shows `a`, and a board can be written as names alone.
+A node shows its text. **A node with no position and no text shows its name.** So `rect a` shows `a`, and a board can be written as names alone. An empty text, `rect a ""`, shows nothing.
 
 The text comes before the options. A quoted word after an option, or a second quoted word, is not read (section 13.2): `rect a bold "x"` shows `a`.
 
@@ -377,6 +378,7 @@ a <-> 300,100
 | `a.top`, `a.right`, `a.bottom`, `a.left` | that side's anchor, its middle for most kinds |
 | `a.top@0.25` | a point on that side: from 0 to 1, left to right on the top and bottom, top to bottom on the left and right. The number MUST be greater than 0 and less than 1 |
 | `x,y` | a free point on the board |
+| `m/hotel`, `m/hotel.right` | the item named `hotel` of the mind map `m` (section 15.1) |
 | `m/2`, `m/2.right` | the second node of the mind map `m`, the root being 0 (section 15.1) |
 
 ### 8.2 Arrows
@@ -476,9 +478,9 @@ A chain is a line with more than two ends: `a -> b -> c`. It is one line between
 An end may name a node that no line declares.
 
 - The board then has a `round-rect` of that name, showing its name, placed and sized by the renderer. So `a -> b` alone is a board of two nodes.
-- No node is made for a group's name.
-- No node is made when the name belongs to a node whose line is an error (section 13.1). The line between nodes then isn't drawn, and a renderer SHOULD say so.
-- An `m/N` end with N greater than 0 never makes a node. `m/0` is `m`.
+- No node is made for the name of a group, a row, a column or a grid.
+- No node is made when the name belongs to a node whose line is an error (section 13.1). Such a line still takes the name it gives, as its second word, whatever is wrong after it: `rect e "open` takes the name `e`. The line between nodes then isn't drawn, and a renderer SHOULD say so.
+- An `m/item` or `m/N` end (section 15.1) never makes a node, except `m/0`, which is `m`.
 
 ## 9. Groups
 
@@ -572,7 +574,57 @@ Once a board is arranged by hand (a node moved, resized or added in an editor), 
 - For a line between nodes that the layout routed back against the flow, the sides it leaves and enters by: `c -> a` may become `c.right -> a.right`.
 - For a sequence diagram, what section 15.4 says.
 
+It leaves out the lines of rows, columns and grids (section 12.1), which have no more to place, and would say that a card is in a column it was moved out of.
+
 These lines change, so section 14's rule for unchanged lines doesn't keep them.
+
+### 12.1 Rows, columns and grids
+
+```
+row    name [option ...]: member member ...
+column name [option ...]: member member ...
+grid   name columns [option ...]: member member ...
+```
+
+They set out nodes that no line joins: cards, a comparison, a timetable. They can be used together with lines between nodes.
+
+```board
+row week: todo doing done
+column todo: t1 bread stamps
+column doing: t2 shelf
+column done: t3 letter
+text t1 "To do" bold
+text t2 "Doing" bold
+text t3 "Done" bold
+rect bread "Buy bread"
+rect stamps "Buy stamps"
+rect shelf "Put up the shelf"
+rect letter "Write to Anna"
+```
+
+- **A row** sets its members side by side, from left to right, and **a column** one under another, from top to bottom.
+- **A grid** fills its rows from left to right, with as many to a row as its number of columns, from 1 to 100: `grid g 3: a b c d e f` has two rows of three.
+- **A member** is a node, or another row, column or grid. It may be declared on a later line.
+  - A name that no line declares is a node of that name, as it is at the end of a line (section 8.8).
+  - `.` is an empty place: `grid g 3: . mon tue am run swim`.
+  - A name belongs to the first line that names it. Other lines that name it, or the same line a second time, are read, and don't place it again.
+- **They place only what has no position.** A member with a position stays where it is, and the others close up as if it weren't named.
+- They draw nothing, and don't make a group: each member is selected and moved on its own.
+- In a sequence diagram they mean nothing.
+
+Options stand between the name, or the number of columns, and the colon:
+
+| Option | Value | Meaning |
+|---|---|---|
+| `gap=` | a number from 0 | the space between members. `gap=0` joins them, as the parts of one bar |
+| `align=` | `left`, `center`, `right` | where a member goes that is narrower than its column |
+| `valign=` | `top`, `middle`, `bottom` | where a member goes that is lower than its row. `valign=bottom` stands the bars of a chart on one line |
+
+A renderer MUST keep the order: each member is wholly to the right of the one before it in its row, and wholly below the one above it in its column. The rest is its choice where the line doesn't say. A renderer SHOULD:
+
+- make boxes sized to their text as wide as the others in their column, and as high as the others in their row, so that cards match
+- leave room between two members that a line joins, for the line and its label
+- lay out a row, a column or a grid as one thing when lines between nodes join it to something else, and otherwise one under another, in the order of the lines, or side by side after `layout right`
 
 ## 13. Mistakes
 
@@ -589,9 +641,10 @@ These are errors:
 - A node line whose kind is quoted, or isn't a word of letters, digits, `-` and `_` (such as `[x]`).
 - A name that isn't a name, such as `my.node`.
 - A word where the position or the size belongs (section 6.1).
-- A name used by an earlier node or group.
+- A name used by an earlier node, group, row, column or grid.
 - An end that isn't an end, a side that isn't a side (`a.middle`), or an `@` number that isn't between 0 and 1.
 - A group without a colon, or with a member that isn't a name.
+- A row, a column or a grid without a colon, with a member that is neither a name nor `.`, or a grid without its number of columns.
 - A layout line with a direction it doesn't know, or with more than one word after `layout`.
 - An `ink` node without a position and a size, or with a path that can't be drawn (section 15.2).
 
@@ -602,7 +655,7 @@ A line that can be read, but holds something the reader doesn't know or can't us
 | Part | What is drawn |
 |---|---|
 | A kind the reader doesn't know | a `rect` |
-| An option it doesn't know (`shadow`) | the node or line without it |
+| An option it doesn't know (`shadow`) | the node, the line or the row without it |
 | A value it can't use (`align=middle`, `size=0`, `fill=#12`) | the default |
 | A color name no color has (`fill=lightblue`) | the default color |
 | A second text, or a text after an option | the first text |
@@ -659,7 +712,8 @@ The board's own form is:
 - **A layout line:** `layout direction`.
 - **Numbers** are written with at most two decimals, without trailing zeros, and never as `-0`. A size is at least `0.01`. An `@` number has at most three decimals.
 - **Text** is quoted, with `"`, `\`, line feeds and carriage returns escaped as in section 4.2.
-- **A node with no position and no text** is written with the text it shows, its name: `rect a` changed becomes `rect a "a"`.
+- **A row, a column or a grid:** `row name: member member`, with a grid's columns after its name, then `gap=`, `align=`, `valign=` and the parts not read before the colon: `grid name 3 gap=8: a b c`.
+- **A node with no position and no text** is written with the text it shows, its name: `rect a` changed becomes `rect a "a"`. One that shows nothing is written with `""`.
 
 ## 15. Extensions
 
@@ -667,10 +721,24 @@ These are part of version 1, but a reader or renderer MAY leave them out (sectio
 
 ### 15.1 Parts of a mind map
 
-`m/N` is the Nth node of the mind map `m` (section 15.3), counting the list's items in order, with the root as 0. `m/0` is the same as `m`.
+An end can be one item of a mind map (section 15.3), by its name or by its number.
 
-- If `m` isn't a mind map, `m/N` is `m`.
-- If N is past the map's last node, `m/N` is the root.
+```board
+mindmap trip 40,40 "- Trip\n  - Tickets\n  - Hotel ^hotel\n    - Kyoto"
+rect b 400,40 "Booking"
+trip/hotel -> b
+```
+
+- **`m/item`** is the item of the map `m` with that name. An item is named at the end of its first line, after white space: `- Hotel ^hotel` reads "Hotel" and is named `hotel`.
+  - A name is made of letters, digits, `-` and `_`, and not of digits alone. Upper and lower case differ. Anything else after a `^` is text, as in `10 ^2`.
+  - A name isn't part of the item's text and isn't shown.
+  - `\^` at that place is a `^` that names nothing: `- Hotel \^hotel` reads "Hotel ^hotel". In the line, inside quotes, it is written `\\^`.
+  - If two items of a map have the same name, the first has it.
+- **`m/N`**, with digits alone, is the Nth node of the map, counting the list's items in order, with the root as 0. `m/0` is the same as `m`.
+- If `m` isn't a mind map, `m/item` and `m/N` are `m`.
+- If the map has no item of that name, or N is past its last node, the end is the root.
+
+A number changes its meaning when an item is added before it, so a name is better in a board that people or programs edit as text. A writer that changes a map's list MUST keep the names of the items that stay, and MUST change the numbers so that each line stays on its item.
 
 ### 15.2 Hand-drawn strokes: `ink`
 
@@ -721,7 +789,7 @@ mindmap name [x,y] "list"
 mindmap trip 40,40 "- Trip\n  - Tickets\n  - Hotel\n    - Kyoto"
 ```
 
-A mind map's text is a Markdown list, one item a line, nested by indentation.
+A mind map's text is a Markdown list, one item a line, nested by indentation. An item can have a name, for lines between nodes (section 15.1).
 
 - **The root** is the list's one top-level item. If there are several, the root is empty and they are its children. A text that isn't a list is a root alone.
 - **The position** is the root's top left corner.
@@ -768,10 +836,11 @@ This section is informative, except for the names it keeps free.
 Version 1 is for diagrams. It leaves these out on purpose:
 
 - **Pictures.** A board is text, and a picture would have to be a file beside it.
-- **Frames and sections.** A `group` draws nothing: it says what moves together. A drawn area with a title can be a large node on an earlier line, under the others.
+- **Frames and sections.** A `group` draws nothing: it says what moves together. A `row`, a `column` and a `grid` draw nothing either. A drawn area with a title can be a large node on an earlier line, under the others.
 - **Rotation.** A shape can be mirrored (`flip=`), not turned.
 - **Rich text.** The styles of section 6.3 are for all of a node's text. One word can't be bold on its own.
 - **Links** to a page or to another note.
+- **The participants of a sequence diagram arranged by hand.** Its messages are then lines between points, which no longer say who sends what (section 15.4).
 
 ### 17.1 How a later version can add to the format
 
@@ -798,6 +867,7 @@ Version 1 gives these kinds and options no meaning. Other programs SHOULD NOT us
 | Frames | a kind `frame`, its text the title: `frame f 0,0 600x400 "Backend"`. What is in it says so with an option, `in=f` | a rectangle under what is on it, its title in the middle |
 | Rotation | an option `rotate=30`, in degrees, clockwise about the middle of the box, which is written as it is before it is turned | the shape upright |
 | Rich text | an option `markup=markdown`, which says how to read the node's text | the text with its marks, such as `**plan**` |
+| Who sends and receives a message, in a sequence diagram arranged by hand | options `from=user to=app` on the message's line, which is between two points by then (section 15.4) | the message, as a line between two points |
 | Links | an option `link=https://example.com`, on a node or a line between nodes | the node or the line, without its link |
 
 [`tests/read/later.board`](tests/read/later.board) has a line of each. A reader of version 1 that passes it is ready for them.
@@ -808,7 +878,7 @@ This grammar is informative. Sections 4 to 10 decide. `SP` is white space, `WORD
 
 ```
 board      = *(line EOL) [line]
-line       = blank / comment / edge / group / layout / node
+line       = blank / comment / edge / group / layout / arrange / node
 comment    = *SP ("#" / "%%" / "//") *any
 
 node       = kind SP name [SP point] [SP size] [SP QUOTED] *(SP option)
@@ -819,7 +889,7 @@ size       = number "x" number
 option     = flag / key "=" (WORD / QUOTED)
 
 edge       = end SP arrow SP end *(SP arrow SP end) [SP label] *(SP option)
-end        = point / name ["/" digits] ["." side ["@" number]]
+end        = point / name ["/" (name / digits)] ["." side ["@" number]]
 side       = "top" / "right" / "bottom" / "left"
 arrow      = "->" / "<-" / "<->" / "--"
            / "-->" / "<--" / "<-->" / "---"
@@ -828,6 +898,8 @@ arrow      = "->" / "<-" / "<->" / "--"
 label      = QUOTED / ":" *any / "label=" (WORD / QUOTED)
 
 group      = "group" SP name [SP] ":" *(SP name)
+arrange    = ("row" SP name / "column" SP name / "grid" SP name SP 1*digit) *(SP option)
+             [SP] ":" *(SP (name / "."))
 layout     = "layout" [SP direction] / "direction" SP direction
 direction  = "down" / "right" / "up" / "left" / "sequence"
            / "TD" / "TB" / "LR" / "BT" / "RL" / "vertical" / "horizontal"

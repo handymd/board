@@ -1,0 +1,17 @@
+mindmap m 40,40 "- Trip ^trip\n  - Tickets\n  - Hotel ^hotel\n    - Kyoto ^kyoto-1"
+rect a "A"
+m/hotel -> a
+m/kyoto-1.right@0.25 -> a "by name"
+m/2 -> a
+m/0 -> a
+m/nobody -> a
+# A name is the last word of the item's first line; a number is no name,
+# and a name two items have is the first's.
+mindmap n 40,400 "- 10 ^2\n  - Hotel \\^hotel\n  - x^n\n  - One ^same\n  - Two ^same\n  - ^bare\n  - Two lines ^two\n    of text ^not"
+n/same -> n/two
+n/Same -> n/bare
+# No node is made for a map that is not there.
+z/hotel -> a
+m/ -> a
+m/a/b -> a
+m/a+b -> a

@@ -1,0 +1,16 @@
+text title "How to get to the coast" bold size=20
+grid trip 3: . train car time t1 c1 cost t2 c2 way t3 c3 back t4 c4
+rect train "By train" fill=gray-soft
+rect car "By car" fill=gray-soft
+text time "How long"
+text cost "What it costs"
+text way "On the way"
+text back "Coming home"
+rect t1 "2 h 10, one change"
+rect c1 "1 h 40 without traffic" fill=green-soft
+rect t2 "€38 for two" fill=green-soft
+rect c2 "€45 and the parking"
+rect t3 "Read, sleep, look out" fill=green-soft
+rect c3 "Stop at the farm shop"
+rect t4 "Last train at 21:14"
+rect c4 "Whenever we like" fill=green-soft

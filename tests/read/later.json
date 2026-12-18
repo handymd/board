@@ -111,6 +111,30 @@
         "text": "In the frame"
       },
       "written": "note c 440,280 160x160 \"In the frame\" in=f"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "extra": "from=user to=app",
+        "from": {
+          "at": [
+            100,
+            560
+          ]
+        },
+        "label": "Signs in",
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "at": [
+            300,
+            560
+          ]
+        }
+      },
+      "ignored": 2,
+      "line": 9,
+      "written": "100,560 -> 300,560 \"Signs in\" from=user to=app"
     }
   ]
 }

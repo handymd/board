@@ -1,0 +1,193 @@
+{
+  "items": [
+    {
+      "line": 1,
+      "node": {
+        "at": [
+          40,
+          40
+        ],
+        "items": {
+          "hotel": 2,
+          "kyoto-1": 3,
+          "trip": 0
+        },
+        "kind": "mindmap",
+        "name": "m",
+        "text": "- Trip ^trip\n  - Tickets\n  - Hotel ^hotel\n    - Kyoto ^kyoto-1"
+      },
+      "written": "mindmap m 40,40 \"- Trip ^trip\\n  - Tickets\\n  - Hotel ^hotel\\n    - Kyoto ^kyoto-1\""
+    },
+    {
+      "line": 2,
+      "node": {
+        "kind": "rect",
+        "name": "a",
+        "text": "A"
+      },
+      "written": "rect a \"A\""
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "m",
+          "part": "hotel"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "a"
+        }
+      },
+      "line": 3,
+      "written": "m/hotel -> a"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "along": 0.25,
+          "node": "m",
+          "part": "kyoto-1",
+          "side": "right"
+        },
+        "label": "by name",
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "a"
+        }
+      },
+      "line": 4,
+      "written": "m/kyoto-1.right@0.25 -> a \"by name\""
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "m",
+          "part": 2
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "a"
+        }
+      },
+      "line": 5,
+      "written": "m/2 -> a"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "m"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "a"
+        }
+      },
+      "line": 6,
+      "written": "m -> a"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "m",
+          "part": "nobody"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "a"
+        }
+      },
+      "line": 7,
+      "written": "m/nobody -> a"
+    },
+    {
+      "line": 10,
+      "node": {
+        "at": [
+          40,
+          400
+        ],
+        "items": {
+          "bare": 5,
+          "same": 3,
+          "two": 6
+        },
+        "kind": "mindmap",
+        "name": "n",
+        "text": "- 10 ^2\n  - Hotel \\^hotel\n  - x^n\n  - One ^same\n  - Two ^same\n  - ^bare\n  - Two lines ^two\n    of text ^not"
+      },
+      "written": "mindmap n 40,400 \"- 10 ^2\\n  - Hotel \\\\^hotel\\n  - x^n\\n  - One ^same\\n  - Two ^same\\n  - ^bare\\n  - Two lines ^two\\n    of text ^not\""
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "n",
+          "part": "same"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "n",
+          "part": "two"
+        }
+      },
+      "line": 11,
+      "written": "n/same -> n/two"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "n",
+          "part": "Same"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "n",
+          "part": "bare"
+        }
+      },
+      "line": 12,
+      "written": "n/Same -> n/bare"
+    },
+    {
+      "edge": {
+        "end": "arrow",
+        "from": {
+          "node": "z",
+          "part": "hotel"
+        },
+        "route": "elbow",
+        "start": "none",
+        "to": {
+          "node": "a"
+        }
+      },
+      "line": 14,
+      "written": "z/hotel -> a"
+    },
+    {
+      "error": true,
+      "line": 15
+    },
+    {
+      "error": true,
+      "line": 16
+    },
+    {
+      "error": true,
+      "line": 17
+    }
+  ]
+}
