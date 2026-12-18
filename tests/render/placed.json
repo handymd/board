@@ -1,0 +1,15 @@
+{
+  "draws": [
+    {"node": "a", "shape": "rect", "dash": "solid", "at": [0, 0], "size": [120, 60]},
+    {"node": "b", "shape": "rect", "text": "Placed, with a text", "dash": "solid", "at": [300, -40], "size": [120, 60]},
+    {"node": "c", "shape": "note", "text": "In the way", "dash": "solid", "at": [100, 120], "size": [140, 140]},
+    {"node": "d", "shape": "rounded", "text": "New", "dash": "solid"},
+    {"node": "f", "shape": "diamond", "text": "Also new?", "dash": "solid"},
+    {"from": "a", "to": "b", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"},
+    {"from": "b", "to": "d", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"},
+    {"from": "d", "to": "f", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"},
+    {"from": "f", "to": "g", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow", "label": "yes"},
+    {"from": "c", "to": "d", "start": "none", "end": "none", "dash": "dashed", "route": "elbow"},
+    {"node": "g", "shape": "rounded", "text": "g", "dash": "solid", "implied": true}
+  ]
+}

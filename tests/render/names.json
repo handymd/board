@@ -1,0 +1,11 @@
+{
+  "draws": [
+    {"from": "kettle", "to": "tea", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"},
+    {"from": "tea", "to": "cup", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"},
+    {"from": "milk", "to": "cup", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"},
+    {"node": "kettle", "shape": "rounded", "text": "kettle", "dash": "solid", "implied": true},
+    {"node": "tea", "shape": "rounded", "text": "tea", "dash": "solid", "implied": true},
+    {"node": "cup", "shape": "rounded", "text": "cup", "dash": "solid", "implied": true},
+    {"node": "milk", "shape": "rounded", "text": "milk", "dash": "solid", "implied": true}
+  ]
+}

@@ -1,0 +1,9 @@
+# A size without a position, a position without a size, and neither.
+rect wide 240x40 "Sized"
+rect low 0,400 "Placed"
+rect long "A text that is long enough to need a good deal more room than a single word does"
+rect tall "one\ntwo\nthree\nfour"
+circle round "As high as wide"
+wide -> long
+long -> tall
+tall -> round

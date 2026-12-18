@@ -1,0 +1,17 @@
+capsule party "The party"
+party -> Dates
+party -> Guests
+party -> Cake
+party -> Music
+party -> Games
+party -> Chairs
+party -> Lights
+party -> Ice
+party -> Straws
+party -> Plates
+party -> Candles
+party -> Photos
+party -> Coats
+party -> Parking
+party -> Neighbors
+party -> Thanks

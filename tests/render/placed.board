@@ -1,0 +1,11 @@
+# The first three were placed by hand, one of them where a layout would like to put its own.
+rect a 0,0 120x60
+rect b 300,-40 120x60 "Placed, with a text"
+note c 100,120 140x140 "In the way" fill=pink
+rounded d "New"
+diamond f "Also new?"
+a -> b
+b -> d
+d -> f
+f -> g "yes"
+c -- d dashed

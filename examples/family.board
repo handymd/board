@@ -1,0 +1,12 @@
+# Names that no line declares are nodes too, so a tree is only its lines.
+layout down
+capsule rose "Rose and Albert" fill=yellow-soft
+rose -> Helen
+rose -> Jo
+rose -> Martin
+Helen -> Mia
+Helen -> Theo
+Jo -> Nora
+Martin -> Sam
+Martin -> Lucy
+Martin -> Ben

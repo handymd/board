@@ -1,0 +1,24 @@
+# A plan of the flat. The walls are locked, so that only the furniture moves.
+box living 0,0 360x260 "Living room" valign=top align=left locked width=2
+box bedroom 360,0 240x180 "Bedroom" valign=top align=left locked width=2
+box bath 360,180 240x80 "Bath" valign=top align=left locked width=2 fill=blue-soft
+
+rounded sofa 24,60 56x150 "Sofa" fill=green-soft
+box rug 104,76 110x118 "" fill=orange-soft stroke=orange dotted
+ellipse table 119,105 80x60 "Table" fill=card
+
+box desk 250,200 96x44 "Desk" fill=yellow-soft
+circle chair 280,158 36x36 "" fill=gray-soft
+box shelf 250,16 96x28 "Books" fill=yellow-soft
+
+rounded bed 470,44 114x120 "Bed" fill=purple-soft valign=bottom
+rounded pillow1 478,52 46x30 "" fill=card
+rounded pillow2 530,52 46x30 "" fill=card
+
+ellipse tub 480,196 104x48 "Tub" fill=card
+
+# What is named together moves together.
+group corner: sofa rug table
+group office: desk chair
+group sleep: bed pillow1 pillow2
+group furniture: corner office sleep shelf tub

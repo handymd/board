@@ -1,0 +1,7 @@
+rect a "Solid"
+rect b "Dashed" dashed
+ellipse c "Dotted" dotted
+a -> b dashed
+b -> c dotted
+a -.-> c
+a --> c

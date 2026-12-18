@@ -1,0 +1,14 @@
+# A cycle, a node joined to itself, two lines between the same nodes, and an island.
+rounded wake "Wake up"
+rounded coffee "Coffee"
+rounded work "Work"
+rounded sleep "Sleep"
+wake -> coffee
+coffee -> coffee "another"
+coffee -> work
+coffee -> work "late" dotted
+work -> sleep
+sleep -> wake
+text aside "Not today"
+box picnic "Picnic"
+picnic -> swim

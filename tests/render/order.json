@@ -1,0 +1,10 @@
+{
+  "draws": [
+    {"node": "a", "shape": "rect", "text": "a", "dash": "solid", "at": [0, 0], "size": [100, 60]},
+    {"from": "a", "to": "b", "start": "none", "end": "arrow", "dash": "solid", "route": "straight"},
+    {"node": "c", "shape": "rect", "text": "c", "dash": "solid", "at": [130, 10], "size": [40, 40]},
+    {"node": "b", "shape": "rect", "text": "b", "dash": "solid", "at": [200, 0], "size": [100, 60]},
+    {"from": "b", "to": "c", "start": "circle", "end": "arrow", "dash": "solid", "route": "straight"},
+    {"node": "top", "shape": "ellipse", "text": "top", "dash": "solid", "at": [80, 20], "size": [140, 30]}
+  ]
+}

@@ -1,0 +1,14 @@
+text title 0,0 330x44 "Mia turns six" size=32 bold
+text when 0,48 330x24 "Saturday at three, in the garden" size=16 color=purple
+
+# Sticky notes have pale colors of their own.
+note cake 0,96 140x140 "Lemon cake, six candles"
+note guests 156,96 140x140 "Ask the whole class?" fill=pink
+note games 312,96 140x140 "Treasure hunt, then musical chairs" fill=mint
+note music 468,96 140x140 "Grandpa brings the accordion" fill=blue
+
+box buy 0,260 200x132 "To buy\nBalloons\nPaper cups\nCandles\nLemons" align=left stroke=orange dashed
+rounded who 224,260 180x56 "Dad does the cake" fill=green-soft
+rounded who2 224,336 180x56 "Aunt Jo takes photos" fill=purple-soft
+cloud rain 428,256 180x80 "If it rains: indoors" fill=blue-soft
+text castle 448,354 160x28 "No bouncy castle" italic color=red align=center

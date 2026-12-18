@@ -1,0 +1,20 @@
+{
+  "draws": [
+    {"from": "a", "to": "b", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"},
+    {"from": "b", "to": "c", "start": "arrow", "end": "none", "dash": "solid", "route": "elbow"},
+    {"from": "c", "to": "d", "start": "arrow", "end": "arrow", "dash": "solid", "route": "elbow"},
+    {"from": "d", "to": "e", "start": "none", "end": "none", "dash": "solid", "route": "elbow"},
+    {"from": "a", "to": "c", "start": "circle", "end": "arrow", "dash": "solid", "route": "elbow"},
+    {"from": "b", "to": "d", "start": "none", "end": "triangle", "dash": "solid", "route": "elbow"},
+    {"from": "c", "to": "e", "start": "triangle-open", "end": "diamond", "dash": "solid", "route": "elbow"},
+    {"from": "d", "to": "f", "start": "none", "end": "diamond-open", "dash": "solid", "route": "elbow"},
+    {"from": "e", "to": "f", "start": "none", "end": "circle-open", "dash": "solid", "route": "elbow"},
+    {"from": "a", "to": "f", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"},
+    {"node": "a", "shape": "rounded", "text": "a", "dash": "solid", "implied": true},
+    {"node": "b", "shape": "rounded", "text": "b", "dash": "solid", "implied": true},
+    {"node": "c", "shape": "rounded", "text": "c", "dash": "solid", "implied": true},
+    {"node": "d", "shape": "rounded", "text": "d", "dash": "solid", "implied": true},
+    {"node": "e", "shape": "rounded", "text": "e", "dash": "solid", "implied": true},
+    {"node": "f", "shape": "rounded", "text": "f", "dash": "solid", "implied": true}
+  ]
+}

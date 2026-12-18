@@ -1,0 +1,14 @@
+# The states of a sourdough starter.
+start new
+rounded hungry "Hungry"
+rounded fed "Fed"
+rounded ripe "Ripe" fill=yellow-soft
+rounded asleep "Asleep in the fridge" fill=blue-soft
+end bread
+new -> hungry "flour and water"
+hungry -> fed "feed"
+fed -> ripe "4 hours, warm"
+ripe -> hungry "left too long"
+ripe -> bread "bake"
+ripe -> asleep "holiday"
+asleep -> hungry "take out"

@@ -1,0 +1,14 @@
+{
+  "draws": [
+    {"node": "home", "shape": "rect", "text": "Home", "dash": "solid", "at": [0, 200], "size": [100, 60]},
+    {"node": "work", "shape": "rect", "text": "Work", "dash": "solid", "at": [500, 0], "size": [100, 60]},
+    {"node": "shop", "shape": "rect", "text": "Shop", "dash": "solid", "at": [500, 400], "size": [100, 60]},
+    {"from": "home", "to": "work", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"},
+    {"from": "home", "to": "work", "start": "none", "end": "arrow", "dash": "solid", "route": "sharp"},
+    {"from": "home", "to": "work", "start": "none", "end": "arrow", "dash": "solid", "route": "straight"},
+    {"from": "home", "to": "work", "start": "none", "end": "arrow", "dash": "solid", "route": "curve"},
+    {"from": "home.right", "to": "shop.left", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow", "via": [[250, 230], [250, 430]]},
+    {"from": "home.bottom", "to": "shop.bottom", "start": "none", "end": "arrow", "dash": "solid", "route": "straight", "via": [[50, 500], [550, 520]]},
+    {"from": "home.top", "to": "work.top", "start": "none", "end": "arrow", "dash": "solid", "route": "curve", "via": [[260, -60]]}
+  ]
+}

@@ -1,0 +1,5 @@
+ink tick 10,20 60x44 color=green width=4 d=M0,18l20,22l36,-40
+ink dot 100,40 6x6 width=6 d=M0,0
+ink under 10,80 200x24 highlight color=yellow width=16 d=M0,4c60,-8,120,8,184,0
+rect box 260,20 100x60 "Done"
+box -> 80,40 straight

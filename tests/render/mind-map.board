@@ -1,0 +1,5 @@
+mindmap trip 0,0 "- Trip\n  - Tickets\n  - Hotel\n    - Kyoto\n    - Nara\n  - Shoes"
+note n 500,0 120x120 "Book first"
+trip/1.right -> n.left
+trip/4.right -> n.bottom curve
+n.top -> trip/0.top

@@ -1,0 +1,9 @@
+layout right
+rounded sept "September\n5 km"
+rounded nov "November\n10 km"
+rounded jan "January\na sore knee" fill=red-soft
+rounded mar "March\n16 km"
+rounded apr "April\n2:04:31" fill=green
+sept -> nov -> jan
+jan -> mar "swimming"
+mar -> apr
