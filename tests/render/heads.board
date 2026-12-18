@@ -1,0 +1,11 @@
+layout right
+a -> b
+b <- c
+c <-> d
+d -- e
+a -> c start=circle
+b -- d end=triangle
+c -- e start=triangle-open end=diamond
+d -> f end=diamond-open
+e <- f start=none end=circle-open
+a <-> f start=none

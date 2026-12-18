@@ -1,0 +1,7 @@
+direction LR
+rect soil "Soil"
+rect seed "Seed"
+rect leaf "Leaf"
+rect bean "Bean"
+soil -> seed -> leaf
+seed -> bean "in August"

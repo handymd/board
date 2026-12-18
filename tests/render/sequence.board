@@ -1,0 +1,8 @@
+layout sequence
+person Nora
+box Cafe "The cafe"
+Nora -> Cafe "Two teas, please"
+Cafe -> Kitchen "Two teas"
+Kitchen -> Kitchen "boils water"
+Kitchen -> Cafe dashed
+Cafe -> Nora "Here you are" dashed

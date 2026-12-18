@@ -1,0 +1,14 @@
+{
+  "draws": [
+    {"node": "Nora", "shape": "person", "text": "Nora", "dash": "solid"},
+    {"node": "Cafe", "shape": "rect", "text": "The cafe", "dash": "solid"},
+    {"from": "Nora", "to": "Cafe", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow", "label": "Two teas, please"},
+    {"from": "Cafe", "to": "Kitchen", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow", "label": "Two teas"},
+    {"from": "Kitchen", "to": "Kitchen", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow", "label": "boils water"},
+    {"from": "Kitchen", "to": "Cafe", "start": "none", "end": "arrow", "dash": "dashed", "route": "elbow"},
+    {"from": "Cafe", "to": "Nora", "start": "none", "end": "arrow", "dash": "dashed", "route": "elbow", "label": "Here you are"},
+    {"node": "Kitchen", "shape": "rounded", "text": "Kitchen", "dash": "solid", "implied": true}
+  ],
+  "needs": ["sequence"],
+  "columns": ["Nora", "Cafe", "Kitchen"]
+}

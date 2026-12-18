@@ -1,0 +1,11 @@
+{
+  "draws": [
+    {"node": "a", "shape": "rect", "text": "Solid", "dash": "solid"},
+    {"node": "b", "shape": "rect", "text": "Dashed", "dash": "dashed"},
+    {"node": "c", "shape": "ellipse", "text": "Dotted", "dash": "dotted"},
+    {"from": "a", "to": "b", "start": "none", "end": "arrow", "dash": "dashed", "route": "elbow"},
+    {"from": "b", "to": "c", "start": "none", "end": "arrow", "dash": "dotted", "route": "elbow"},
+    {"from": "a", "to": "c", "start": "none", "end": "arrow", "dash": "dashed", "route": "elbow"},
+    {"from": "a", "to": "c", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"}
+  ]
+}

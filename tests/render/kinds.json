@@ -1,0 +1,20 @@
+{
+  "draws": [
+    {"node": "k0", "shape": "text", "text": "Some words", "dash": "solid"},
+    {"node": "k1", "shape": "note", "text": "Some words", "dash": "solid"},
+    {"node": "k2", "shape": "rect", "text": "Some words", "dash": "solid"},
+    {"node": "k3", "shape": "rounded", "text": "Some words", "dash": "solid"},
+    {"node": "k4", "shape": "capsule", "text": "Some words", "dash": "solid"},
+    {"node": "k5", "shape": "ellipse", "text": "Some words", "dash": "solid"},
+    {"node": "k6", "shape": "diamond", "text": "Some words", "dash": "solid"},
+    {"node": "k7", "shape": "parallelogram", "text": "Some words", "dash": "solid"},
+    {"node": "k8", "shape": "trapezoid", "text": "Some words", "dash": "solid"},
+    {"node": "k9", "shape": "hexagon", "text": "Some words", "dash": "solid"},
+    {"node": "k10", "shape": "triangle", "text": "Some words", "dash": "solid"},
+    {"node": "k11", "shape": "db", "text": "Some words", "dash": "solid"},
+    {"node": "k12", "shape": "queue", "text": "Some words", "dash": "solid"},
+    {"node": "k13", "shape": "document", "text": "Some words", "dash": "solid"},
+    {"node": "k14", "shape": "cloud", "text": "Some words", "dash": "solid"},
+    {"node": "k15", "shape": "person", "text": "Some words", "dash": "solid"}
+  ]
+}

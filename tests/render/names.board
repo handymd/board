@@ -1,0 +1,4 @@
+# Only lines: every name is a node.
+kettle -> tea
+tea -> cup
+milk -> cup

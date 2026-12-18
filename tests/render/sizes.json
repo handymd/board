@@ -1,0 +1,12 @@
+{
+  "draws": [
+    {"node": "wide", "shape": "rect", "text": "Sized", "dash": "solid", "size": [240, 40]},
+    {"node": "low", "shape": "rect", "text": "Placed", "dash": "solid", "at": [0, 400]},
+    {"node": "long", "shape": "rect", "text": "A text that is long enough to need a good deal more room than a single word does", "dash": "solid"},
+    {"node": "tall", "shape": "rect", "text": "one\ntwo\nthree\nfour", "dash": "solid"},
+    {"node": "round", "shape": "ellipse", "text": "As high as wide", "dash": "solid", "square": true},
+    {"from": "wide", "to": "long", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"},
+    {"from": "long", "to": "tall", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"},
+    {"from": "tall", "to": "round", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"}
+  ]
+}

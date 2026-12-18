@@ -1,0 +1,8 @@
+# Later lines are drawn on top: the line between a and b goes over a and under c.
+rect a 0,0 100x60 "a"
+a -> b straight
+rect c 130,10 40x40 "c" fill=yellow
+
+rect b 200,0 100x60 "b"
+b -> c start=circle straight
+ellipse top 80,20 140x30 "top"

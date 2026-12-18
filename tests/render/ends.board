@@ -1,0 +1,8 @@
+rect a 0,0 160x80 "a"
+rect b 320,200 160x80 "b"
+a.right -> b.top
+a.bottom@0.25 -> b.left@0.75
+a.left -> 0,300 straight
+-100,-60 -> a.top@0.1
+500,0 -- 600,100 dotted
+b -> b.right

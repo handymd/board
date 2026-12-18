@@ -1,0 +1,7 @@
+rect a "Draft"
+rect b "Read by a friend"
+rect c "Sent"
+a -> b: after lunch
+b -->|two typos| a
+b -> c "fine" color=green
+c -> d -> f "and\nso on"

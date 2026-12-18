@@ -1,0 +1,12 @@
+# What draws nothing: comments, groups, errors, and a line to a node that is an error.
+rect a "a"
+rect b.c "The name has a dot"
+rect d 0,0 large "The size is not a size"
+rect a "a second a"
+spaceship e "A kind nobody knows"
+rect f "An option nobody knows" shadow fill=lightblue
+group g: a e f
+a -> e glow
+a -> d
+e -> f.middle
+f -> h

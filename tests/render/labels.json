@@ -1,0 +1,14 @@
+{
+  "draws": [
+    {"node": "a", "shape": "rect", "text": "Draft", "dash": "solid"},
+    {"node": "b", "shape": "rect", "text": "Read by a friend", "dash": "solid"},
+    {"node": "c", "shape": "rect", "text": "Sent", "dash": "solid"},
+    {"from": "a", "to": "b", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow", "label": "after lunch"},
+    {"from": "b", "to": "a", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow", "label": "two typos"},
+    {"from": "b", "to": "c", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow", "label": "fine"},
+    {"from": "c", "to": "d", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow", "label": "and\nso on"},
+    {"from": "d", "to": "f", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow", "label": "and\nso on"},
+    {"node": "d", "shape": "rounded", "text": "d", "dash": "solid", "implied": true},
+    {"node": "f", "shape": "rounded", "text": "f", "dash": "solid", "implied": true}
+  ]
+}
