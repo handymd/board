@@ -182,6 +182,19 @@ A node shows its text. **A node with no position and no text shows its name.** S
 
 The text comes before the options. A quoted word after an option, or a second quoted word, is not read (section 13.2): `rect a bold "x"` shows `a`.
 
+**The text is plain.** Marks such as `**` are shown as they are written. A mind map's list is the exception (section 15.3).
+
+**A text breaks** at each `\n`, and where a line of it is wider than the room for it:
+
+- **In a node with a size**, the room is the box, less the margins the renderer gives the kind. A renderer MUST wrap the text to it.
+- **In a text box (`text`) with a size**, the room is the whole width of the box, and a renderer SHOULD wrap only a line that is more than a tenth wider than it. An editor writes a text box as wide as its text, and the same text in another app's font can be a little wider. It should not lose its last word to a line of its own.
+- **In a node without a size**, the renderer chooses how wide the text gets before it wraps.
+
+Text that is higher than its box:
+
+- In a text box, it starts at the top of the box and goes on past the bottom. None of it is left out.
+- In any other node, the renderer chooses. It SHOULD show that something is left out, if anything is. handy.md ends the last line that fits with `…`, and first sets the text of a sticky note without `size=` smaller.
+
 Alignment:
 
 - **Horizontal:** centered, except in a text box (`text`), where it is left-aligned.
@@ -804,6 +817,17 @@ mindmap trip 40,40 "- Trip\n  - Tickets\n  - Hotel\n    - Kyoto"
 A mind map's text is a Markdown list, one item a line, nested by indentation. An item can have a name, for lines between nodes (section 15.1).
 
 - **The root** is the list's one top-level item. If there are several, the root is empty and they are its children. A text that isn't a list is a root alone.
+- **An item's text is Markdown**, unlike the text of other nodes (section 6.2), so that a list can be moved between a note and a board:
+
+  | In the item | What is shown |
+  |---|---|
+  | `**bold**`, `*italic*`, `~~struck~~`, `` `code` `` | the words without the marks. A renderer SHOULD draw them in that style |
+  | `[words](address)`, `![words](file)` | the words. A renderer MAY make the link one that opens, and MAY draw the picture |
+  | `- [ ]` and `- [x]` before the text | a check box, empty or checked. A renderer that draws none MUST show `[ ]` or `[x]` as text, so that what is done can be told from what isn't |
+  | `1.` in place of `-` | an item like any other. A renderer MAY show the number |
+  | `\*` and the like | the character itself. Inside quotes the backslash is written twice (section 4.2): `"- 2 \\* 3"` |
+
+  Anything else, such as `$x^2$` or `#tag`, is shown as it is written, unless the renderer knows it. A writer MUST keep all of it in the list.
 - **The position** is the root's top left corner.
 - **The box** is where the map lays out, so it isn't written. A size, if written, isn't used, and isn't written back when the line changes.
 - **`layout=`** is the way the map grows from its root:
@@ -838,7 +862,24 @@ A Markdown file can also have a mind map on its own, as a fenced code block whos
 
 ### 15.4 Sequence diagrams: `layout sequence`
 
-With `layout sequence`, the nodes without a position are the participants, side by side in the order they are declared, with nodes made by names (section 8.8) last. Each line between nodes is a message from one to another, drawn one under another in the order they are written.
+With `layout sequence`, the participants stand side by side in the order they are declared, with nodes made by names (section 8.8) last. Each line between two participants is a message from one to the other, drawn one under another in the order they are written.
+
+**A participant** is a node without a position that either
+
+- is an end of a line between nodes, whatever its kind, or
+- is of a kind other than `text`, `note`, `fragment`, `fragment-top`, `mindmap` and `image`, and other than a kind the reader doesn't know. So a participant that nobody sends a message to yet is still one.
+
+**The other nodes without a position** say something about the diagram and don't take part in it. They have no lifeline and no place among the participants. A renderer SHOULD place them beside or under the diagram, in the order they are declared, where they cover none of it.
+
+```board
+layout sequence
+actor user "Person"
+rect app "App"
+user -> app "Signs in"
+note later "Ask for a code the second time"
+```
+
+Here `later` is a note under or beside the diagram, not a third participant.
 
 Once a sequence diagram is arranged by hand, a writer writes what the layout drew (section 12):
 
@@ -921,6 +962,8 @@ Version 1 is for diagrams. It leaves these out on purpose:
 - **Frames and sections.** A `group` draws nothing: it says what moves together. A `row`, a `column` and a `grid` draw nothing either. A drawn area with a title can be a large node on an earlier line, under the others.
 - **Rotation.** A shape can be mirrored (`flip=`), not turned.
 - **Rich text.** The styles of section 6.3 are for all of a node's text. One word can't be bold on its own.
+- **Shapes of any outline.** The kinds are the ones of section 7, and a stroke of `ink` has no fill.
+- **Loops, alternatives and notes** that keep their place among the messages of a sequence diagram.
 - **Links** to a page or to another note.
 - **The participants of a sequence diagram arranged by hand.** Its messages are then lines between points, which no longer say who sends what (section 15.4).
 
@@ -950,6 +993,9 @@ Version 1 gives these kinds and options no meaning. Other programs SHOULD NOT us
 | Rotation | an option `rotate=30`, in degrees, clockwise about the middle of the box, which is written as it is before it is turned | the shape upright |
 | Rich text | an option `markup=markdown`, which says how to read the node's text | the text with its marks, such as `**plan**` |
 | Who sends and receives a message, in a sequence diagram arranged by hand | options `from=user to=app` on the message's line, which is between two points by then (section 15.4) | the message, as a line between two points |
+| Shapes of any outline | a kind `path`, with a position and a size, its outline in `d=` as SVG path data, with `Z` and more than one `M`, and filled: `path p 0,0 120x100 "Plot" d=M0,0L120,20L80,100Z fill=blue-soft`. An `ink` stays one open stroke (section 15.2) | a rectangle of that size, with its text |
+| A note beside a message, in a sequence diagram | an option `over=app` or `over=user,app` on a `note` or a `text`, whose line stands between those of two messages | the note, beside or under the diagram |
+| Loops and alternatives, in a sequence diagram | an option `messages=3` on a `fragment`: it goes round that many messages, from the next one on. Its text is the title | the fragment as a box with its title, beside or under the diagram |
 | Links | an option `link=https://example.com`, on a node or a line between nodes | the node or the line, without its link |
 
 [`tests/read/later.board`](tests/read/later.board) has a line of each. A reader of version 1 that passes it is ready for them.

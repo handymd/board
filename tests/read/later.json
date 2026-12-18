@@ -136,6 +136,64 @@
       "ignored": 2,
       "line": 9,
       "written": "100,560 -> 300,560 straight \"Signs in\" from=user to=app"
+    },
+    {
+      "ignored": 2,
+      "line": 10,
+      "node": {
+        "at": [
+          0,
+          640
+        ],
+        "extra": "d=M0,0L120,20L80,100Z",
+        "fill": "blue-soft",
+        "kind": "path",
+        "name": "plot",
+        "size": [
+          120,
+          100
+        ],
+        "text": "Plot"
+      },
+      "written": "path plot 0,640 120x100 \"Plot\" fill=blue-soft d=M0,0L120,20L80,100Z"
+    },
+    {
+      "ignored": 1,
+      "line": 11,
+      "node": {
+        "at": [
+          160,
+          640
+        ],
+        "extra": "over=user,app",
+        "kind": "note",
+        "name": "once",
+        "size": [
+          160,
+          100
+        ],
+        "text": "Only the first time"
+      },
+      "written": "note once 160,640 160x100 \"Only the first time\" over=user,app"
+    },
+    {
+      "ignored": 1,
+      "line": 12,
+      "node": {
+        "at": [
+          360,
+          640
+        ],
+        "extra": "messages=3",
+        "kind": "fragment",
+        "name": "loop",
+        "size": [
+          300,
+          100
+        ],
+        "text": "Until it is right"
+      },
+      "written": "fragment loop 360,640 300x100 \"Until it is right\" messages=3"
     }
   ]
 }
