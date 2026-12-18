@@ -1,0 +1,10 @@
+{
+  "name": "board",
+  "displayName": "Board",
+  "description": "Writes and edits boards: diagrams as plain text in a Markdown code block",
+  "author": { "name": "handy.md", "url": "https://handy.md" },
+  "homepage": "https://github.com/handymd/board",
+  "repository": "https://github.com/handymd/board",
+  "license": "Apache-2.0",
+  "keywords": ["diagram", "markdown", "flowchart", "handy.md"]
+}

@@ -184,6 +184,13 @@ The [specification](SPEC.md) has the rest.
 
 Version 1 leaves out pictures, frames, rotation, rich text and links on purpose. The specification says [how a later version can add them](SPEC.md#17-what-version-1-leaves-out).
 
+## Writing boards with an AI app
+
+This repository has a [skill](skills/board/SKILL.md) that teaches an AI app to write and change boards. An AI app can write a board without handy.md; seeing it drawn takes an app that draws boards.
+
+- **Claude Code:** type `/plugin install board --marketplace handymd/board`.
+- **Other apps that read skills:** copy the folder [`skills/board`](skills/board) to where the app keeps its skills.
+
 ## Implementing it
 
 Start with a core reader, and add the rest as you need it:
