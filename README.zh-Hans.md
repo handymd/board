@@ -152,7 +152,7 @@ note boots 490,-90 150x110 "Bring dry socks!"
 |---|---|
 | 一个形状 | `种类 名字 "文字"`，例如 `cylinder db "订单"` |
 | 一条连线 | `a -> b "标签"`，也可以用 `<-`、`<->` 和 `--` |
-| 颜色和样式 | 写在行末：`fill=blue-soft` `color=red` `dashed` `bold` |
+| 颜色和样式 | 写在行末：`fill=blue-soft` `color=red` `opacity=0.4` `dashed` `bold` |
 | 换个方向 | `layout right`，或 `down`、`up`、`left` |
 | 时序图 | `layout sequence` |
 | 几样东西横排、竖排或排成网格 | `row 名字: a b c`、`column 名字: a b c`、`grid 名字 3: a b c d e f` |
@@ -190,7 +190,7 @@ note boots 490,-90 150x110 "Bring dry socks!"
 
 | 级别 | 做什么 | 用什么检查 |
 |---|---|---|
-| **核心读取**（core reader） | 读懂每一行，不认识的内容原样保留 | [`tests/read`](tests/README.md)：28 块画板，以及各自该读出什么 |
+| **核心读取**（core reader） | 读懂每一行，不认识的内容原样保留 | [`tests/read`](tests/README.md)：30 块画板，以及各自该读出什么 |
 | **核心渲染**（core renderer） | 还能画 16 种形状和连线，并安排没写位置的东西 | [`tests/render`](tests/render/README.md)：21 块画板，各自该画出什么，以及检查脚本 |
 | **完整**（full） | 还能画另外 45 种形状、思维导图、手写和时序图 | 同样的测试，一项也不跳过 |
 

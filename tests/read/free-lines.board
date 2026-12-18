@@ -1,0 +1,9 @@
+# Between two points a line is straight, and right-angled when it says so.
+40,200 -> 520,200 width=3
+105,76 -- 165,200
+105,76 -- 165,200 elbow
+0,0 -> 50,50 curve "bend"
+0,400 -> 100,400 via=50,450
+rect a 0,500 80x40
+a -> 300,600
+300,700 -- a

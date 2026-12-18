@@ -192,6 +192,7 @@ Alignment:
 | `fill=C` | a color (section 11) | the fill |
 | `stroke=C` | a color | the outline |
 | `color=C` | a color | the text's color |
+| `opacity=N` | a number above 0, at most 1 | how opaque the fill and the outline are (default 1). The text isn't faded |
 | `size=N` | a number > 0 | the font size, in board units |
 | `width=N` | a number > 0 | the outline's width |
 | `align=` | `left`, `center`, `right` | horizontal alignment of the text |
@@ -201,6 +202,9 @@ Alignment:
 | `flip=` | `h`, `v`, `hv` | the shape mirrored across, down, or both; its text is not mirrored |
 | `locked` | — | an editor SHOULD NOT let the node be moved, resized, restyled or deleted by hand until it is unlocked |
 
+- **`opacity=`** lets what lies behind show through: the overlap of two circles, or an area behind other nodes. Nodes are drawn in the order of their lines, so a later one lies over an earlier one.
+  - The text stays as it is, to be read. A text with no `color=` SHOULD be one that reads on the faded fill: white on a strong blue, the ink on the same blue at 0.3.
+  - It has no effect on a mind map.
 - A value MAY be quoted: `fill="#ff0000"` is `fill=#ff0000`.
 - An option a reader doesn't know, or a value it can't use, is not an error. It is left out of the drawing, kept in the line and reported (section 13.2).
 
@@ -442,9 +446,9 @@ A line between nodes has at most one label. A reader MUST read each of these as 
 
 | Option | Values | Meaning |
 |---|---|---|
-| `elbow` | — | right angles with rounded corners (the default) |
+| `elbow` | — | right angles with rounded corners: the default of a line that joins a node, and of one with a `via=` |
 | `sharp` | — | right angles |
-| `straight` | — | a straight line |
+| `straight` | — | a straight line: the default between two points |
 | `curve` | — | a curve |
 | `via=x,y` | a point | a point the line passes through. Repeat it for each turn, in order. Editors write it to keep a route made by hand |
 | `start=H`, `end=H` | a head (section 8.3) | the heads |
@@ -452,6 +456,8 @@ A line between nodes has at most one label. A reader MUST read each of these as 
 | `width=N` | a number > 0 | the line's width |
 | `dashed`, `dotted` | — | the line's dash |
 | `label=` | text | the label (section 8.4) |
+
+A line between two points, such as `40,200 -> 520,200`, joins no node: it is an axis, a rule or a pointer, and goes straight unless it names a route or has a `via=`. When one of its ends is a node, it is an `elbow`.
 
 As on a node, an option a reader doesn't know, or a value it can't use, is left out of the drawing, kept and reported (section 13.2).
 
@@ -685,7 +691,7 @@ Line endings belong to the file that holds the board. A writer SHOULD keep the o
 The board's own form is:
 
 - **A node:** `kind name x,y WxH "text"`, then its options in this order:
-  1. `fill=`, `stroke=`, `color=`, `size=`, `align=`, `valign=`
+  1. `fill=`, `stroke=`, `color=`, `opacity=`, `size=`, `align=`, `valign=`
   2. `dashed` or `dotted`, then `width=`
   3. `bold`, `italic`, `underline`, `strike`
   4. `flip=`, `locked`
@@ -698,9 +704,9 @@ The board's own form is:
   The kind is written by its own name, in lowercase: `box a` changed becomes `rect a …`. A `circle` is the exception, and is written `circle`, so that it stays as high as it is wide.
 
   A writer MAY write a kind by another name that section 7.3 or 7.5 gives it, when the board is also read by programs that don't know the kind's own name yet. handy.md does this for the kinds it has renamed: it writes `star-4`, which its earlier versions draw, and reads `six-point-star` too.
-- **A stroke** (`ink`): `ink name x,y WxH`, then `highlight`, `color=`, `width=`, `w=`, the parts not read, and `d=` last.
+- **A stroke** (`ink`): `ink name x,y WxH`, then `highlight`, `color=`, `width=`, `opacity=`, `w=`, the parts not read, and `d=` last.
 - **A line between nodes:** `from arrow to`, then:
-  1. the route, unless it is `elbow`, which is never written
+  1. the route. `elbow` is written only on a line between two points, where every route is, so that an earlier reader draws the same line
   2. `"label"`
   3. each `via=`
   4. `start=` and `end=`, for heads other than `arrow` (the arrow says where those are)
@@ -743,7 +749,7 @@ A number changes its meaning when an item is added before it, so a name is bette
 ### 15.2 Hand-drawn strokes: `ink`
 
 ```
-ink name x,y WxH [highlight] [color=C] [width=N] [w=W,W,...] d=PATH
+ink name x,y WxH [highlight] [color=C] [width=N] [opacity=N] [w=W,W,...] d=PATH
 ```
 
 ```board
@@ -761,6 +767,7 @@ A stroke drawn by hand is a node of kind `ink`. It MUST have a position and a si
 - **The box** is the center line's box, grown on each side by half the widest width. Moving or resizing the stroke changes the box alone: a renderer maps the center line onto the box minus that margin.
 - **`width=`** is the width in board units (default 2).
 - **`color=`** is the color: `text` by default, `yellow` for a highlighter.
+- **`opacity=`** is how opaque the ink is, as on a node (section 6.3). A highlighter's own opacity is multiplied by it.
   - A stroke's named colors are a pen's, stronger than fills. handy.md's values (light, dark) are:
     - `text` `#2b2f36` `#e8e8e8`
     - `gray` `#646a73` `#a6a6a6`

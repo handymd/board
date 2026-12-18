@@ -152,7 +152,7 @@ note boots 490,-90 150x110 "Bring dry socks!"
 |---|---|
 | A shape | `kind name "text"`, such as `cylinder db "Orders"` |
 | A line between two | `a -> b "label"`, or `<-`, `<->` and `--` |
-| A color or a style | options at the end: `fill=blue-soft` `color=red` `dashed` `bold` |
+| A color or a style | options at the end: `fill=blue-soft` `color=red` `opacity=0.4` `dashed` `bold` |
 | Another direction | `layout right`, or `down`, `up`, `left` |
 | A sequence diagram | `layout sequence` |
 | Things side by side, one under another, or in a grid | `row name: a b c`, `column name: a b c`, `grid name 3: a b c d e f` |
@@ -190,7 +190,7 @@ Start with a core reader, and add the rest as you need it:
 
 | Level | What it does | Check it with |
 |---|---|---|
-| **Core reader** | reads every line, and keeps what it doesn't know | [`tests/read`](tests/README.md): 28 boards and what is read from each |
+| **Core reader** | reads every line, and keeps what it doesn't know | [`tests/read`](tests/README.md): 30 boards and what is read from each |
 | **Core renderer** | also draws 16 kinds and the lines, and places what has no position | [`tests/render`](tests/render/README.md): 21 boards, what is drawn of each, and a script that checks it |
 | **Full** | also draws 45 more kinds, mind maps, handwriting and sequence diagrams | the same tests, with none left out |
 

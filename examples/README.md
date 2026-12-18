@@ -382,6 +382,29 @@ Song.top -- Track.bottom end=triangle-open
 Episode.top -- Track.bottom end=triangle-open
 ```
 
+### Overlaps
+
+`opacity=` lets the circles show through each other, and their texts stay dark. A line between two points is straight.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="talents-dark.png"><img src="talents-light.png" width="520" alt="Three overlapping circles, useful, fun and paid, with teaching where all three meet."></picture>
+
+[`talents.board`](talents.board)
+
+```
+circle useful 200,0 260x260 "" fill=blue opacity=0.35
+circle fun 100,165 260x260 "" fill=green opacity=0.35
+circle paid 300,165 260x260 "" fill=orange opacity=0.35
+text t1 280,50 100x28 "Useful" size=18 bold align=center
+text t2 135,310 100x28 "Fun" size=18 bold align=center
+text t3 425,310 100x28 "Paid" size=18 bold align=center
+text hobby 215,180 80x24 "Baking" align=center
+text job 365,180 80x24 "Taxes" align=center
+text games 290,325 80x24 "Poker" align=center
+text ideal 280,218 100x24 "Teaching" bold align=center
+384,231 <- 610,170
+text note 616,140 130x44 "The one\nto look for"
+```
+
 ### Groups
 
 The furniture moves in groups, and the walls are locked.

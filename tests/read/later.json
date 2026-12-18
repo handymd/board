@@ -123,7 +123,7 @@
           ]
         },
         "label": "Signs in",
-        "route": "elbow",
+        "route": "straight",
         "start": "none",
         "to": {
           "at": [
@@ -134,7 +134,7 @@
       },
       "ignored": 2,
       "line": 9,
-      "written": "100,560 -> 300,560 \"Signs in\" from=user to=app"
+      "written": "100,560 -> 300,560 straight \"Signs in\" from=user to=app"
     }
   ]
 }
