@@ -6,7 +6,7 @@
 
 ## Sequence diagram
 
-`layout sequence` makes each line a message, from top to bottom.
+`layout sequence` makes each line a message, from top to bottom. A text or a note that no line joins stands under it.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="sign-in-dark.png"><img src="sign-in-light.png" width="340" alt="Signing in with a code sent by email, as messages between a user, an app and a server."></picture>
 
@@ -23,6 +23,7 @@ Server -> User "Email the code" dashed
 User -> App "Enter the code"
 App -> Server "Check the code"
 Server -> App "Session" dashed
+text life "A code works once, for ten minutes."
 ```
 
 ## Class diagram

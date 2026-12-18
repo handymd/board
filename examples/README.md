@@ -33,7 +33,7 @@ If you know Mermaid, see [its kinds of diagram, one by one](mermaid.md).
 
 | Scene | What to see in it | Written with |
 |---|---|---|
-| [Sequence diagram](software.md#sequence-diagram) | `layout sequence` makes each line a message, from top to bottom. | Lines |
+| [Sequence diagram](software.md#sequence-diagram) | `layout sequence` makes each line a message, from top to bottom. A text or a note that no line joins stands under it. | Lines |
 | [Class diagram](software.md#class-diagram) | The arrowheads say how classes relate: a hollow triangle points to what a class is, a diamond sits at the one that has the others. | Lines |
 | [Class diagram, arranged](software.md#class-diagram-arranged) | The same arrowheads, with a place for each class. | Places |
 | [Object diagram](software.md#object-diagram) | Objects with their values, as a class diagram has classes. | Lines |
@@ -73,9 +73,9 @@ If you know Mermaid, see [its kinds of diagram, one by one](mermaid.md).
 | Scene | What to see in it | Written with |
 |---|---|---|
 | [Trip](mind-maps.md#trip) | The whole map is one node, and its text is a Markdown list. Lines join two of its branches to sticky notes. | Places |
-| [Meeting notes](mind-maps.md#meeting-notes) | What was decided, what is to do, and what is still open. | A list |
+| [Meeting notes](mind-maps.md#meeting-notes) | What was decided, what is to do, and what is still open. `- [ ]` and `- [x]` are tasks, and the words are Markdown. | A list |
 | [Book notes](mind-maps.md#book-notes) | A branch for each question. | A list |
-| [Work breakdown](mind-maps.md#work-breakdown) | The numbers are part of the text. | A list |
+| [Work breakdown](mind-maps.md#work-breakdown) | The numbers are part of the text, and the check boxes say how far it is. | A list |
 | [Weighing a choice](mind-maps.md#weighing-a-choice) | For, against, and what to find out first. | A list |
 | [Study outline](mind-maps.md#study-outline) | A subject and its parts. | A list |
 | [Folders and files](mind-maps.md#folders-and-files) | Any tree of names does. | A list |
@@ -107,7 +107,7 @@ If you know Mermaid, see [its kinds of diagram, one by one](mermaid.md).
 | [Value chain map](cards-and-charts.md#value-chain-map) | Places along two axes. | Places |
 | [Venn diagram](cards-and-charts.md#venn-diagram) | `opacity=` lets the circles show through each other, and their texts stay dark. | Places |
 | [Business model canvas](cards-and-charts.md#business-model-canvas) | Nine boxes, each with a place. | Places |
-| [Recipe card](cards-and-charts.md#recipe-card) | Text in several sizes on one card. | Places |
+| [Recipe card](cards-and-charts.md#recipe-card) | Text in several sizes on one card. A text box narrower than its text wraps it. | Places |
 
 ## [People and drawing by hand](people-and-drawings.md)
 

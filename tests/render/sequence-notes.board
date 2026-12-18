@@ -1,0 +1,12 @@
+# What says something about the diagram takes no part in it; a participant
+# nobody writes to yet, and a note a message goes to, do (section 15.4).
+layout sequence
+person Nora
+note first "Before they open"
+box Cafe "The cafe"
+Nora -> Cafe "Two teas, please"
+text why "She goes there every day"
+note list "The order list"
+Cafe -> list "Two teas"
+fragment again "Until it is right"
+box Cook "The cook"

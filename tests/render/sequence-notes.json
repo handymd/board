@@ -1,0 +1,15 @@
+{
+  "draws": [
+    {"node": "Nora", "shape": "person", "text": "Nora", "dash": "solid"},
+    {"node": "first", "shape": "note", "text": "Before they open", "dash": "solid"},
+    {"node": "Cafe", "shape": "rect", "text": "The cafe", "dash": "solid"},
+    {"from": "Nora", "to": "Cafe", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow", "label": "Two teas, please"},
+    {"node": "why", "shape": "text", "text": "She goes there every day", "dash": "solid"},
+    {"node": "list", "shape": "note", "text": "The order list", "dash": "solid"},
+    {"from": "Cafe", "to": "list", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow", "label": "Two teas"},
+    {"node": "again", "shape": "fragment", "text": "Until it is right", "dash": "solid"},
+    {"node": "Cook", "shape": "rect", "text": "The cook", "dash": "solid"}
+  ],
+  "needs": ["sequence"],
+  "columns": ["Nora", "Cafe", "list", "Cook"]
+}

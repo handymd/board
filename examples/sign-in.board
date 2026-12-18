@@ -8,3 +8,4 @@ Server -> User "Email the code" dashed
 User -> App "Enter the code"
 App -> Server "Check the code"
 Server -> App "Session" dashed
+text life "A code works once, for ten minutes."
