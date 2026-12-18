@@ -1,0 +1,16 @@
+# The same two places, joined by each kind of line.
+circle home 0,200 84x84 "Home" fill=green-soft
+circle work 620,200 84x84 "Work" fill=blue-soft
+rounded cafe 292,330 120x48 "Bakery"
+rounded park 292,90 120x48 "Park" fill=green-soft stroke=green
+
+# elbow, the default: right angles with rounded corners
+home.top -> work.top "Bus 12, when it comes" via=42,20 via=662,20 color=orange
+# curve
+home.top@0.8 -> park.left "Bike" curve color=green width=2
+park.right -> work.top@0.2 curve color=green width=2
+# straight
+home.right -> work.left "On foot, 25 min" straight dotted
+# sharp: right angles
+home.bottom -> cafe.left sharp start=circle end=none color=red
+cafe.right -> work.bottom "Friday" sharp end=triangle color=red

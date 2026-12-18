@@ -1,0 +1,14 @@
+# The classes of a music player.
+box Playlist 0,0 140x104 "Playlist\n────────\nname\nshuffle()" align=left
+box Album 200,0 140x104 "Album\n────────\ntitle\nyear" align=left
+box Artist 440,11 140x82 "Artist\n────────\nname" align=left
+box Track 100,180 140x125 "Track\n────────\ntitle\nlength\nplay()" align=left fill=blue-soft
+box Song 0,390 140x82 "Song\n────────\nlyrics" align=left
+box Episode 200,390 140x104 "Episode\n────────\nnotes\nspeed" align=left
+# An album is made of its tracks. A playlist only lists them.
+Playlist.bottom -- Track.top start=diamond-open
+Album.bottom -- Track.top start=diamond
+Album -> Artist "by"
+# A song is a track, and so is an episode.
+Song.top -- Track.bottom end=triangle-open
+Episode.top -- Track.bottom end=triangle-open

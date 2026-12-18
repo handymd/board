@@ -1,0 +1,6 @@
+# The map's text is a Markdown list. Its root is kyoto/0, and kyoto/3 is the night train.
+mindmap kyoto 0,120 "- Kyoto in November\n  - Getting there\n    - Flights\n    - Night train from Tokyo\n  - Leaves\n    - Tofuku-ji, early\n    - Eikando, lit up at night\n  - Eat\n    - Tofu hot pot\n    - Nishiki market\n    - Anything with yuzu\n  - Pack\n    - Good shoes\n    - Umbrella"
+note tickets 620,-10 150x110 "Sells out a month ahead!" fill=pink
+note quiet 620,130 150x110 "Opens at 8:30, before the buses"
+kyoto/3.right -> tickets.left color=red
+kyoto/5.right -> quiet.left

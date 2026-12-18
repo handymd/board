@@ -72,11 +72,21 @@ The [specification](SPEC.md) has the rest.
 
 ## More examples
 
-| Board | Text |
+| Board | What it shows |
 |---|---|
-| <picture><source media="(prefers-color-scheme: dark)" srcset="examples/shop-dark.png"><img src="examples/shop-light.png" width="380" alt="The parts of a shop: customers, an API, two services with a database each, and a queue that leads to email."></picture> | [`shop.board`](examples/shop.board) |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="examples/sign-in-dark.png"><img src="examples/sign-in-light.png" width="380" alt="A sequence diagram of signing in with a code sent by email."></picture> | [`sign-in.board`](examples/sign-in.board) |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="examples/placed-dark.png"><img src="examples/placed-light.png" width="380" alt="A board arranged by hand: a sticky note leads to two boxes, and the boxes to an ellipse."></picture> | [`placed.board`](examples/placed.board) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="examples/shop-dark.png"><img src="examples/shop-light.png" width="380" alt="The parts of a shop: customers, an API, two services with a database each, and a queue that leads to email."></picture> | An architecture diagram.<br>[`shop.board`](examples/shop.board) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="examples/sign-in-dark.png"><img src="examples/sign-in-light.png" width="380" alt="A sequence diagram of signing in with a code sent by email."></picture> | A sequence diagram.<br>[`sign-in.board`](examples/sign-in.board) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="examples/placed-dark.png"><img src="examples/placed-light.png" width="380" alt="A board arranged by hand: a sticky note leads to two boxes, and the boxes to an ellipse."></picture> | Placed by hand.<br>[`placed.board`](examples/placed.board) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="examples/balcony-dark.png"><img src="examples/balcony-light.png" width="380" alt="A drawing by hand: three pots with tomatoes, basil and mint, the sun, and handwriting that says to water on Sunday, with Sunday highlighted."></picture> | Handwriting: a pen whose width varies, a highlighter, and a group for each drawing.<br>[`balcony.board`](examples/balcony.board) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="examples/kyoto-dark.png"><img src="examples/kyoto-light.png" width="380" alt="A mind map of a trip to Kyoto, with lines from two of its nodes to sticky notes."></picture> | A mind map. Lines join two of its nodes to sticky notes.<br>[`kyoto.board`](examples/kyoto.board) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="examples/birthday-dark.png"><img src="examples/birthday-light.png" width="380" alt="Plans for a birthday: a title, four sticky notes, a shopping list with a dashed outline, and a cloud."></picture> | Text boxes, sticky notes, colors and outlines.<br>[`birthday.board`](examples/birthday.board) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="examples/ways-to-work-dark.png"><img src="examples/ways-to-work-light.png" width="380" alt="Home and work joined by a bus line with right angles, a curve through a park, a dotted straight line and a line by the bakery."></picture> | Every route, turns made by hand, and heads.<br>[`ways-to-work.board`](examples/ways-to-work.board) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="examples/flat-dark.png"><img src="examples/flat-light.png" width="380" alt="The plan of a flat: three rooms with furniture in them."></picture> | Placed by hand. Groups keep furniture together, and the walls are locked.<br>[`flat.board`](examples/flat.board) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="examples/sourdough-dark.png"><img src="examples/sourdough-light.png" width="300" alt="A state diagram of a sourdough starter: hungry, fed, ripe, asleep in the fridge."></picture> | A state diagram.<br>[`sourdough.board`](examples/sourdough.board) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="examples/playlist-dark.png"><img src="examples/playlist-light.png" width="380" alt="A class diagram of a music player: playlists and albums have tracks, and songs and episodes are tracks."></picture> | A class diagram.<br>[`playlist.board`](examples/playlist.board) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="examples/family-dark.png"><img src="examples/family-light.png" width="380" alt="A family tree of three generations."></picture> | A tree, written as little more than its lines.<br>[`family.board`](examples/family.board) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="examples/half-marathon-dark.png"><img src="examples/half-marathon-light.png" width="380" alt="A timeline from September to April."></picture> | A timeline, written as a chain.<br>[`half-marathon.board`](examples/half-marathon.board) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="examples/moving-dark.png"><img src="examples/moving-light.png" width="380" alt="A large flow chart of moving house, from the first idea to the housewarming."></picture> | A large board: 31 nodes, and no positions.<br>[`moving.board`](examples/moving.board) |
 
 The pictures were drawn by handy.md.
 
@@ -84,13 +94,14 @@ The pictures were drawn by handy.md.
 
 - **[The specification](SPEC.md)**, version 1. It has a core of 16 kinds that is quick to implement, and extensions: 63 more kinds, mind maps, handwriting and sequence diagrams.
 - **[Test files](tests)**: 22 boards with the answer a reader gives for each, so that an implementation can check itself.
+- **[Tests for renderers](tests/render)**: 20 boards with what any renderer draws of each, wherever it puts things, and a script that checks a renderer against them.
+- **[Examples](examples)**: 14 boards, each with its picture in a light and a dark appearance.
 
 Automatic layout is left to each renderer: two of them should show the same nodes and lines, not the same pixels.
 
 ## What is planned
 
 - **A parser and a renderer** in TypeScript, for web pages and plugins.
-- Tests for renderers.
 
 ## Taking part
 
