@@ -1,0 +1,10 @@
+{
+  "draws": [
+    {"node": "a", "shape": "rect", "text": "a", "dash": "solid"},
+    {"node": "e", "shape": "rect", "text": "A kind nobody knows", "dash": "solid"},
+    {"node": "f", "shape": "rect", "text": "An option nobody knows", "dash": "solid"},
+    {"from": "a", "to": "e", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"},
+    {"from": "f", "to": "h", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"},
+    {"node": "h", "shape": "rounded", "text": "h", "dash": "solid", "implied": true}
+  ]
+}

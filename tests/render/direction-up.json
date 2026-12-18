@@ -1,0 +1,13 @@
+{
+  "draws": [
+    {"node": "soil", "shape": "rect", "text": "Soil", "dash": "solid"},
+    {"node": "seed", "shape": "rect", "text": "Seed", "dash": "solid"},
+    {"node": "leaf", "shape": "rect", "text": "Leaf", "dash": "solid"},
+    {"node": "bean", "shape": "rect", "text": "Bean", "dash": "solid"},
+    {"from": "soil", "to": "seed", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"},
+    {"from": "seed", "to": "leaf", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"},
+    {"from": "seed", "to": "bean", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow", "label": "in August"}
+  ],
+  "flow": "up",
+  "ahead": [["soil", "seed"], ["seed", "leaf"], ["seed", "bean"]]
+}

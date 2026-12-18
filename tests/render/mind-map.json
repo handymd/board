@@ -1,0 +1,10 @@
+{
+  "draws": [
+    {"node": "trip", "shape": "mindmap", "root": [0, 0], "parts": 6},
+    {"node": "n", "shape": "note", "text": "Book first", "dash": "solid", "at": [500, 0], "size": [120, 120]},
+    {"from": "trip/1.right", "to": "n.left", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"},
+    {"from": "trip/4.right", "to": "n.bottom", "start": "none", "end": "arrow", "dash": "solid", "route": "curve"},
+    {"from": "n.top", "to": "trip.top", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"}
+  ],
+  "needs": ["mindmap"]
+}

@@ -1,0 +1,18 @@
+{
+  "draws": [
+    {"node": "wake", "shape": "rounded", "text": "Wake up", "dash": "solid"},
+    {"node": "coffee", "shape": "rounded", "text": "Coffee", "dash": "solid"},
+    {"node": "work", "shape": "rounded", "text": "Work", "dash": "solid"},
+    {"node": "sleep", "shape": "rounded", "text": "Sleep", "dash": "solid"},
+    {"from": "wake", "to": "coffee", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"},
+    {"from": "coffee", "to": "coffee", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow", "label": "another"},
+    {"from": "coffee", "to": "work", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"},
+    {"from": "coffee", "to": "work", "start": "none", "end": "arrow", "dash": "dotted", "route": "elbow", "label": "late"},
+    {"from": "work", "to": "sleep", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"},
+    {"from": "sleep", "to": "wake", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"},
+    {"node": "aside", "shape": "text", "text": "Not today", "dash": "solid"},
+    {"node": "picnic", "shape": "rect", "text": "Picnic", "dash": "solid"},
+    {"from": "picnic", "to": "swim", "start": "none", "end": "arrow", "dash": "solid", "route": "elbow"},
+    {"node": "swim", "shape": "rounded", "text": "swim", "dash": "solid", "implied": true}
+  ]
+}

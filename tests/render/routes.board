@@ -1,0 +1,10 @@
+rect home 0,200 100x60 "Home"
+rect work 500,0 100x60 "Work"
+rect shop 500,400 100x60 "Shop"
+home -> work
+home -> work sharp
+home -> work straight
+home -> work curve
+home.right -> shop.left via=250,230 via=250,430
+home.bottom -> shop.bottom straight via=50,500 via=550,520
+home.top -> work.top curve via=260,-60
