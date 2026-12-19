@@ -553,7 +553,7 @@ text reb 352,358 296x54 "Monthly plans from 14 euros\nGift boxes and one-off ord
 
 ## Recipe card
 
-Text in several sizes on one card.
+Text in several sizes on one card. A text box narrower than its text wraps it.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="pancakes-dark.png"><img src="pancakes-light.png" width="600" alt="Lemon ricotta pancakes: what goes in, and four steps."></picture>
 
@@ -573,8 +573,8 @@ circle n1 280,166 32x32 "1" bold
 circle n2 280,232 32x32 "2" bold
 circle n3 280,298 32x32 "3" bold
 circle n4 280,364 32x32 "4" bold
-text s1 326,166 314x42 "Whisk the ricotta, eggs, sugar and\nlemon zest until smooth." align=left
-text s2 326,232 314x42 "Fold in the flour, baking powder\nand milk. Rest 5 minutes." align=left
-text s3 326,298 314x42 "Fry 3 tbsp batter per pancake in\nbutter, 2 minutes a side." align=left
-text s4 326,364 314x42 "Stack, drizzle with lemon juice\nand serve with berries." align=left
+text s1 326,166 300x42 "Whisk the ricotta, eggs, sugar and lemon zest until smooth." align=left
+text s2 326,232 300x42 "Fold in the flour, baking powder and milk. Rest 5 minutes." align=left
+text s3 326,298 300x42 "Fry 3 tbsp batter per pancake in butter, 2 minutes a side." align=left
+text s4 326,364 300x42 "Stack, drizzle with lemon juice and serve with berries." align=left
 ```

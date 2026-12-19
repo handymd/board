@@ -23,14 +23,14 @@ kyoto/5.right -> quiet.left
 
 ## Meeting notes
 
-What was decided, what is to do, and what is still open.
+What was decided, what is to do, and what is still open. `- [ ]` and `- [x]` are tasks, and the words are Markdown.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="meeting-dark.png"><img src="meeting-light.png" width="500" alt="A team meeting: two decisions, two tasks and a question."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="meeting-dark.png"><img src="meeting-light.png" width="500" alt="A team meeting: what was decided and what was dropped, two tasks, one of them done, and a question."></picture>
 
 [`meeting.board`](meeting.board)
 
 ```
-mindmap m 0,0 "- Team meeting\n  - Decided\n    - Ship on the 14th\n    - No new logo\n  - To do\n    - Ana writes the help page\n    - Ben fixes the login\n  - Open\n    - Who answers the phones?"
+mindmap m 0,0 "- **Team meeting**\n  - Decided\n    - Ship on the 14th\n    - ~~A new logo~~\n  - To do\n    - [x] Ana writes the help page\n    - [ ] Ben fixes the `login`\n  - Open\n    - Who answers the phones?"
 ```
 
 ## Book notes
@@ -47,14 +47,14 @@ mindmap m 0,0 "- A book on sleep\n  - Why we sleep\n    - Memory\n    - Repair\n
 
 ## Work breakdown
 
-The numbers are part of the text.
+The numbers are part of the text, and the check boxes say how far it is.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="shed-tasks-dark.png"><img src="shed-tasks-light.png" width="420" alt="A garden shed broken down into plan, base, build and finish."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="shed-tasks-dark.png"><img src="shed-tasks-light.png" width="420" alt="A garden shed broken down into plan, base, build and finish, with the plan and the digging done."></picture>
 
 [`shed-tasks.board`](shed-tasks.board)
 
 ```
-mindmap m 0,0 "- Garden shed\n  - 1 Plan\n    - 1.1 Measure\n    - 1.2 Permit\n  - 2 Base\n    - 2.1 Dig\n    - 2.2 Pour\n  - 3 Build\n    - 3.1 Walls\n    - 3.2 Roof\n  - 4 Finish\n    - 4.1 Paint"
+mindmap m 0,0 "- Garden shed\n  - 1 Plan\n    - [x] 1.1 Measure\n    - [x] 1.2 Permit\n  - 2 Base\n    - [x] 2.1 Dig\n    - [ ] 2.2 Pour\n  - 3 Build\n    - [ ] 3.1 Walls\n    - [ ] 3.2 Roof\n  - 4 Finish\n    - [ ] 4.1 Paint"
 ```
 
 ## Weighing a choice

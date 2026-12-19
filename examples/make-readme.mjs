@@ -27,7 +27,7 @@ const families = [
     ["Large flow chart", "大型流程图", "moving", 560, "31 nodes, and not one position.", "A large flow chart of moving house, from the first idea to the housewarming."],
   ]],
   ["software", "Software", "软件设计", ["sign-in", "loans", "containers"], [
-    ["Sequence diagram", "时序图", "sign-in", 340, "`layout sequence` makes each line a message, from top to bottom.", "Signing in with a code sent by email, as messages between a user, an app and a server."],
+    ["Sequence diagram", "时序图", "sign-in", 340, "`layout sequence` makes each line a message, from top to bottom. A text or a note that no line joins stands under it.", "Signing in with a code sent by email, as messages between a user, an app and a server."],
     ["Class diagram", "类图", "tracks", 440, "The arrowheads say how classes relate: a hollow triangle points to what a class is, a diamond sits at the one that has the others.", "A listener makes playlists, a playlist has tracks, and songs and episodes are tracks."],
     ["Class diagram, arranged", "手工排列的类图", "playlist", 520, "The same arrowheads, with a place for each class.", "The classes of a music player: playlists and albums have tracks, and songs and episodes are tracks."],
     ["Object diagram", "对象图", "weekend", 340, "Objects with their values, as a class diagram has classes.", "A playlist named Weekend with two songs."],
@@ -61,9 +61,9 @@ const families = [
   ]],
   ["mind-maps", "Mind maps", "思维导图", ["kyoto", "meeting", "shed-tasks"], [
     ["Trip", "旅行计划", "kyoto", 640, "The whole map is one node, and its text is a Markdown list. Lines join two of its branches to sticky notes.", "A mind map of a trip to Kyoto, with lines from two of its nodes to sticky notes."],
-    ["Meeting notes", "会议记录", "meeting", 500, "What was decided, what is to do, and what is still open.", "A team meeting: two decisions, two tasks and a question."],
+    ["Meeting notes", "会议记录", "meeting", 500, "What was decided, what is to do, and what is still open. `- [ ]` and `- [x]` are tasks, and the words are Markdown.", "A team meeting: what was decided and what was dropped, two tasks, one of them done, and a question."],
     ["Book notes", "读书笔记", "book", 520, "A branch for each question.", "Notes on a book about sleep."],
-    ["Work breakdown", "任务分解（WBS）", "shed-tasks", 420, "The numbers are part of the text.", "A garden shed broken down into plan, base, build and finish."],
+    ["Work breakdown", "任务分解（WBS）", "shed-tasks", 420, "The numbers are part of the text, and the check boxes say how far it is.", "A garden shed broken down into plan, base, build and finish, with the plan and the digging done."],
     ["Weighing a choice", "权衡决定", "move", 500, "For, against, and what to find out first.", "Whether to move to the coast."],
     ["Study outline", "知识梳理", "cells", 380, "A subject and its parts.", "Animal, plant and bacteria cells."],
     ["Folders and files", "目录结构", "folder", 380, "Any tree of names does.", "A project with docs, src, tests and a README."],
@@ -92,7 +92,7 @@ const families = [
     ["Value chain map", "Wardley 地图", "tea", 600, "Places along two axes.", "A cup of tea and what it needs, from new to taken for granted."],
     ["Venn diagram", "韦恩图", "talents", 520, "`opacity=` lets the circles show through each other, and their texts stay dark.", "Three overlapping circles, useful, fun and paid, with teaching where all three meet."],
     ["Business model canvas", "商业画布", "roaster", 620, "Nine boxes, each with a place.", "The business of a coffee roaster."],
-    ["Recipe card", "食谱卡片", "pancakes", 600, "Text in several sizes on one card.", "Lemon ricotta pancakes: what goes in, and four steps."],
+    ["Recipe card", "食谱卡片", "pancakes", 600, "Text in several sizes on one card. A text box narrower than its text wraps it.", "Lemon ricotta pancakes: what goes in, and four steps."],
   ]],
   ["people-and-drawings", "People and drawing by hand", "人物关系与手绘", ["balcony", "birthday", "family"], [
     ["Family tree", "家谱", "family", 520, "Names that no line declares are nodes too, so a tree is little more than its lines.", "A family tree of three generations."],
@@ -110,7 +110,7 @@ const families = [
 const mermaid = [
   ["Flowchart", "feedback", "Subgraphs have no frame unless you place a rectangle behind them"],
   ["Swimlanes", "swimlane", "Lanes have no frames"],
-  ["Sequence diagram", "sign-in", "No loops, alternatives, notes or activation bars"],
+  ["Sequence diagram", "sign-in", "No loops, alternatives or activation bars. Notes stand under the diagram, not beside a message"],
   ["ZenUML", "sign-in", "As a sequence diagram"],
   ["Class diagram", "tracks", ""],
   ["State diagram", "sourdough", "No states inside states"],

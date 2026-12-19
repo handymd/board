@@ -116,7 +116,7 @@ api -> app "Sent" dashed
 app -> app "Wait for it"
 ```
 
-A reply is `dashed`. A line from a name to itself is what it does alone.
+A reply is `dashed`. A line from a name to itself is what it does alone. A `note` or a `text` that no line joins stands under the diagram; there is no way to put one beside a message.
 
 ### Classes and tables
 
@@ -152,7 +152,7 @@ text why 60,245 200x28 "She does both" align=center
 ```
 
 - Keep the whole board within 680 wide, the width of a note, so that it is drawn at its own size.
-- Text is 14 high unless `size=` says otherwise: allow about 8 for each Latin letter and 14 for each Chinese, Japanese or Korean character, plus 28 for a box's edges.
+- Text is 14 high unless `size=` says otherwise: allow about 8 for each Latin letter and 14 for each Chinese, Japanese or Korean character, plus 28 for a box's edges. A text wraps in a node that has a size. Leave it the height: a `text` grows past its bottom, and a shape cuts what doesn't fit.
 - Give every node a position, or none. Check that no two boxes overlap unless they are meant to.
 - `opacity=` fades the fill and the outline, not the text. A line between two points is straight.
 

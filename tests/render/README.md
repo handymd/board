@@ -94,3 +94,4 @@ Positions and sizes may be off by half a unit.
 | `kinds` | every core kind, by its friendly name |
 | `not-drawn` | errors, groups, and parts that aren't read |
 | `sequence`, `mind-map`, `ink` | the extensions |
+| `sequence-notes` | what stands in a sequence diagram without taking part in it |

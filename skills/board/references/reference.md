@@ -98,6 +98,8 @@ trip/hotel -- n
 
 `layout=` is the way it grows: `right` (the usual one), `left`, `both`, `down` or `up`. With `layout=both`, `split=2` puts the first two branches on the right and the rest on the left; leave it out to have them shared out evenly.
 
+An item's text is Markdown: `**bold**`, `*italic*`, `~~struck~~` and `` `code` `` show as such, a link shows its words, and `- [ ] Tickets` and `- [x] Hotel` are tasks with a check box. The text of any other node is plain, and shows such marks as they are written.
+
 A mind map on its own is simpler as a block of its own. Its options go on the line of the fence:
 
 ````markdown

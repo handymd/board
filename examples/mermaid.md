@@ -10,7 +10,7 @@ handy.md turns a flowchart, a sequence diagram, a state diagram and a mindmap wr
 |---|---|---|---|
 | Flowchart | [Flow chart](flows.md#flow-chart) | Lines | Subgraphs have no frame unless you place a rectangle behind them |
 | Swimlanes | [Swimlanes](flows.md#swimlanes) | Rows and columns | Lanes have no frames |
-| Sequence diagram | [Sequence diagram](software.md#sequence-diagram) | Lines | No loops, alternatives, notes or activation bars |
+| Sequence diagram | [Sequence diagram](software.md#sequence-diagram) | Lines | No loops, alternatives or activation bars. Notes stand under the diagram, not beside a message |
 | ZenUML | [Sequence diagram](software.md#sequence-diagram) | Lines | As a sequence diagram |
 | Class diagram | [Class diagram](software.md#class-diagram) | Lines |  |
 | State diagram | [State diagram](software.md#state-diagram) | Lines | No states inside states |

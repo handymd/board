@@ -587,7 +587,7 @@ A renderer finds what a node's line leaves out:
 - **A node without a size** is as large as its text needs. A `circle` is as high as it is wide.
 - **A node without a position** is placed by the renderer. It lays out the nodes along the lines between them, the way the layout line says (section 10). Nodes that have a position stay where they are.
 
-The method is up to each renderer. Two renderers SHOULD show the same nodes, lines and order, not the same pixels. A renderer SHOULD NOT let the nodes it places overlap each other or the placed ones.
+The method is up to each renderer. Two renderers SHOULD show the same nodes, lines and order, not the same pixels. A renderer SHOULD NOT let the nodes it places overlap each other or the placed ones, nor draw two lines between the same two nodes over each other, where one would hide the other's label.
 
 Once a board is arranged by hand (a node moved, resized or added in an editor), a writer writes everything the layout decided, so that the board looks the same in any renderer:
 
