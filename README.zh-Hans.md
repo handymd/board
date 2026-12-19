@@ -238,8 +238,8 @@ note boots 490,-90 150x110 "Bring dry socks!"
 
 | 级别 | 做什么 | 用什么检查 |
 |---|---|---|
-| **核心读取**（core reader） | 读懂每一行，不认识的内容原样保留 | [`tests/read`](tests/README.md)：32 块画板，以及各自该读出什么 |
-| **核心渲染**（core renderer） | 还能画 16 种形状和连线，并安排没写位置的东西 | [`tests/render`](tests/render/README.md)：21 块画板，各自该画出什么，以及检查脚本 |
+| **核心读取**（core reader） | 读懂每一行，不认识的内容原样保留 | [`tests/read`](tests/README.md)：33 块画板，以及各自该读出什么 |
+| **核心渲染**（core renderer） | 还能画 16 种形状和连线，并安排没写位置的东西 | [`tests/render`](tests/render/README.md)：22 块画板，各自该画出什么，以及检查脚本 |
 | **完整**（full） | 还能画另外 45 种形状、思维导图、图片、手写和时序图 | 同样的测试，一项也不跳过 |
 
 怎样排版由各个渲染器自己决定：两个渲染器画出的节点和连线相同，像素不必相同。通过了某一级的测试，就可以用级别的名字说明，例如“Board version 1, core renderer”。各级别的定义见[规范第 16 节](SPEC.md#16-conformance)。

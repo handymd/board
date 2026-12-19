@@ -238,8 +238,8 @@ Start with a core reader, and add the rest as you need it:
 
 | Level | What it does | Check it with |
 |---|---|---|
-| **Core reader** | reads every line, and keeps what it doesn't know | [`tests/read`](tests/README.md): 32 boards and what is read from each |
-| **Core renderer** | also draws 16 kinds and the lines, and places what has no position | [`tests/render`](tests/render/README.md): 21 boards, what is drawn of each, and a script that checks it |
+| **Core reader** | reads every line, and keeps what it doesn't know | [`tests/read`](tests/README.md): 33 boards and what is read from each |
+| **Core renderer** | also draws 16 kinds and the lines, and places what has no position | [`tests/render`](tests/render/README.md): 22 boards, what is drawn of each, and a script that checks it |
 | **Full** | also draws 45 more kinds, mind maps, pictures, handwriting and sequence diagrams | the same tests, with none left out |
 
 Layout is each renderer's own: two of them show the same nodes and lines, not the same pixels. If yours passes the tests of a level, say so by its name: "Board version 1, core renderer". The [conformance section](SPEC.md#16-conformance) defines the levels.
