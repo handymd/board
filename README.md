@@ -32,7 +32,19 @@ fix -> ship color=yellow
 
 A board is a fenced block in a Markdown file, with one item a line: shapes, sticky notes, pictures, handwriting, mind maps and the lines between them. An app that doesn't know the format shows readable text.
 
-> **Status: draft of version 1.** [handy.md](https://handy.md), a Markdown notes app, reads, writes and draws it. There is no other implementation yet, and details can change until version 1 is published.
+> **Status: draft of version 1.** [handy.md](https://handy.md), a Markdown notes app, reads, writes and draws it. This repository includes an experimental JavaScript reader and a basic SVG preview. Details can change until version 1 is published.
+
+### Try it locally
+
+Use Node.js 22 or newer. No installation of packages is needed.
+
+```sh
+node tests/check.mjs
+node src/cli.mjs examples/feedback.board > feedback.svg
+node gallery/serve.mjs
+```
+
+Open the [read-only gallery](http://127.0.0.1:4173/) to compare the SVG preview with handy.md's reference pictures. The CLI also reads Board text from standard input. See [test coverage and limitations](tests/README.md).
 
 **Use it:** [one board in three steps](#one-board-in-three-steps) · [what it can draw](#what-it-can-draw) · [the format in short](#the-format-in-short) · [when to use something else](#when-to-use-it-and-when-not)<br>
 **Build on it:** [specification](SPEC.md) · [implementing it](#implementing-it) · [tests](tests) · [how it changes](#how-the-format-changes)
@@ -250,7 +262,7 @@ Layout is each renderer's own: two of them show the same nodes and lines, not th
 |---|---|---|
 | [handy.md](https://handy.md), a notes app | full, and an editor | closed source |
 
-[Tell us about yours](../../issues/new?template=implementation.yml) to have it listed. A parser and a renderer in TypeScript, for web pages and plugins, are planned here.
+[Tell us about yours](../../issues/new?template=implementation.yml) to have it listed.
 
 ## How the format changes
 

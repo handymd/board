@@ -7,6 +7,7 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { kindOf } from "../../src/read.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const folder = process.argv[2];
@@ -18,20 +19,6 @@ if (!folder || folder.startsWith("--")) {
 
 const SAME = 0.5; // how far a position or a size may be off, in board units
 const REACH = 8; // how far from its node a line may stop, as where a head leaves a gap
-
-// Names of one kind: a report may use any of them.
-const kinds = [
-  ["rect", "rectangle", "box", "square"],
-  ["rounded", "roundrect", "round-rect"],
-  ["capsule", "stadium", "pill", "round-rect-2"],
-  ["ellipse", "oval", "circle"],
-  ["diamond", "decision", "rhombus"],
-  ["db", "database", "cylinder"],
-  ["document", "document-shape"],
-  ["person", "user", "actor"],
-  ["note", "sticky"],
-];
-const kindOf = (k) => kinds.find((names) => names.includes(String(k).toLowerCase()))?.[0] ?? String(k).toLowerCase();
 
 const near = (a, b, by = SAME) => Math.abs(a - b) <= by;
 const pair = (p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite);
@@ -71,8 +58,12 @@ const called = (x) => (x.node !== undefined ? `node ${x.node}` : `line ${x.from}
 
 function check(answer, report) {
   const wrong = [], look = [];
-  const want = answer.draws, all = report.drawn;
+  const want = answer.draws, all = report?.drawn;
   if (!Array.isArray(all)) return { wrong: ["the report has no list named drawn"], look };
+  if (all.some((d) => !d || typeof d !== "object" || (!d.own && (
+    d.node !== undefined ? typeof d.node !== "string" || typeof d.shape !== "string" :
+    typeof d.from !== "string" || typeof d.to !== "string"
+  )))) return { wrong: ["invalid drawn item"], look };
   const drawn = all.filter((d) => !d.own);
 
   // The same items, and those the board has lines for in the order of their lines.
@@ -171,7 +162,7 @@ function check(answer, report) {
         continue;
       }
       const inside = Math.min(p[0] - l, l + w - p[0], p[1] - t, t + h - p[1]);
-      const square = ["rect", "rounded", "note"].includes(kindOf(answers.get(end.node).shape)) || parts.has(end.node);
+      const square = ["rect", "round-rect", "note"].includes(kindOf(answers.get(end.node).shape)) || parts.has(end.node);
       if (square && inside > REACH) bad(`${does} at ${p}, inside ${end.node}`);
       if (end.side && square) {
         const level = end.side === "top" || end.side === "bottom";
@@ -234,7 +225,14 @@ for (const file of readdirSync(here).filter((f) => f.endsWith(".json")).sort()) 
   const answer = JSON.parse(readFileSync(join(here, file), "utf8"));
   if (answer.needs?.some((n) => skip.has(n))) { left++; continue; }
   const path = join(folder, name + ".drawn.json");
-  const { wrong, look } = existsSync(path) ? check(answer, JSON.parse(readFileSync(path, "utf8"))) : { wrong: ["there is no " + name + ".drawn.json"], look: [] };
+  let result;
+  try {
+    result = existsSync(path) ? check(answer, JSON.parse(readFileSync(path, "utf8")))
+      : { wrong: ["there is no " + name + ".drawn.json"], look: [] };
+  } catch (error) {
+    result = { wrong: [error.message], look: [] };
+  }
+  const { wrong, look } = result;
   if (wrong.length) failed++; else passed++;
   console.log(`${wrong.length ? "FAIL" : "ok  "} ${name}`);
   for (const w of wrong) console.log(`     ${w}`);

@@ -1,0 +1,57 @@
+{"source":"","expected":{"items":[]}}
+{"source":"\n","expected":{"items":[]}}
+{"source":"  # text\r\n\r\nrect a\r\n","expected":{"items":[{"line":3,"node":{"kind":"rect","name":"a","text":"a"},"written":"rect a \"a\""}]}}
+{"source":"%% hi\n// hi\nrect a\n\n","expected":{"items":[{"line":3,"node":{"kind":"rect","name":"a","text":"a"},"written":"rect a \"a\""}]}}
+{"source":"rect　甲 \"中文\"","expected":{"items":[{"line":1,"node":{"kind":"rect","name":"甲","text":"中文"},"written":"rect 甲 \"中文\""}]}}
+{"source":"rect é","expected":{"items":[{"error":true,"line":1}]}}
+{"source":"rect A\nrect a\nrect A","expected":{"items":[{"line":1,"node":{"kind":"rect","name":"A","text":"A"},"written":"rect A \"A\""},{"line":2,"node":{"kind":"rect","name":"a","text":"a"},"written":"rect a \"a\""},{"error":true,"line":3}]}}
+{"source":"rect __proto__\nconstructor -> __proto__","expected":{"implied":["constructor"],"items":[{"line":1,"node":{"kind":"rect","name":"__proto__","text":"__proto__"},"written":"rect __proto__ \"__proto__\""},{"edge":{"end":"arrow","from":{"node":"constructor"},"route":"elbow","start":"none","to":{"node":"__proto__"}},"line":2,"written":"constructor -> __proto__"}]}}
+{"source":"rect a \"open\nrect a \"closed\"\na -> b","expected":{"implied":["b"],"items":[{"error":true,"line":1},{"line":2,"node":{"kind":"rect","name":"a","text":"closed"},"written":"rect a \"closed\""},{"edge":{"end":"arrow","from":{"node":"a"},"route":"elbow","start":"none","to":{"node":"b"}},"line":3,"written":"a -> b"}]}}
+{"source":"rect a bad\na -> b","expected":{"implied":["b"],"items":[{"error":true,"line":1},{"edge":{"end":"arrow","from":{"node":"a"},"route":"elbow","start":"none","to":{"node":"b"}},"line":2,"written":"a -> b"}]}}
+{"source":"layout down right\na -> down","expected":{"implied":["a","down"],"items":[{"error":true,"line":1},{"edge":{"end":"arrow","from":{"node":"a"},"route":"elbow","start":"none","to":{"node":"down"}},"line":2,"written":"a -> down"}]}}
+{"source":"rect a 0.001x0.004","expected":{"items":[{"line":1,"node":{"kind":"rect","name":"a","size":[0,0],"text":"a"},"written":"rect a 0.01x0.01 \"a\""}]},"board":{"items":[{"line":1,"node":{"kind":"rect","name":"a","size":[0.01,0.01],"text":"a"},"written":"rect a 0.01x0.01 \"a\""}]}}
+{"source":"rect a -0,0 0x8","expected":{"items":[{"error":true,"line":1}]}}
+{"source":"rect a -1.005,1.005 0.01x0.01","expected":{"items":[{"line":1,"node":{"at":[-1,1],"kind":"rect","name":"a","size":[0.01,0.01]},"written":"rect a -1,1 0.01x0.01"}]}}
+{"source":"rect a 1e2,-.25 3x4","expected":{"items":[{"line":1,"node":{"at":[100,-0.25],"kind":"rect","name":"a","size":[3,4]},"written":"rect a 100,-0.25 3x4"}]}}
+{"source":"rect a NaN,0","expected":{"items":[{"error":true,"line":1}]}}
+{"source":"rect a +Inf,0","expected":{"items":[{"error":true,"line":1}]}}
+{"source":"rect a 0,0 -1x1","expected":{"items":[{"error":true,"line":1}]}}
+{"source":"rect a 0,0 1x0","expected":{"items":[{"error":true,"line":1}]}}
+{"source":"rect a \"\"","expected":{"items":[{"line":1,"node":{"kind":"rect","name":"a"},"written":"rect a \"\""}]}}
+{"source":"rect a 0,0 \"\"","expected":{"items":[{"line":1,"node":{"at":[0,0],"kind":"rect","name":"a"},"written":"rect a 0,0"}]}}
+{"source":"rect a 0,0 20x40 \"trailing\\","expected":{"items":[{"error":true,"line":1}]}}
+{"source":"rect a 1,2 \"x\" opacity=0.001 width=0.004","expected":{"items":[{"line":1,"node":{"at":[1,2],"kind":"rect","name":"a","text":"x"},"written":"rect a 1,2 \"x\" opacity=0.01 width=0"}]},"board":{"items":[{"line":1,"node":{"kind":"rect","name":"a","at":[1,2],"text":"x","opacity":0.01,"width":0.01},"written":"rect a 1,2 \"x\" opacity=0.01 width=0.01"}]}}
+{"source":"rect a \"A\" opacity=0 opacity=1","expected":{"items":[{"ignored":1,"line":1,"node":{"extra":"opacity=0","kind":"rect","name":"a","opacity":1,"text":"A"},"written":"rect a \"A\" opacity=1 opacity=0"}]}}
+{"source":"rect a \"A\" opacity=1.01","expected":{"items":[{"ignored":1,"line":1,"node":{"extra":"opacity=1.01","kind":"rect","name":"a","text":"A"},"written":"rect a \"A\" opacity=1.01"}]}}
+{"source":"rect a \"x\" extra=\"two words\"","expected":{"items":[{"ignored":1,"line":1,"node":{"extra":"extra=\"two words\"","kind":"rect","name":"a","text":"x"},"written":"rect a \"x\" extra=\"two words\""}]}}
+{"source":"a.top@0 -> b","expected":{"items":[{"error":true,"line":1}]}}
+{"source":"a.left@1 -> b","expected":{"items":[{"error":true,"line":1}]}}
+{"source":"a.top@0.001 -> b.bottom@0.999","expected":{"implied":["a","b"],"items":[{"edge":{"end":"arrow","from":{"along":0.001,"node":"a","side":"top"},"route":"elbow","start":"none","to":{"along":0.999,"node":"b","side":"bottom"}},"line":1,"written":"a.top@0.001 -> b.bottom@0.999"}]}}
+{"source":"a.top@0.0001 -> b.bottom@0.9999","expected":{"implied":["a","b"],"items":[{"edge":{"end":"arrow","from":{"node":"a","side":"top"},"route":"elbow","start":"none","to":{"along":1,"node":"b","side":"bottom"}},"line":1,"written":"a.top@0 -> b.bottom@1"}]},"board":{"items":[{"line":1,"edge":{"from":{"node":"a","side":"top","along":0.001},"start":"none","end":"arrow","to":{"node":"b","side":"bottom","along":0.999},"route":"elbow"},"written":"a.top@0.001 -> b.bottom@0.999"}],"implied":["a","b"]}}
+{"source":"a -->|\"hello world\"| b","expected":{"implied":["a","b"],"items":[{"edge":{"end":"arrow","from":{"node":"a"},"label":"hello world","route":"elbow","start":"none","to":{"node":"b"}},"line":1,"written":"a -> b \"hello world\""}]}}
+{"source":"a -> b \"\"","expected":{"implied":["a","b"],"items":[{"edge":{"end":"arrow","from":{"node":"a"},"route":"elbow","start":"none","to":{"node":"b"}},"line":1,"written":"a -> b"}]}}
+{"source":"a -> b: say \"hi there\" now->later","expected":{"implied":["a","b"],"items":[{"edge":{"end":"arrow","from":{"node":"a"},"label":"say hi there now->later","route":"elbow","start":"none","to":{"node":"b"}},"line":1,"written":"a -> b \"say hi there now->later\""}]}}
+{"source":"a -->|one| b: two","expected":{"implied":["a","b"],"items":[{"edge":{"end":"arrow","extra":"\"two\"","from":{"node":"a"},"label":"one","route":"elbow","start":"none","to":{"node":"b"}},"ignored":1,"line":1,"written":"a -> b \"one\" \"two\""}]}}
+{"source":"a -> b -> c unknown=1","expected":{"implied":["a","b","c"],"items":[{"edge":{"end":"arrow","extra":"unknown=1","from":{"node":"a"},"route":"elbow","start":"none","to":{"node":"b"}},"ignored":1,"line":1,"written":"a -> b unknown=1"},{"edge":{"end":"arrow","extra":"unknown=1","from":{"node":"b"},"route":"elbow","start":"none","to":{"node":"c"}},"line":1,"written":"b -> c unknown=1"}]}}
+{"source":"a->b->c: one two","expected":{"implied":["a","b","c"],"items":[{"edge":{"end":"arrow","from":{"node":"a"},"label":"one two","route":"elbow","start":"none","to":{"node":"b"}},"line":1,"written":"a -> b \"one two\""},{"edge":{"end":"arrow","from":{"node":"b"},"label":"one two","route":"elbow","start":"none","to":{"node":"c"}},"line":1,"written":"b -> c \"one two\""}]}}
+{"source":"a -.- b","expected":{"implied":["a","b"],"items":[{"edge":{"dash":"dashed","end":"none","from":{"node":"a"},"route":"elbow","start":"none","to":{"node":"b"}},"line":1,"written":"a -- b dashed"}]}}
+{"source":"a ->","expected":{"items":[{"error":true,"line":1}]}}
+{"source":"a->b.middle","expected":{"items":[{"error":true,"line":1}]}}
+{"source":"a -> b via=0,NaN","expected":{"implied":["a","b"],"items":[{"edge":{"end":"arrow","extra":"via=0,NaN","from":{"node":"a"},"route":"elbow","start":"none","to":{"node":"b"}},"ignored":1,"line":1,"written":"a -> b via=0,NaN"}]}}
+{"source":"group g:","expected":{"items":[{"group":{"members":[],"name":"g"},"line":1,"written":"group g:"}]}}
+{"source":"group g a\na -> g","expected":{"implied":["a"],"items":[{"error":true,"line":1},{"edge":{"end":"arrow","from":{"node":"a"},"route":"elbow","start":"none","to":{"node":"g"}},"line":2,"written":"a -> g"}]}}
+{"source":"grid g 0: a b","expected":{"items":[{"error":true,"line":1}]}}
+{"source":"grid g 2: a . b","expected":{"implied":["a","b"],"items":[{"arrange":{"columns":2,"members":["a",".","b"],"name":"g","way":"grid"},"line":1,"written":"grid g 2: a . b"}]}}
+{"source":"row r: r a","expected":{"implied":["a"],"items":[{"arrange":{"members":["r","a"],"name":"r","way":"row"},"line":1,"written":"row r: r a"}]}}
+{"source":"row a: b\ncolumn b: a","expected":{"items":[{"arrange":{"members":["b"],"name":"a","way":"row"},"line":1,"written":"row a: b"},{"arrange":{"members":["a"],"name":"b","way":"column"},"line":2,"written":"column b: a"}]}}
+{"source":"image a src=\"a b.jpg\" fit=cover","expected":{"items":[{"line":1,"node":{"fit":"cover","kind":"image","name":"a","src":"a b.jpg"},"written":"image a src=\"a b.jpg\" fit=cover"}]}}
+{"source":"image a src=\"\"","expected":{"items":[{"ignored":1,"line":1,"node":{"kind":"image","name":"a"},"written":"image a"}]}}
+{"source":"mindmap m 0,0 40x50 \"- one\"","expected":{"items":[{"line":1,"node":{"at":[0,0],"kind":"mindmap","name":"m","text":"- one"},"written":"mindmap m 0,0 \"- one\""}]}}
+{"source":"mindmap m \"- Root ^r\\n  - Child ^c\" layout=both split=0\nm/c -> b","expected":{"implied":["b"],"items":[{"line":1,"node":{"items":{"c":1,"r":0},"kind":"mindmap","layout":"both","name":"m","split":0,"text":"- Root ^r\n  - Child ^c"},"written":"mindmap m \"- Root ^r\\n  - Child ^c\" layout=both split=0"},{"edge":{"end":"arrow","from":{"node":"m","part":"c"},"route":"elbow","start":"none","to":{"node":"b"}},"line":2,"written":"m/c -> b"}]}}
+{"source":"ink a 0,0 2x2 d=M0,0 w=1000","expected":{"items":[{"line":1,"node":{"at":[0,0],"d":"M0,0","kind":"ink","name":"a","size":[2,2],"w":"1000"},"written":"ink a 0,0 2x2 w=1000 d=M0,0"}]}}
+{"source":"ink a 0,0 2x2 d=M0,0 w=1001","expected":{"items":[{"error":true,"line":1}]}}
+{"source":"ink a 0,0 2x2 d=M0,0l.4,-.2","expected":{"items":[{"line":1,"node":{"at":[0,0],"d":"M0,0l.4,-.2","kind":"ink","name":"a","size":[2,2]},"written":"ink a 0,0 2x2 d=M0,0l.4,-.2"}]}}
+{"source":"ink a 0,0 2x2 d=M0,0Z","expected":{"items":[{"error":true,"line":1}]}}
+{"source":"ink a 0,0 2x2 d=M0,0M1,1","expected":{"items":[{"error":true,"line":1}]}}
+{"source":"ink a 0,0 2x2 d=M10000001,0","expected":{"items":[{"error":true,"line":1}]}}
+{"source":"ink a 0,0 2x2 d=M0,0L1,2 w=1,2,3","expected":{"items":[{"error":true,"line":1}]}}

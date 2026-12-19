@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Board · 示例画廊</title>
+  <link rel="stylesheet" href="/gallery/style.css" />
+  <header>
+    <div>
+      <strong><i></i>Board</strong><span>handy.md</span>
+    </div>
+    <a href="/SPEC.md">格式规范 ↗</a>
+  </header>
+  <main>
+    <section>
+      <h1>示例画廊 <sup id="total"></sup></h1>
+      <input type="search" placeholder="搜索示例或文件名" aria-label="搜索示例" />
+    </section>
+    <nav></nav>
+    <div id="grid"></div>
+  </main>
+  <dialog>
+    <div class="top"><strong></strong><button id="close" aria-label="关闭">×</button></div>
+    <div class="split">
+      <div class="canvas">
+        <div class="tabs">
+          <button id="live">SVG 预览</button><button id="reference">handy.md 参考图</button>
+        </div>
+        <figure></figure>
+        <small></small>
+      </div>
+      <aside>
+        <div class="top"><code></code><button id="copy">复制源码</button></div>
+        <pre></pre>
+      </aside>
+    </div>
+  </dialog>
+  <script type="module" src="/gallery/gallery.mjs"></script>
+</html>

@@ -1,8 +1,54 @@
 # Test files
 
+Run `node tests/check.mjs` at the repository root with Node.js 22 or later. No packages or network access are required.
+
+- Check the kind, alias and light color tables against SPEC.md. Run `node tests/vocabulary.mjs` to refresh them after a specification change.
+- Compare the bundled reader with all the read answers, including canonical spelling, line numbers, ignored options and implied names. Re-read each canonical line and check unchanged input byte for byte. The reader retains the original lines for this purpose. It has no edit API.
+- Run [boundary and randomized checks](#boundary-and-native-checks) with a fixed seed.
+- Parse every example, check the two reference PNG signatures, and generate SVG. The gallery shows handy.md reference thumbnails. The SVG tab uses the same `render(source)` as the CLI, with no network fetches for embedded images.
+- Compare item order for every render board. Check geometry for the 18 basic boards using the [renderer checker](render/README.md), then confirm it rejects malformed, missing and deliberately incorrect reports. Two sequence boards, one mind map and one ink board only get the item order and SVG smoke checks.
+- The preview approximates text metrics, paths and routing. Unsupported shapes, ink, pictures and maps fall back to rectangles. Sequence messages become ordinary edges. Passing the tests does not establish pixel fidelity or full conformance.
+
+To check another reader, run `node tests/check.mjs my-reports`. Supply one `NAME.read.json` per `read/NAME.board` with the fields described below plus a top-level `source` string containing the unchanged board as written back by that reader. CRLF and LF compare equally and one final line ending is optional. Use the full answers including extensions. This mode only checks reader reports against the fixtures.
+
+
 Each `.board` file in [`read`](read) is a board. Each one covers a topic of the [specification](../SPEC.md). Its `.json` file is the answer a reader gives for it. The answers were made by handy.md's reader, and handy.md's own tests check it against them.
 
 A reader passes a file when it reads every line as the answer says, and writes the board back unchanged.
+
+## Boundary and native checks
+
+`node tests/random.mjs` runs without Go. The normal suite and CI include it. The default seed is 45133. Each stream generates 1,000 inputs: syntax shared with earlier readers, combinations of valid and invalid v1 constructs, and character insertions, replacements and deletions. Failures print the stream, index, seed and escaped input. Override the seed and the number **per stream** to replay or extend a run:
+
+```sh
+BOARD_SEED=104729 BOARD_CASES=2000 node tests/random.mjs
+```
+
+[boundary.jsonl](boundary.jsonl) has one input and its native reader report per line. These are data, independent of the JavaScript parser. The native reports were captured from f94c91af. The tests also check unchanged source, deterministic parsing, line numbers, finite geometry, positive box sizes and canonical spellings for generated grammar cases.
+
+For live comparisons, supply a local handymd-native clone and its Go toolchain. The path defaults to `../handymd-native`. With `--ref`, the runner creates and removes a temporary detached worktree from a locally available revision. Omit the flag to use the current checkout. A Go test overlay loads the adapter, without copying app code into this repository.
+
+```sh
+node tests/native.mjs ../handymd-native --ref=f94c91af --fixtures
+node tests/native.mjs ../handymd-native --legacy
+BOARD_DIFF=/tmp/board-diff.json node tests/native.mjs ../handymd-native --ref=origin/main
+```
+
+- **Fixed regression suite** (`--fixtures`): run native TestConformance and TestRenderAnswers against this repository, compare all example and fixture reader reports directly, then check the boundary snapshots for both readers. Set `BOARD_CAPTURE` to a new file path to capture native answers for review. It will not overwrite an existing file.
+- **Legacy** (`--legacy`): for checkouts predating the conformance exporter, compare canonical lines, error status and source retention on shared syntax only.
+- **Strict differential** (default): includes the two native tests, all fixed cases and all three generated streams. Every difference gives a nonzero exit, including known differences. `BOARD_DIFF` receives all mismatches with both reports. Native source comparisons normalize CRLF and omit one final LF, following the native Format contract. The bridge omits layout-generated sequence lifelines, which are edges without a source line. Implicit nodes and user messages are compared.
+
+### Known differences at f94c91af
+
+Three vectors have an explicit `board` result in addition to the native `expected` result. Both are checked in fixture mode. Indices start at zero.
+
+| Case | Native behavior | JavaScript behavior |
+|---|---|---|
+| 11, tiny dimensions | The exported size rounds to zero, although the writer emits 0.01 | Both use 0.01 |
+| 22, tiny width and opacity | Fields round away and the written width becomes 0 | Positive options keep a minimum of 0.01 |
+| 29, anchors near the ends | Writer emits @0 and @1, invalid under §8.1 | Uses @0.001 and @0.999 so the line can be read again |
+
+A mutation can also expose different quoting of unknown options. The JavaScript reader retains the original escape spelling (§14). The native exporter may re-quote the decoded value. The strict comparison reports this difference.
 
 ## The answer
 
@@ -47,7 +93,7 @@ A **node** has:
 - `at`: its position, for a mind map its root's. Absent when the line has none.
 - `size`. Absent when the line has none.
 - `text`: what the node shows. For a node with no position and no text, that is its name. Absent when it shows nothing.
-- Its options, when they are set: `fill`, `stroke`, `color`, `fontSize`, `align`, `valign`, `dash`, `width`, `bold`, `italic`, `underline`, `strike`, `flip`, `locked`.
+- Its options, when they are set: `fill`, `stroke`, `color`, `opacity`, `fontSize`, `align`, `valign`, `dash`, `width`, `bold`, `italic`, `underline`, `strike`, `flip`, `locked`.
 - For `mindmap` only: `items`, the names its items have (section 15.1) and the number of the node each is on. Only for a reader that reads mind maps.
 - For `mindmap` also: `layout`, when it is not `right`, and `split`.
 - For `image` only: `src`, and `fit`, when it is not `contain`.

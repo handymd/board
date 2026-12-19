@@ -32,7 +32,19 @@ fix -> ship color=yellow
 
 画板（board）是 Markdown 文件里的一个代码块，一行写一样东西：形状、便签、图片、手写笔迹、思维导图，以及它们之间的连线。不认识这种格式的应用，显示的也是读得懂的文字。
 
-> **状态：第 1 版草案。** Markdown 笔记应用 [handy.md](https://handy.md) 能读、写和画这种格式。目前还没有别的实现；第 1 版正式发布前，细节仍可能改动。
+> **状态：第 1 版草案。** Markdown 笔记应用 [handy.md](https://handy.md) 能读、写和画这种格式。仓库提供实验性的 JavaScript 读取器和基础 SVG 预览。第 1 版正式发布前，细节仍可能改动。
+
+### 在本地试用
+
+使用 Node.js 22 或更高版本，无需安装依赖。下面三条命令分别运行测试、生成 SVG 和启动示例画廊。
+
+```sh
+node tests/check.mjs
+node src/cli.mjs examples/feedback.board > feedback.svg
+node gallery/serve.mjs
+```
+
+启动后打开[只读示例画廊](http://127.0.0.1:4173/)，可查看源码、对照 SVG 预览和 handy.md 参考图。命令行也支持从标准输入读取 Board 文本。时序图、手绘、图片、思维导图和扩展形状仅提供简化预览，详见[测试范围](tests/README.md)。
 
 **使用**：[三步画好一块板](#三步画好一块板) · [能画什么](#能画什么) · [语法速览](#语法速览) · [什么时候用，什么时候不用](#什么时候用什么时候不用)<br>
 **实现**：[规范（英文）](SPEC.md) · [怎样实现](#怎样实现) · [测试](tests) · [格式怎样改动](#格式怎样改动)
@@ -250,7 +262,7 @@ note boots 490,-90 150x110 "Bring dry socks!"
 |---|---|---|
 | 笔记应用 [handy.md](https://handy.md) | 完整，并且能编辑 | 不开源 |
 
-做了新的实现，请[告诉我们](../../issues/new?template=implementation.yml)，我们会列在这里。这个仓库还计划提供 TypeScript 写的解析器和渲染器，供网页和插件使用。
+做了新的实现，请[告诉我们](../../issues/new?template=implementation.yml)，我们会列在这里。
 
 ## 格式怎样改动
 
