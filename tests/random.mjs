@@ -43,9 +43,9 @@ function check(source, group) {
   }
 }
 
-for (const { source, expected, board } of vectors) {
+for (const { source, expected } of vectors) {
   const { write, ...result } = read(source);
-  assert.deepEqual(result, board ?? expected, JSON.stringify(source));
+  assert.deepEqual(result, expected, JSON.stringify(source));
 }
 const one = (s) => read(s).items[0];
 assert.equal(read('rect a "open\nrect a "ok"').items[1].node.text, "ok");
