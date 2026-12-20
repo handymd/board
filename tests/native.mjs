@@ -131,7 +131,7 @@ func differentialReport(b *Board) json.RawMessage {
     if (fixtures && names[i].startsWith("boundary/")) {
       const vector = vectors[i];
       if (
-        isDeepStrictEqual(js, vector.board ?? vector.expected) &&
+        isDeepStrictEqual(js, vector.expected) &&
         isDeepStrictEqual(go.report, vector.expected) &&
         write() === src &&
         go.source === original
@@ -149,13 +149,7 @@ func differentialReport(b *Board) json.RawMessage {
       });
     }
   }
-  if (fixtures)
-    console.log(
-      vectors.length,
-      "boundary snapshots verified, including",
-      vectors.filter((v) => v.board).length,
-      "documented numeric differences",
-    );
+  if (fixtures) console.log(vectors.length, "boundary snapshots verified");
   console.log(
     legacy ? "Legacy syntax" : "Native v1",
     "seed",

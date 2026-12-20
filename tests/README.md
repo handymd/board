@@ -24,12 +24,12 @@ A reader passes a file when it reads every line as the answer says, and writes t
 BOARD_SEED=104729 BOARD_CASES=2000 node tests/random.mjs
 ```
 
-[boundary.jsonl](boundary.jsonl) has one input and its native reader report per line. These are data, independent of the JavaScript parser. The native reports were captured from f94c91af. The tests also check unchanged source, deterministic parsing, line numbers, finite geometry, positive box sizes and canonical spellings for generated grammar cases.
+[boundary.jsonl](boundary.jsonl) has one input and its native reader report per line. These are data, independent of the JavaScript parser. The native reports were captured from 8f109300, and the JavaScript reader gives the same ones. The tests also check unchanged source, deterministic parsing, line numbers, finite geometry, positive box sizes and canonical spellings for generated grammar cases.
 
 For live comparisons, supply a local handymd-native clone and its Go toolchain. The path defaults to `../handymd-native`. With `--ref`, the runner creates and removes a temporary detached worktree from a locally available revision. Omit the flag to use the current checkout. A Go test overlay loads the adapter, without copying app code into this repository.
 
 ```sh
-node tests/native.mjs ../handymd-native --ref=f94c91af --fixtures
+node tests/native.mjs ../handymd-native --ref=8f109300 --fixtures
 node tests/native.mjs ../handymd-native --legacy
 BOARD_DIFF=/tmp/board-diff.json node tests/native.mjs ../handymd-native --ref=origin/main
 ```
@@ -38,17 +38,16 @@ BOARD_DIFF=/tmp/board-diff.json node tests/native.mjs ../handymd-native --ref=or
 - **Legacy** (`--legacy`): for checkouts predating the conformance exporter, compare canonical lines, error status and source retention on shared syntax only.
 - **Strict differential** (default): includes the two native tests, all fixed cases and all three generated streams. Every difference gives a nonzero exit, including known differences. `BOARD_DIFF` receives all mismatches with both reports. Native source comparisons normalize CRLF and omit one final LF, following the native Format contract. The bridge omits layout-generated sequence lifelines, which are edges without a source line. Implicit nodes and user messages are compared.
 
-### Known differences at f94c91af
+### Known differences at 8f109300
 
-Three vectors have an explicit `board` result in addition to the native `expected` result. Both are checked in fixture mode. Indices start at zero.
+None in the fixed cases, nor with the seeds 45133 and 104729. Other seeds can reach a few, each from a damaged mind map or drawing. Those found:
 
-| Case | Native behavior | JavaScript behavior |
-|---|---|---|
-| 11, tiny dimensions | The exported size rounds to zero, although the writer emits 0.01 | Both use 0.01 |
-| 22, tiny width and opacity | Fields round away and the written width becomes 0 | Positive options keep a minimum of 0.01 |
-| 29, anchors near the ends | Writer emits @0 and @1, invalid under §8.1 | Uses @0.001 and @0.999 so the line can be read again |
-
-A mutation can also expose different quoting of unknown options. The JavaScript reader retains the original escape spelling (§14). The native exporter may re-quote the decoded value. The strict comparison reports this difference.
+| Input | Native behavior | JavaScript behavior | Seed, case |
+|---|---|---|---|
+| `mindmap m` with no text | No text, and none written | Its name is its text, as for other nodes | 7, mutations/106 |
+| A mind map item broken onto a line that is not a list item | Names no items | Keeps the name of the first | 7, mutations/929 |
+| `mindmap m 0,0 40x.0` | Reads the mind map and ignores the parts after its position | The line is an error | 99991, mutations/340 |
+| `ink` with `w=10_00` | Keeps the widths as written | The line is an error | 99991, mutations/434 |
 
 ## The answer
 

@@ -19,8 +19,7 @@ function picker(s) {
   };
 }
 
-// Captured from native f94c91af. Three explicitly documented cases have
-// separate Board expectations to keep canonical numeric values valid.
+// Captured from native 8f109300. Both readers give these answers.
 export const vectors = readFileSync(new URL("./boundary.jsonl", import.meta.url), "utf8")
   .trimEnd()
   .split("\n")
