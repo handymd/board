@@ -24,7 +24,7 @@ const git = (...argv) => execFileSync("git", ["-C", checkout, ...argv], { encodi
 const legacy = process.argv.includes("--legacy");
 const get = (p) => readFileSync(p, "utf8");
 if (legacy && fixtures) throw Error("Choose either --legacy or --fixtures");
-if (!existsSync(join(checkout, "board/format.go"))) throw Error("Expected a handymd-native checkout");
+if (!existsSync(join(checkout, "board/format.go"))) throw Error("Expected a checkout of handy.md's source, which only its maintainers have");
 const scratch = realpathSync(mkdtempSync(join(tmpdir(), "board-native-")));
 const native = ref ? join(scratch, "checkout") : checkout;
 let attached = false;

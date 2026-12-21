@@ -26,7 +26,7 @@ BOARD_SEED=104729 BOARD_CASES=2000 node tests/random.mjs
 
 [boundary.jsonl](boundary.jsonl) has one input and its native reader report per line. These are data, independent of the JavaScript parser. The native reports were captured from 8f109300, and the JavaScript reader gives the same ones. The tests also check unchanged source, deterministic parsing, line numbers, finite geometry, positive box sizes and canonical spellings for generated grammar cases.
 
-For live comparisons, supply a local handymd-native clone and its Go toolchain. The path defaults to `../handymd-native`. With `--ref`, the runner creates and removes a temporary detached worktree from a locally available revision. Omit the flag to use the current checkout. A Go test overlay loads the adapter, without copying app code into this repository.
+For live comparisons, `tests/native.mjs` runs the same inputs through handy.md's own reader and compares the answers. handy.md's source is closed, so only its maintainers can run these; everyone else has the snapshots in `boundary.jsonl` and the expected answers in `read/` and `render/`, which the normal suite checks. The runner needs a local clone of handy.md's source and its Go toolchain. The path defaults to `../handymd-native`. With `--ref`, the runner creates and removes a temporary detached worktree from a locally available revision. Omit the flag to use the current checkout. A Go test overlay loads the adapter, without copying app code into this repository.
 
 ```sh
 node tests/native.mjs ../handymd-native --ref=8f109300 --fixtures
