@@ -52,14 +52,57 @@ assert.doesNotMatch(svg, /<script>/);
 for (const token of [
   "&lt;script&gt;&amp;",
   "#eaeff6",
-  'stroke-width="3"',
-  'opacity="0.4"',
-  'stroke-dasharray="8 5"',
+  // Twice the width, as the outside half is clipped away.
+  'stroke-width="6"',
+  'fill-opacity="0.4"',
+  'stroke-dasharray="4 4"',
 ])
   assert.ok(svg.includes(token), token);
 assert.ok(!render("image photo src=https://example.com/test.png").svg.includes("https://"));
 assert.equal(render('rect a\nrect a "duplicate"\na -> b').drawn.length, 3);
 assert.equal(render("row a: b\nrow b: a").drawn.length, 0);
+
+// A label comes after every line, so none strikes it through.
+{
+  const { svg } = render("a -> b: go\nb -> a: back\na -> c");
+  assert.ok(svg.lastIndexOf("<path") < svg.indexOf(">go<"));
+  assert.ok(svg.lastIndexOf("<path") < svg.indexOf(">back<"));
+}
+// A line back doesn't lie on the line there.
+{
+  const [there, back] = render("rect a\nrect b\na -> b\nb -> a").drawn.filter((d) => d.from);
+  const middle = ({ points }) => points.slice(1).map(([x, y], i) => [(x + points[i][0]) / 2, (y + points[i][1]) / 2]);
+  for (const [x, y] of middle(there))
+    for (const [u, v] of middle(back)) assert.ok(Math.hypot(x - u, y - v) > 8, "lines apart");
+}
+// The boards of one page don't share names, and the same board always gives
+// the same picture.
+{
+  const ids = (s) => [...render(s).svg.matchAll(/clipPath id="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(!ids("rect a").includes(ids("rect b")[0]));
+  assert.equal(render("rect a").svg, render("rect a").svg);
+}
+// Names that are also JavaScript's own are plain names.
+for (const name of ["constructor", "__proto__", "toString"])
+  assert.equal(render(`rect ${name} fill=${name}\n${name} -> b`).drawn.length, 3, name);
+// Pictures: only what is one is embedded, and one that isn't says so.
+{
+  const png = "data:image/png;base64," + readFileSync("examples/cells-light.png").toString("base64");
+  const [width, height] = [16, 20].map((i) => readFileSync("examples/cells-light.png").readUInt32BE(i));
+  const { drawn, svg, warnings } = render(`image a src="${png}"`);
+  assert.ok(svg.includes("<image") && !warnings.length);
+  assert.ok(Math.abs(drawn[0].box[2] / drawn[0].box[3] - width / height) < 0.02);
+  for (const src of ["data:text/html,<b>", "data:image/png;base64,AAAA", "https://example.com/a.png", "a.png"]) {
+    const bad = render(`image a src="${src}"`);
+    assert.ok(!bad.svg.includes("<image") && bad.warnings.length === 1, src);
+  }
+}
+// A mind map's marks are read, not shown.
+{
+  const { svg, drawn } = render('mindmap m "- **Trip** ^t\\n  - [x] `pack` \\*\\n    - ~~fly~~"');
+  assert.equal(drawn[0].parts.length, 3);
+  assert.doesNotMatch(svg, /\*\*|~~|\[x\]|\^t|`/);
+}
 
 // Check that bad reports actually fail, including when other boards pass.
 export function corruptReports(folder) {
@@ -88,10 +131,10 @@ export function corruptReports(folder) {
   writeFileSync(path("cycles"), "{");
   const run = spawnSync(
     process.execPath,
-    ["tests/render/check.mjs", folder, "--without=sequence,mindmap,ink"],
+    ["tests/render/check.mjs", folder],
     { encoding: "utf8" },
   );
   assert.equal(run.status, 1);
-  assert.match(run.stdout, /8 passed, 10 failed, 4 left out/);
+  assert.match(run.stdout, /12 passed, 10 failed/);
   console.log("Rejected all 10 damaged or missing render reports");
 }

@@ -8,12 +8,13 @@ const types = {
   ".board": "text/plain",
   ".md": "text/plain",
   ".png": "image/png",
+  ".svg": "image/svg+xml",
 };
 const port = Number(process.env.PORT ?? 4173);
 createServer(async (req, res) => {
   const path = req.url === "/" ? "/gallery/index.html" : req.url;
   if (
-    /^\/(?:gallery\/(?:index\.html|gallery\.mjs|style\.css)|src\/[\w-]+\.mjs|examples\/(?:catalog\.mjs|[\w-]+\.(?:board|png))|SPEC\.md)$/.test(
+    /^\/(?:gallery\/(?:index\.html|gallery\.mjs|style\.css)|src\/[\w-]+\.mjs|examples\/(?:catalog\.mjs|[\w-]+\.(?:board|png)|pictures\/[\w-]+\.svg)|SPEC\.md)$/.test(
       path,
     )
   ) {
@@ -21,7 +22,7 @@ createServer(async (req, res) => {
       const bytes = await readFile(new URL(".." + path, import.meta.url));
       res.writeHead(200, {
         "Content-Type": types[extname(path)] + "; charset=utf-8",
-        "Content-Security-Policy": "default-src 'self'; object-src 'none'; base-uri 'none'",
+        "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'",
       });
       res.end(bytes);
       return;

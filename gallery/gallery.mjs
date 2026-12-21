@@ -1,5 +1,7 @@
 import { families } from "../examples/catalog.mjs";
+import { read } from "../src/read.mjs";
 import { render } from "../src/render.mjs";
+import { readPicture } from "../src/pictures.mjs";
 const $ = (s) => document.querySelector(s);
 const scenes = families.flatMap(([category, , , , items]) =>
   items.map(([en, zh, id, , , alt]) => ({ category, en, zh, id, alt })),
@@ -51,8 +53,14 @@ async function openScene() {
   const res = await fetch(path + ".board");
   if (!res.ok) throw Error("无法加载示例");
   const source = await res.text();
+  const pictures = new Map();
+  for (const src of new Set(read(source).items.map((i) => i.node?.src))) {
+    if (!/^pictures\/[\w-]+\.\w+$/.test(src ?? "")) continue;
+    const file = await fetch("/examples/" + src);
+    if (file.ok) pictures.set(src, readPicture(new Uint8Array(await file.arrayBuffer())));
+  }
   if (ticket !== request) return;
-  const { svg, warnings } = render(source);
+  const { svg, warnings } = render(source, { picture: (src) => pictures.get(src), background: true });
   $("dialog strong").textContent = s.zh;
   $("code").textContent = s.id + ".board";
   $("pre").textContent = source;
@@ -70,7 +78,7 @@ async function openScene() {
     $("#reference").setAttribute("aria-pressed", !live);
     $("small").textContent = live
       ? warnings.length
-        ? "此示例含扩展语法，简版预览仅展示基础几何图形。"
+        ? "有内容没能画出：" + warnings.join("；")
         : "由 .board 源码实时生成"
       : "handy.md 渲染的参考图片";
     if (live) $("figure").innerHTML = svg;

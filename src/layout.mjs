@@ -1,231 +1,136 @@
+// A board laid out: where each node is, how large, and which way each line
+// goes. boardOf gives what render.mjs draws, and layout the report of it that
+// tests/render reads.
 import { read, endText } from "./read.mjs";
-import { kinds } from "./vocabulary.mjs";
-const core = new Set(kinds.slice(0, 16));
-const center = ([x, y, w, h]) => [x + w / 2, y + h / 2];
-function makeNode(n, circle = false) {
-  const shape = core.has(n.kind) ? n.kind : "rect";
-  const font = n.fontSize ?? 15;
-  const scale = shape === "diamond" ? 2 : 1;
-  const limit = Math.max(1, Math.floor(((n.size?.[0] ?? 260) / scale - 20) / (font * 0.6)));
-  const lines = (n.text ?? "").split(/[\n\r]/).flatMap((line) => {
-    const chunks = [];
-    let part = "",
-      width = 0;
-    for (const c of line) {
-      const units = c.codePointAt(0) > 255 ? 2 : 1;
-      if (width + units > limit && part) {
-        const space = part.lastIndexOf(" ");
-        chunks.push(space > 0 ? part.slice(0, space) : part);
-        part = space > 0 ? part.slice(space + 1) : "";
-        width = part.replace(/[^\x00-\xff]/gu, "xx").length;
-      }
-      part += c;
-      width += units;
+import { rect, segments, samples } from "./geometry.mjs";
+import { isDrawn, shapeOf } from "./shapes.mjs";
+import { useMeasure, nodeText, labelText } from "./text.mjs";
+import { fit } from "./fit.mjs";
+import { layoutMap } from "./mindmap.mjs";
+import { layer } from "./flow.mjs";
+import { sequence } from "./sequence.mjs";
+import { arrange } from "./arrange.mjs";
+import { edgeShape } from "./route.mjs";
+import { readData } from "./pictures.mjs";
+
+const PICTURE = 480; // how long a picture is, at the most, that has no size
+const point = (p) => p && { x: p[0], y: p[1] };
+const end = (e) => (e.at ? { at: point(e.at) } : { ...e });
+
+function pictureOf(src, find) {
+  if (!src) return null;
+  if (/^data:/i.test(src)) return readData(src);
+  const p = find?.(src);
+  return p?.href && p.width > 0 && p.height > 0 ? p : null;
+}
+function makeNode(n, line, round, options) {
+  const unknown = !isDrawn(n.kind) && n.kind !== "ink" && n.kind !== "mindmap";
+  const node = {
+    ...n,
+    id: n.name, kind: unknown ? "rect" : n.kind, unknown, line, round, w_: n.w,
+    autoPlace: !n.at, autoSize: !n.size, x: n.at?.[0] ?? 0, y: n.at?.[1] ?? 0, w: n.size?.[0] ?? 0, h: n.size?.[1] ?? 0,
+  };
+  if (n.kind === "mindmap") {
+    // A map is placed by its root, and its box is where it lays out.
+    node.map = layoutMap(n.text ?? "", n.layout, n.split);
+    const { x, y, w, h } = node.map.box;
+    Object.assign(node, { x: node.x + x, y: node.y + y, w, h });
+  } else if (n.kind === "image") {
+    node.picture = pictureOf(n.src, options.picture);
+    if (node.autoSize) {
+      const { width: w, height: h } = node.picture ?? { width: 320, height: 200 };
+      const k = Math.min(1, PICTURE / Math.max(w, h));
+      [node.w, node.h] = [w, h].map((v) => Math.max(Math.round(v * k), 8));
     }
-    return [...chunks, part];
-  });
-  const len = Math.max(...lines.map((s) => s.replace(/[^\x00-\xff]/gu, "xx").length));
-  const w = Math.max(104, len * font * 0.61 + 38) * scale;
-  const h = Math.max(52, lines.length * font * 1.3 + 26) * scale;
-  const size = n.size ?? (circle ? [Math.max(w, h), Math.max(w, h)] : [w, h]);
-  return { ...n, node: n.name, shape, lines, font, box: [...(n.at ?? [0, 0]), ...size] };
+  } else if (node.autoSize) fit(node);
+  return node;
 }
-function place(nodes, edges, groups, direction) {
-  const fixed = [...nodes.values()].filter((n) => n.at);
-  const taken = new Set(),
-    children = new Set();
-  for (const g of groups.values()) for (const id of g.members) children.add(id);
-  const roots = [...groups.keys()].filter((id) => !children.has(id));
-  function block(id) {
-    if (taken.has(id) || id === ".") return null;
-    taken.add(id);
-    const n = nodes.get(id);
-    if (n)
-      return n.at
-        ? null
-        : {
-            w: n.box[2],
-            h: n.box[3],
-            put(x, y) {
-              n.box[0] = x;
-              n.box[1] = y;
-            },
-          };
-    const g = groups.get(id);
-    if (!g) return null;
-    const cells = g.members.map(block),
-      cols = g.columns ?? (g.way === "row" ? cells.length : 1),
-      gap = g.gap ?? 44;
-    const widths = [],
-      heights = [];
-    cells.forEach((b, i) => {
-      const col = i % cols,
-        row = Math.floor(i / cols);
-      widths[col] = Math.max(widths[col] ?? 0, b?.w ?? 0);
-      heights[row] = Math.max(heights[row] ?? 0, b?.h ?? 0);
-    });
-    const total = (a) => a.reduce((s, v) => s + v + gap, 0);
-    return {
-      w: total(widths) - gap,
-      h: total(heights) - gap,
-      put(x, y) {
-        cells.forEach((b, i) => {
-          if (!b) return;
-          const col = i % cols,
-            row = Math.floor(i / cols);
-          b.put(
-            x +
-              total(widths.slice(0, col)) +
-              (widths[col] - b.w) * (g.align === "left" ? 0 : g.align === "right" ? 1 : 0.5),
-            y +
-              total(heights.slice(0, row)) +
-              (heights[row] - b.h) * (g.valign === "top" ? 0 : g.valign === "bottom" ? 1 : 0.5),
-          );
-        });
-      },
-    };
-  }
-  let offset = Math.max(0, ...fixed.map((n) => n.box[0] + n.box[2] + 72));
-  for (const id of roots) {
-    const b = block(id);
-    b.put(offset, 0);
-    offset += b.w + 72;
-  }
-  const pending = new Set([...nodes.keys()].filter((id) => !nodes.get(id).at && !taken.has(id)));
-  const parents = new Map([...pending].map((id) => [id, new Set()]));
-  for (const { from, to } of edges)
-    if (from.node !== to.node && pending.has(from.node)) parents.get(to.node)?.add(from.node);
-  const layers = [];
-  while (pending.size) {
-    const ids = [...pending].filter((id) => ![...parents.get(id)].some((p) => pending.has(p)));
-    if (!ids.length) ids.push(pending.values().next().value);
-    for (const id of ids) pending.delete(id);
-    layers.push(ids.map((id) => nodes.get(id)));
-  }
-  if (["left", "up"].includes(direction)) layers.reverse();
-  const axis = ["left", "right"].includes(direction) ? 0 : 1,
-    across = 1 - axis;
-  const span = (layer) => layer.reduce((s, n) => s + n.box[across + 2] + 48, -48);
-  const max = Math.max(0, ...layers.map(span));
-  let depth = axis === 0 ? offset : 0;
-  for (const layer of layers) {
-    let pos = (max - span(layer)) / 2 + (axis === 1 ? offset : 0);
-    const height = Math.max(...layer.map((n) => n.box[axis + 2]));
-    for (const { box } of layer) {
-      box[axis] = depth + (height - box[axis + 2]) / 2;
-      box[across] = pos;
-      pos += box[across + 2] + 48;
-    }
-    depth += height + 80;
-  }
-}
-function anchor(e, box, target = [0, 0]) {
-  if (e.at) return e.at;
-  const [x, y, w, h] = box,
-    [cx, cy] = center(box);
-  const dx = target[0] - cx,
-    dy = target[1] - cy;
-  const side =
-    e.side ?? (Math.abs(dx / w) > Math.abs(dy / h) ? (dx > 0 ? "right" : "left") : dy > 0 ? "bottom" : "top");
-  const f = e.along ?? 0.5;
-  return { left: [x, y + h * f], right: [x + w, y + h * f], top: [x + w * f, y], bottom: [x + w * f, y + h] }[
-    side
-  ];
-}
-// Try the two middle channels, then lanes outside either end.
-function route(e, a, b, nodes) {
-  const [x, y, w, h] = a,
-    [u, v, r, s] = b;
-  const horizontal = [(x + w + u) / 2, (u + r + x) / 2, Math.min(x, u) - 28, Math.max(x + w, u + r) + 28];
-  const vertical = [(y + h + v) / 2, (v + s + y) / 2, Math.min(y, v) - 28, Math.max(y + h, v + s) + 28];
-  const candidates = [];
-  for (const k of horizontal) {
-    const p = anchor({ ...e.from, side: k < x ? "left" : "right" }, a),
-      q = anchor({ ...e.to, side: k < u ? "left" : "right" }, b);
-    candidates.push([p, [k, p[1]], [k, q[1]], q]);
-  }
-  for (const k of vertical) {
-    const p = anchor({ ...e.from, side: k < y ? "top" : "bottom" }, a),
-      q = anchor({ ...e.to, side: k < v ? "top" : "bottom" }, b);
-    candidates.push([p, [p[0], k], [q[0], k], q]);
-  }
-  function score(points) {
-    // Avoid tiny stubs at a node and leave a lane for a return arrow.
-    let cost = 0;
-    if (v > y + h && points[0][1] !== y + h) cost += 80;
-    if (v + s < y && points[0][1] === y) cost += 90;
-    for (let i = 1; i < points.length; i++) {
-      const [x, y] = points[i - 1],
-        [u, v] = points[i];
-      const length = Math.hypot(u - x, v - y);
-      cost += length;
-      if (i !== 2 && length < 12) cost += 100;
-      for (const {
-        box: [l, t, w, h],
-      } of nodes.values()) {
-        if (Math.min(x, u) < l + w && Math.max(x, u) > l && Math.min(y, v) < t + h && Math.max(y, v) > t)
-          cost += 1e5;
-      }
-    }
-    return cost;
-  }
-  return candidates.map((points) => ({ points, cost: score(points) })).sort((a, b) => a.cost - b.cost)[0]
-    .points;
-}
-function connect(e, nodes) {
-  const a = nodes.get(e.from.node)?.box,
-    b = nodes.get(e.to.node)?.box;
-  if ((!a && !e.from.at) || (!b && !e.to.at)) return;
-  if (a && b && a !== b && !e.via && !e.from.side && !e.to.side && ["elbow", "sharp"].includes(e.route))
-    return { ...e, from: endText(e.from), to: endText(e.to), points: route(e, a, b, nodes) };
-  const start = anchor(e.from, a, e.to.at ?? center(b)),
-    finish = anchor(e.to, b, e.from.at ?? center(a));
-  const points = [start];
-  if (a && a === b && !e.via) {
-    const [x, y, w] = a;
-    points.push([start[0], y - 28], [x + w + 28, y - 28], [x + w + 28, finish[1]]);
-  }
-  for (const p of [...(e.via ?? []), finish]) {
-    const [x, y] = points.at(-1),
-      [u, v] = p;
-    if (e.route === "curve") {
-      const len = Math.hypot(u - x, v - y) || 1;
-      for (let i = 1; i < 16; i++) {
-        const t = i / 16,
-          d = (100 * t * (1 - t)) / len;
-        points.push([x + (u - x) * t - (v - y) * d, y + (v - y) * t + (u - x) * d]);
-      }
-    } else if (e.route !== "straight" && x !== u && y !== v) {
-      if (Math.abs(u - x) > Math.abs(v - y)) points.push([(x + u) / 2, y], [(x + u) / 2, v]);
-      else points.push([x, (y + v) / 2], [u, (y + v) / 2]);
-    }
-    points.push(p);
-  }
-  return { ...e, from: endText(e.from), to: endText(e.to), points };
-}
-export function layout(source) {
+
+export function boardOf(source, options = {}) {
+  useMeasure(options.measure);
   const { items, implied = [] } = read(source);
-  const nodes = new Map(),
-    groups = new Map(),
-    edges = [];
-  const warnings = [];
+  const board = { nodes: [], edges: [], arranges: [], flow: items.find((i) => i.layout)?.layout, order: [] },
+    warnings = [];
   for (const i of items) {
-    if (i.error || i.ignored)
-      warnings.push("Line " + i.line + (i.error ? ": invalid line" : ": ignored option or kind"));
+    const warn = (what) => warnings.push("Line " + i.line + ": " + what);
+    if (i.error) warn("invalid line");
+    else if (i.ignored) warn("ignored option or kind");
     if (i.node) {
-      const n = makeNode(i.node, i.written.startsWith("circle "));
-      if (n.shape !== n.kind) warnings.push("Line " + i.line + ": " + n.kind + " shown as rectangle");
-      nodes.set(n.name, n);
+      const n = makeNode(i.node, i.line, i.written.startsWith("circle "), options);
+      if (n.unknown) warn(i.node.kind + " shown as rectangle");
+      if (n.src && !n.picture) warn("picture not shown: " + n.src.slice(0, 80));
+      board.nodes.push(n);
+      board.order.push(n);
     }
-    if (i.arrange) groups.set(i.arrange.name, i.arrange);
-    if (i.edge) edges.push(i.edge);
+    if (i.arrange) board.arranges.push({ ...i.arrange, line: i.line });
+    if (i.edge) {
+      const e = { ...i.edge, from: end(i.edge.from), to: end(i.edge.to), via: (i.edge.via ?? []).map(point) };
+      board.edges.push(e);
+      board.order.push(e);
+    }
   }
-  const direction = items.find((i) => i.layout)?.layout;
-  if (direction === "sequence") warnings.push("Sequence shown as ordinary flow");
-  for (const name of implied) nodes.set(name, makeNode({ name, text: name, kind: "round-rect" }));
-  place(nodes, edges, groups, direction);
-  const drawn = items
-    .map((i) => (i.node ? nodes.get(i.node.name) : i.edge ? connect(i.edge, nodes) : null))
-    .filter(Boolean);
-  return { drawn: [...drawn, ...implied.map((id) => nodes.get(id))], warnings };
+  for (const name of implied) {
+    const n = makeNode({ name, text: name, kind: "round-rect" }, Infinity, false, options);
+    board.nodes.push(n);
+    board.order.push(n);
+  }
+  const byName = new Map(board.nodes.map((n) => [n.id, n]));
+  // An end on a mind map is on one of its items, the root when it names none
+  // there is.
+  const nodeOf = ({ node, part }) => {
+    const n = byName.get(node);
+    if (!n?.map) return n && { ...n, key: node };
+    const named = typeof part === "string" ? (Object.hasOwn(n.items ?? {}, part) ? n.items[part] : 0) : (part ?? 0);
+    const index = n.map.items[named] ? named : 0,
+      p = partBox(n, n.map.items[index]);
+    return { kind: "capsule", ...p, key: node + "/" + index };
+  };
+  for (const e of board.edges) for (const x of [e.from, e.to]) if (x.part !== undefined && !byName.get(x.node)?.map) delete x.part;
+  const free = board.nodes.filter((n) => n.autoPlace && n.kind !== "ink");
+  if (free.length) {
+    if (board.flow === "sequence") sequence(board, free);
+    else if (board.arranges.length) arrange(board, free, nodeOf);
+    else layer(board, free);
+  }
+  for (const n of board.nodes) {
+    if (n.kind === "ink" || n.map) continue;
+    n.outline = shapeOf(n.kind, n.w, n.h, n.flip);
+    if (n.kind !== "image") n.words = nodeText(n, n.outline.text);
+  }
+  for (const e of [...board.edges, ...(board.lifelines ?? [])]) {
+    e.shape = edgeShape(e, nodeOf);
+    if (e.shape && e.label) e.words = labelText(e.label, e.shape.label, e.hint?.wide);
+  }
+  board.order.push(...(board.lifelines ?? []));
+  board.order = board.order.filter((x) => x.id !== undefined || x.shape);
+  return { board, warnings };
+}
+export const partBox = (n, p) => rect(n.x - n.map.box.x + p.x, n.y - n.map.box.y + p.y, p.w, p.h);
+
+const list = (b) => [b.x, b.y, b.w, b.h];
+function reportOf(x) {
+  if (x.id !== undefined) {
+    const d = { node: x.id, line: x.line, shape: x.unknown ? "rect" : x.kind, box: list(x) };
+    if (x.text && x.kind !== "ink" && !x.map) d.text = x.text;
+    if (x.words) d.textBox = list(x.words.box);
+    if (x.map) d.parts = x.map.items.map((p) => list(partBox(x, p)));
+    if (x.highlight) d.highlight = true;
+    return { ...d, dash: x.dash ?? "solid" };
+  }
+  const points = x.route === "curve" ? segments(x.shape.path).flatMap(samples) : x.shape.points;
+  const { start, end, route, via } = x;
+  const name = (e) => endText({ ...e, at: e.at && [e.at.x, e.at.y] });
+  return {
+    ...(x.own && { own: true }),
+    from: name(x.from), to: name(x.to), points: points.map((p) => [p.x, p.y]), start, end, route,
+    ...(via.length && { via: via.map((p) => [p.x, p.y]) }),
+    dash: x.dash ?? "solid",
+    ...(x.label && { label: x.label, labelBox: list(x.words.box) }),
+  };
+}
+export const report = ({ order }) => order.map(reportOf);
+// layout is the report of a board. options are render's.
+export function layout(source, options) {
+  const { board, warnings } = boardOf(source, options);
+  return { drawn: report(board), warnings };
 }
