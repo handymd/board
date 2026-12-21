@@ -58,6 +58,7 @@ console.log("Reader:", cases.length - failures, "passed,", failures, "failed");
 if (failures) process.exitCode = 1;
 if (!input) {
   run("tests/random.mjs");
+  run("tests/playground.mjs");
   const examples = families.flatMap((f) => f[4].map((s) => s[2]));
   assert.deepEqual(
     [...examples].sort(),

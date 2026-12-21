@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
+  />
+  <title>Board · Playground</title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <strong><i></i>Board</strong>
+    <select id="examples" data-label="examples"></select>
+    <span class="gap"></span>
+    <button id="prompt" data-text="prompt"></button>
+    <button id="copy" data-text="copy"></button>
+    <button id="svg" data-text="svg"></button>
+    <button id="png" data-text="png"></button>
+    <button id="share" class="main" data-text="share"></button>
+    <button id="language"></button>
+  </header>
+  <main>
+    <section class="write">
+      <div class="editor">
+        <div id="numbers" aria-hidden="true"></div>
+        <textarea id="source" data-label="source" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+      </div>
+      <div id="problems" hidden>
+        <div class="bar"><b id="count"></b><button id="fix" data-text="fix"></button></div>
+        <ol></ol>
+      </div>
+    </section>
+    <section class="view">
+      <figure id="drawing"></figure>
+      <p id="empty" data-text="empty" hidden></p>
+      <div class="tools">
+        <button id="size"></button>
+        <button id="theme"></button>
+      </div>
+    </section>
+  </main>
+  <div id="said" role="status"></div>
+  <script type="module" src="playground.mjs"></script>
+</html>

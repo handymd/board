@@ -6,6 +6,7 @@ import { readFileSync, realpathSync } from "node:fs";
 import { dirname, resolve, sep } from "node:path";
 import { render } from "./render.mjs";
 import { readPicture } from "./pictures.mjs";
+import { problems } from "./problems.mjs";
 
 const args = process.argv.slice(2),
   file = args.find((a) => !a.startsWith("--")),
@@ -25,11 +26,14 @@ function picture(src) {
     return null;
   }
 }
-const { svg, warnings } = render(readFileSync(file ?? 0, "utf8"), {
+const source = readFileSync(file ?? 0, "utf8");
+const { svg, warnings } = render(source, {
   dark: args.includes("--dark"),
   page,
   background: args.includes("--background"),
   picture,
 });
-for (const warning of warnings) console.error(warning);
+// Each problem is a line of its own, file:line: what, which a program can read.
+for (const p of problems(source)) console.error(`${file ?? "board"}:${p.line}: ${p.error ? "error" : "warning"}: ${p.message}`);
+for (const w of warnings.filter((w) => w.includes("picture not shown"))) console.error(w);
 console.log(svg);

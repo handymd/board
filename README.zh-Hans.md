@@ -262,7 +262,9 @@ note boots 490,-90 150x110 "Bring dry socks!"
 node src/cli.mjs --background examples/feedback.board > feedback.svg
 ```
 
-`--dark` 按深色页面来画；`--page=#ffffff` 指定页面颜色，连线标签的底色也用它。在浏览器或程序里，调用 [`src/render.mjs`](src/render.mjs) 的 `render(source, options)`。
+`--dark` 按深色页面来画；`--page=#ffffff` 指定页面颜色，连线标签的底色也用它。读不懂的行会报告成 `文件:行号: error: 原因`。在浏览器或程序里，调用 [`src/render.mjs`](src/render.mjs) 的 `render(source, options)`。
+
+想在浏览器里试，运行 `node gallery/serve.mjs`，打开 <http://127.0.0.1:4173/playground/>：边写边画，每一行有什么问题都会说明，可以存成 SVG 或 PNG，也可以分享成一个装着整块画板的链接。
 
 ### 已有的实现
 

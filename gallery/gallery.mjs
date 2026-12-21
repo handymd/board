@@ -64,6 +64,7 @@ async function openScene() {
   $("dialog strong").textContent = s.zh;
   $("code").textContent = s.id + ".board";
   $("pre").textContent = source;
+  $("#try").href = "/playground/#x=" + s.id;
   $("#copy").textContent = "复制源码";
   $("#copy").onclick = async () => {
     try {
