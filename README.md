@@ -262,7 +262,9 @@ To draw a board as an SVG with the renderer here, with Node.js 22 or later:
 node src/cli.mjs --background examples/feedback.board > feedback.svg
 ```
 
-`--dark` draws it for a dark page, and `--page=#ffffff` sets the page's color, which also lies behind the labels of lines. In a browser or a program, call `render(source, options)` from [`src/render.mjs`](src/render.mjs).
+`--dark` draws it for a dark page, and `--page=#ffffff` sets the page's color, which also lies behind the labels of lines. A line that can't be read is reported as `file:line: error: why`. In a browser or a program, call `render(source, options)` from [`src/render.mjs`](src/render.mjs).
+
+To try boards in a browser, run `node gallery/serve.mjs` and open <http://127.0.0.1:4173/playground/>: a board is drawn as you type, with what is wrong with each line, and is saved as an SVG or a PNG or shared as a link that holds the whole board.
 
 ### Implementations
 
