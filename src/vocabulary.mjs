@@ -125,136 +125,384 @@ export const aliases = {
   "component-assembly": "assembly"
 };
 export const colors = {
-  "card": [
-    "#ffffff",
-    "#1c1917",
-    "#373432",
-    "#898683"
-  ],
-  "gray-soft": [
-    "#efede8",
-    "#1c1917",
-    "#b6b4b0",
-    "#898683"
-  ],
-  "gray-mid": [
-    "#bbb9b5",
-    "#1c1917",
-    null,
-    "#898683"
-  ],
-  "gray": [
-    "#767470",
-    "#ffffff",
-    null,
-    "#767470"
-  ],
-  "text": [
-    "#1c1917",
-    "#fffdf8",
-    null,
-    "#1c1917"
-  ],
-  "purple-soft": [
-    "#f2edf7",
-    "#1c1917",
-    "#7a5af0",
-    "#7a5af0"
-  ],
-  "blue-soft": [
-    "#eaeff6",
-    "#1c1917",
-    "#2b6fe0",
-    "#2b6fe0"
-  ],
-  "indigo-soft": [
-    "#ededf5",
-    "#1c1917",
-    "#4f5bd5",
-    "#4f5bd5"
-  ],
-  "green-soft": [
-    "#eaf3e9",
-    "#1c1917",
-    "#2b9a66",
-    "#2b9a66"
-  ],
-  "yellow-soft": [
-    "#fff4da",
-    "#8f5a00",
-    "#af882f",
-    "#af882f"
-  ],
-  "orange-soft": [
-    "#fdeee2",
-    "#1c1917",
-    "#de651f",
-    "#ea6a1f"
-  ],
-  "red-soft": [
-    "#fcebe7",
-    "#1c1917",
-    "#e0464e",
-    "#e0464e"
-  ],
-  "purple": [
-    "#7a5af0",
-    "#ffffff",
-    null,
-    "#7a5af0"
-  ],
-  "blue": [
-    "#2b6fe0",
-    "#ffffff",
-    null,
-    "#2b6fe0"
-  ],
-  "indigo": [
-    "#4f5bd5",
-    "#ffffff",
-    null,
-    "#4f5bd5"
-  ],
-  "green": [
-    "#288459",
-    "#ffffff",
-    null,
-    "#2b9a66"
-  ],
+  "card": {
+    "fill": [
+      "#ffffff",
+      "#14120f"
+    ],
+    "ink": [
+      "#1c1917",
+      "#efebe3"
+    ],
+    "outline": [
+      "#373432",
+      "#d2cfc8"
+    ],
+    "line": [
+      "#898683",
+      "#7c7a76"
+    ]
+  },
+  "gray-soft": {
+    "fill": [
+      "#efede8",
+      "#111010"
+    ],
+    "ink": [
+      "#1c1917",
+      "#efebe3"
+    ],
+    "outline": [
+      "#b6b4b0",
+      "#4c4b49"
+    ],
+    "line": [
+      "#898683",
+      "#7c7a76"
+    ]
+  },
+  "gray-mid": {
+    "fill": [
+      "#bbb9b5",
+      "#484744"
+    ],
+    "ink": [
+      "#1c1917",
+      "#ffffff"
+    ],
+    "outline": null,
+    "line": [
+      "#898683",
+      "#7c7a76"
+    ]
+  },
+  "gray": {
+    "fill": [
+      "#767470",
+      "#6c6a66"
+    ],
+    "ink": [
+      "#ffffff",
+      "#ffffff"
+    ],
+    "outline": null,
+    "line": [
+      "#767470",
+      "#6c6a66"
+    ]
+  },
+  "text": {
+    "fill": [
+      "#1c1917",
+      "#efebe3"
+    ],
+    "ink": [
+      "#fffdf8",
+      "#000000"
+    ],
+    "outline": null,
+    "line": [
+      "#1c1917",
+      "#efebe3"
+    ]
+  },
+  "purple-soft": {
+    "fill": [
+      "#f2edf7",
+      "#100e19"
+    ],
+    "ink": [
+      "#1c1917",
+      "#efebe3"
+    ],
+    "outline": [
+      "#7a5af0",
+      "#9e8cfc"
+    ],
+    "line": [
+      "#7a5af0",
+      "#9e8cfc"
+    ]
+  },
+  "blue-soft": {
+    "fill": [
+      "#eaeff6",
+      "#09101a"
+    ],
+    "ink": [
+      "#1c1917",
+      "#efebe3"
+    ],
+    "outline": [
+      "#2b6fe0",
+      "#5b9bff"
+    ],
+    "line": [
+      "#2b6fe0",
+      "#5b9bff"
+    ]
+  },
+  "indigo-soft": {
+    "fill": [
+      "#ededf5",
+      "#0e0f1a"
+    ],
+    "ink": [
+      "#1c1917",
+      "#efebe3"
+    ],
+    "outline": [
+      "#4f5bd5",
+      "#8b93ff"
+    ],
+    "line": [
+      "#4f5bd5",
+      "#8b93ff"
+    ]
+  },
+  "green-soft": {
+    "fill": [
+      "#eaf3e9",
+      "#08140e"
+    ],
+    "ink": [
+      "#1c1917",
+      "#efebe3"
+    ],
+    "outline": [
+      "#2b9a66",
+      "#4cc38a"
+    ],
+    "line": [
+      "#2b9a66",
+      "#4cc38a"
+    ]
+  },
+  "yellow-soft": {
+    "fill": [
+      "#fff4da",
+      "#2c220b"
+    ],
+    "ink": [
+      "#8f5a00",
+      "#ffc94d"
+    ],
+    "outline": [
+      "#af882f",
+      "#f5bc3f"
+    ],
+    "line": [
+      "#af882f",
+      "#f5bc3f"
+    ]
+  },
+  "orange-soft": {
+    "fill": [
+      "#fdeee2",
+      "#1a0e06"
+    ],
+    "ink": [
+      "#1c1917",
+      "#efebe3"
+    ],
+    "outline": [
+      "#de651f",
+      "#ff8b3e"
+    ],
+    "line": [
+      "#ea6a1f",
+      "#ff8b3e"
+    ]
+  },
+  "red-soft": {
+    "fill": [
+      "#fcebe7",
+      "#1a0a0b"
+    ],
+    "ink": [
+      "#1c1917",
+      "#efebe3"
+    ],
+    "outline": [
+      "#e0464e",
+      "#ff6369"
+    ],
+    "line": [
+      "#e0464e",
+      "#ff6369"
+    ]
+  },
+  "purple": {
+    "fill": [
+      "#7a5af0",
+      "#9e8cfc"
+    ],
+    "ink": [
+      "#ffffff",
+      "#1c1917"
+    ],
+    "outline": null,
+    "line": [
+      "#7a5af0",
+      "#9e8cfc"
+    ]
+  },
+  "blue": {
+    "fill": [
+      "#2b6fe0",
+      "#5b9bff"
+    ],
+    "ink": [
+      "#ffffff",
+      "#1c1917"
+    ],
+    "outline": null,
+    "line": [
+      "#2b6fe0",
+      "#5b9bff"
+    ]
+  },
+  "indigo": {
+    "fill": [
+      "#4f5bd5",
+      "#8b93ff"
+    ],
+    "ink": [
+      "#ffffff",
+      "#1c1917"
+    ],
+    "outline": null,
+    "line": [
+      "#4f5bd5",
+      "#8b93ff"
+    ]
+  },
+  "green": {
+    "fill": [
+      "#288459",
+      "#4cc38a"
+    ],
+    "ink": [
+      "#ffffff",
+      "#1c1917"
+    ],
+    "outline": null,
+    "line": [
+      "#2b9a66",
+      "#4cc38a"
+    ]
+  },
+  "yellow": {
+    "fill": [
+      "#ffc53d",
+      "#f5bc3f"
+    ],
+    "ink": [
+      "#1c1917",
+      "#1c1917"
+    ],
+    "outline": [
+      "#af882f",
+      "#f5bc3f"
+    ],
+    "line": [
+      "#af882f",
+      "#f5bc3f"
+    ]
+  },
+  "orange": {
+    "fill": [
+      "#bd581f",
+      "#ff8b3e"
+    ],
+    "ink": [
+      "#ffffff",
+      "#1c1917"
+    ],
+    "outline": null,
+    "line": [
+      "#ea6a1f",
+      "#ff8b3e"
+    ]
+  },
+  "red": {
+    "fill": [
+      "#c94048",
+      "#ff6369"
+    ],
+    "ink": [
+      "#ffffff",
+      "#1c1917"
+    ],
+    "outline": null,
+    "line": [
+      "#e0464e",
+      "#ff6369"
+    ]
+  },
+  "mint": {
+    "fill": [
+      "#cdf7cc",
+      "#cdf7cc"
+    ],
+    "ink": null,
+    "outline": null,
+    "line": null
+  },
+  "cyan": {
+    "fill": [
+      "#c9e8ef",
+      "#c9e8ef"
+    ],
+    "ink": null,
+    "outline": null,
+    "line": null
+  },
+  "pink": {
+    "fill": [
+      "#f1c5e7",
+      "#f1c5e7"
+    ],
+    "ink": null,
+    "outline": null,
+    "line": null
+  }
+};
+export const notes = {
   "yellow": [
-    "#ffc53d",
-    "#1c1917",
-    "#af882f",
-    "#af882f"
+    "#fef1ce",
+    "#eacc7c"
   ],
   "orange": [
-    "#bd581f",
-    "#ffffff",
-    null,
-    "#ea6a1f"
+    "#f5d1a7",
+    "#f5d1a7"
   ],
-  "red": [
-    "#c94048",
-    "#ffffff",
-    null,
-    "#e0464e"
+  "green": [
+    "#dff5e5",
+    "#9ad9a0"
   ],
   "mint": [
     "#cdf7cc",
-    null,
-    null,
-    null
+    "#cdf7cc"
   ],
   "cyan": [
     "#c9e8ef",
-    null,
-    null,
-    null
+    "#c9e8ef"
+  ],
+  "blue": [
+    "#d6dcf3",
+    "#99aae3"
+  ],
+  "purple": [
+    "#d3ccee",
+    "#c9bcfe"
   ],
   "pink": [
     "#f1c5e7",
-    null,
-    null,
-    null
+    "#f1c5e7"
+  ],
+  "red": [
+    "#f6c8c8",
+    "#f6c8c8"
   ]
 };

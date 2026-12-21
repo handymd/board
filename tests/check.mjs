@@ -5,11 +5,13 @@ import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 import { read, kindOf } from "../src/read.mjs";
 import { render } from "../src/render.mjs";
+import { readPicture } from "../src/pictures.mjs";
 import { corruptReports } from "./regressions.mjs";
 import { families } from "../examples/catalog.mjs";
 import { fileURLToPath } from "node:url";
 process.chdir(fileURLToPath(new URL("../", import.meta.url)));
 const get = (file) => readFileSync(file, "utf8");
+const cover = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
 const run = (...args) => execFileSync(process.execPath, args, { stdio: "inherit" });
 run("tests/vocabulary.mjs", "--check");
 function boards(dir) {
@@ -73,7 +75,13 @@ if (!input) {
     const source = get("examples/" + name + ".board");
     const result = read(source);
     assert.equal(result.write(), source);
-    const { svg } = render(source);
+    const folder = "examples/" + (name.includes("/") ? "saturday/" : "");
+    const { svg, drawn, warnings } = render(source, { picture: (src) => readPicture(readFileSync(folder + src)) });
+    assert.deepEqual(warnings, [], name);
+    // No label lies on a node its line doesn't end on.
+    for (const e of drawn.filter((d) => d.label && !d.own))
+      for (const n of drawn.filter((d) => d.node && d.text && ![e.from, e.to].some((x) => x.split(/[./]/)[0] === d.node)))
+        assert.ok(!cover(e.labelBox, n.textBox ?? n.box), name + ": the label " + e.label + " is on " + n.node);
     assert.match(svg, /^<svg .*<\/svg>$/s);
     assert.doesNotMatch(svg, /NaN|Infinity|undefined/);
     assert.ok(result.items.length);
@@ -90,14 +98,14 @@ if (!input) {
       assert.doesNotMatch(svg, /NaN|Infinity|undefined/);
       const answer = JSON.parse(get("tests/render/" + name + ".json"));
       assert.deepEqual(
-        report.drawn.map((d) => d.node ?? [d.from, d.to]),
+        report.drawn.filter((d) => !d.own).map((d) => d.node ?? [d.from, d.to]),
         answer.draws.map((d) => d.node ?? [d.from, d.to]),
         name + " item order",
       );
-      if (!answer.needs) assert.ok(!report.warnings.length || name === "not-drawn", name);
+      assert.ok(!report.warnings.length || name === "not-drawn", name);
       writeFileSync(join(folder, name + ".drawn.json"), JSON.stringify(report));
     }
-    run("tests/render/check.mjs", folder, "--without=sequence,mindmap,ink");
+    run("tests/render/check.mjs", folder);
     corruptReports(folder);
   } finally {
     rmSync(folder, { recursive: true, force: true });

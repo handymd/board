@@ -32,7 +32,7 @@ fix -> ship color=yellow
 
 画板（board）是 Markdown 文件里的一个代码块，一行写一样东西：形状、便签、图片、手写笔迹、思维导图，以及它们之间的连线。不认识这种格式的应用，显示的也是读得懂的文字。
 
-> **状态：第 1 版草案。** Markdown 笔记应用 [handy.md](https://handy.md) 能读、写和画这种格式。仓库提供实验性的 JavaScript 读取器和基础 SVG 预览。第 1 版正式发布前，细节仍可能改动。
+> **状态：第 1 版草案。** Markdown 笔记应用 [handy.md](https://handy.md) 能读、写和画这种格式。仓库提供 JavaScript 读取器，以及把画板画成 SVG 的渲染器。第 1 版正式发布前，细节仍可能改动。
 
 ### 在本地试用
 
@@ -256,11 +256,20 @@ note boots 490,-90 150x110 "Bring dry socks!"
 
 怎样排版由各个渲染器自己决定：两个渲染器画出的节点和连线相同，像素不必相同。通过了某一级的测试，就可以用级别的名字说明，例如“Board version 1, core renderer”。各级别的定义见[规范第 16 节](SPEC.md#16-conformance)。
 
+用这里的渲染器把画板画成 SVG，需要 Node.js 22 或更新的版本：
+
+```sh
+node src/cli.mjs --background examples/feedback.board > feedback.svg
+```
+
+`--dark` 按深色页面来画；`--page=#ffffff` 指定页面颜色，连线标签的底色也用它。在浏览器或程序里，调用 [`src/render.mjs`](src/render.mjs) 的 `render(source, options)`。
+
 ### 已有的实现
 
 | 名称 | 级别 | 许可 |
 |---|---|---|
 | 笔记应用 [handy.md](https://handy.md) | 完整，并且能编辑 | 不开源 |
+| [`src`](src)，JavaScript，不依赖任何包 | 完整，输出 SVG | Apache 2.0 |
 
 做了新的实现，请[告诉我们](../../issues/new?template=implementation.yml)，我们会列在这里。
 

@@ -32,7 +32,7 @@ fix -> ship color=yellow
 
 A board is a fenced block in a Markdown file, with one item a line: shapes, sticky notes, pictures, handwriting, mind maps and the lines between them. An app that doesn't know the format shows readable text.
 
-> **Status: draft of version 1.** [handy.md](https://handy.md), a Markdown notes app, reads, writes and draws it. This repository includes an experimental JavaScript reader and a basic SVG preview. Details can change until version 1 is published.
+> **Status: draft of version 1.** [handy.md](https://handy.md), a Markdown notes app, reads, writes and draws it. This repository includes a JavaScript reader and a renderer that draws a board as an SVG. Details can change until version 1 is published.
 
 ### Try it locally
 
@@ -256,11 +256,20 @@ Start with a core reader, and add the rest as you need it:
 
 Layout is each renderer's own: two of them show the same nodes and lines, not the same pixels. If yours passes the tests of a level, say so by its name: "Board version 1, core renderer". The [conformance section](SPEC.md#16-conformance) defines the levels.
 
+To draw a board as an SVG with the renderer here, with Node.js 22 or later:
+
+```sh
+node src/cli.mjs --background examples/feedback.board > feedback.svg
+```
+
+`--dark` draws it for a dark page, and `--page=#ffffff` sets the page's color, which also lies behind the labels of lines. In a browser or a program, call `render(source, options)` from [`src/render.mjs`](src/render.mjs).
+
 ### Implementations
 
 | Name | Level | License |
 |---|---|---|
 | [handy.md](https://handy.md), a notes app | full, and an editor | closed source |
+| [`src`](src), in JavaScript with no packages | full, to SVG | Apache 2.0 |
 
 [Tell us about yours](../../issues/new?template=implementation.yml) to have it listed.
 
