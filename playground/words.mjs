@@ -61,7 +61,7 @@ export const prompt = `Draw a diagram as a "board": plain text with one item on 
 The lines:
 - A node: kind name "text". The name is one word (letters, digits, - and _) and is used once. \\n in the text starts a new line, and \\" is a quote.
 - A line between nodes: a -> b "label". The label is optional. Others: a <- b, a <-> b, a -- b (no arrowhead).
-- Say what there is and what joins what. Leave positions and sizes out: they are worked out.
+- Say what there is and what joins what. Leave positions and sizes out: they are worked out. Only a frame needs them (below).
 - Options come last: fill=yellow-soft, color=red, bold, dashed, size=18.
 - A comment starts with #.
 
@@ -70,10 +70,24 @@ Colors: gray, red, orange, yellow, green, blue, purple. Add -soft for fills: blu
 
 The first line can say how it flows: layout down, layout right, or layout sequence. In a sequence, each line between nodes is a message, from top to bottom.
 
-Cards, tables and kanban walls have no lines between nodes. Set them out with rows, columns and grids:
-row wall: todo done
-column todo: a b
-grid table 3: a b c d e f
+Cards, tables and kanban walls have no lines between nodes. Set them out with rows, columns and grids. These only say where things go, and their names are never shown. So the title of a column is a text of its own, first in its column, and no name is used twice:
+row wall: col1 col2
+column col1: title1 card1 card2
+column col2: title2 card3
+text title1 "To do" bold
+text title2 "Done" bold
+rect card1 "Buy bread"
+rect card2 "Post the letter"
+rect card3 "Mend the shelf"
+A table is a grid with its number of columns: grid prices 3: a b c d e f
+
+A frame round some nodes, such as a network or a team, is a rect with the title and valign=top, written before what stands in it. Then give every node of the board a position and a size, x,y WxH, from its left and top. What belongs in a frame lies wholly inside it, at least 40 under its top, and everything else lies outside. Leave 60 or more between nodes that a line joins:
+rect office 260,0 200x240 "Office" valign=top dashed
+actor guest 0,50 70x68 "Guest"
+rect desk 290,56 140x56 "Front desk"
+cylinder files 290,164 140x56 "Files"
+guest -> desk
+desk -> files
 
 An example:
 \`\`\`board

@@ -5,6 +5,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { read } from "../src/read.mjs";
 import { problems } from "../src/problems.mjs";
 import { pack, unpack, fence, unfence } from "../playground/link.mjs";
+import { render } from "../src/render.mjs";
 import { words, prompt, correction } from "../playground/words.mjs";
 
 // Every line that is wrong is given a reason, in both languages, and no other
@@ -59,10 +60,17 @@ assert.equal(unfence("rect a"), "rect a");
 const example = unfence(prompt.slice(prompt.indexOf("An example:")));
 assert.ok(read(example).items.length > 6);
 assert.deepEqual(problems(example), []);
-for (const line of ["row wall: todo done", "column todo: a b", "grid table 3: a b c d e f"]) {
-  assert.ok(prompt.includes(line));
-  assert.deepEqual(problems(line), []);
-}
+// The wall and the frame in the prompt are boards that can be read, that show
+// their titles, and whose frame holds what it says.
+const sample = (from) => prompt.slice(prompt.indexOf("\n" + from) + 1).split(/\n(?:\n|A table)/)[0];
+const wall = sample("row wall:"), frame = sample("rect office");
+for (const text of [wall, frame, "grid prices 3: a b c d e f"]) assert.deepEqual(problems(text), []);
+assert.ok(prompt.includes("grid prices 3: a b c d e f"));
+const place = (text) => Object.fromEntries(render(text).drawn.filter((d) => d.node).map((d) => [d.node, d.box]));
+const at = place(wall), box = place(frame);
+for (const [title, card] of [["title1", "card1"], ["title2", "card3"]]) assert.ok(at[title][0] === at[card][0] && at[title][1] < at[card][1]);
+const inside = (a, b) => a[0] >= b[0] && a[1] >= b[1] && a[0] + a[2] <= b[0] + b[2] && a[1] + a[3] <= b[1] + b[3];
+assert.ok(inside(box.desk, box.office) && inside(box.files, box.office) && !inside(box.guest, box.office));
 assert.ok(correction(problems("rect"), fence("rect")).includes("line 1"));
 assert.deepEqual(Object.keys(words.zh), Object.keys(words.en));
 console.log("Playground: reasons, links and prompt checked");
