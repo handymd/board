@@ -1,8 +1,10 @@
 .board-block {
   overflow-x: auto;
-  text-align: center;
+  background-color: var(--background-primary);
 }
 .board-block svg {
+  display: block;
+  margin: 0 auto;
   max-width: 100%;
   height: auto;
   border-radius: 8px;

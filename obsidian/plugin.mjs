@@ -4,6 +4,25 @@ import { render } from "../src/render.mjs";
 import { readPicture } from "../src/pictures.mjs";
 import { problems } from "../src/problems.mjs";
 
+// Obsidian can have a board on the page twice, one of them hidden, and a clip
+// of the hidden one doesn't work. So each drawing has clips of its own.
+let drawings = 0;
+function ownClips(picture) {
+  const own = "-" + ++drawings;
+  for (const clip of picture.querySelectorAll("clipPath")) clip.id += own;
+  for (const clipped of picture.querySelectorAll("[clip-path]"))
+    clipped.setAttribute("clip-path", clipped.getAttribute("clip-path").replace(")", own + ")"));
+}
+// pageOf is the theme's page color as #rrggbb, or nothing where the theme
+// writes it in another way: then a board brings its own page.
+function pageOf(doc) {
+  const probe = doc.createElement("div");
+  probe.className = "board-block";
+  doc.body.append(probe);
+  const rgb = doc.defaultView.getComputedStyle(probe).backgroundColor.match(/^rgb\((\d+), (\d+), (\d+)\)$/);
+  probe.remove();
+  return rgb ? "#" + rgb.slice(1).map((v) => (+v).toString(16).padStart(2, "0")).join("") : undefined;
+}
 class Board extends MarkdownRenderChild {
   constructor(el, app, source, path) {
     super(el);
@@ -40,13 +59,16 @@ class Board extends MarkdownRenderChild {
     };
     el.replaceChildren();
     try {
+      const page = pageOf(doc);
       const { svg, drawn, warnings } = render(source, {
         dark: doc.body.classList.contains("theme-dark"),
-        background: true,
+        page,
+        background: !page,
         picture: (src) => this.pictures.get(src),
       });
       const picture = new DOMParser().parseFromString(svg, "image/svg+xml").documentElement;
       if (picture.localName !== "svg") throw Error("Invalid SVG");
+      ownClips(picture);
       if (drawn.length) add(el, "div", "board-block").append(doc.importNode(picture, true));
       else add(el, "pre", "", source);
       const notes = [
