@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Board's icon: a box with text in it and a line to a decision. The plate,
+       the ink, the white and the hard shade are those of handy.md's icon. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd04f"/>
+      <stop offset="1" stop-color="#fdb92a"/>
+    </linearGradient>
+    <rect id="box" x="-185" y="-122" width="370" height="244" rx="58"/>
+    <rect id="diamond" x="-112" y="-112" width="224" height="224" rx="40"/>
+    <clipPath id="in-box"><use xlink:href="#box"/></clipPath>
+    <clipPath id="in-diamond"><use xlink:href="#diamond"/></clipPath>
+  </defs>
+  <g>
+    <rect x="100" y="112" width="824" height="824" rx="185" fill="#000" opacity="0.10"/>
+    <rect x="100" y="104" width="824" height="824" rx="185" fill="#000" opacity="0.10"/>
+    <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  </g>
+  <g fill="none" stroke="#10162f" stroke-width="36" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M306 470C300 610 348 680 462 684"/>
+    <path d="M412 622L474 684L412 746"/>
+  </g>
+  <g transform="translate(404 346) rotate(-6)">
+    <use xlink:href="#box" fill="none" stroke="#10162f" stroke-width="72"/>
+    <use xlink:href="#box" fill="#e9dcc6"/>
+    <g clip-path="url(#in-box)"><use xlink:href="#box" x="-18" y="-16" fill="#fff"/></g>
+    <path d="M-98 -34H92M-98 36H22" fill="none" stroke="#10162f" stroke-width="32" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(680 684) rotate(45)">
+    <use xlink:href="#diamond" fill="none" stroke="#10162f" stroke-width="72"/>
+    <use xlink:href="#diamond" fill="#e9dcc6"/>
+    <g clip-path="url(#in-diamond)"><use xlink:href="#diamond" x="-24" y="2" fill="#fff"/></g>
+  </g>
+</svg>

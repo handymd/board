@@ -1,8 +1,18 @@
+<div align="center">
+
+<img src="images/icon.svg" width="96" height="96" alt="">
+
 # Board
 
 **一种开放的纯文本图表格式：先用文字写出来，再用手摆好。**
 
-[English](README.md) | 简体中文
+画板（board）是 Markdown 文件里的一个代码块，一行写一样东西：形状、便签、图片、手写笔迹、思维导图，以及它们之间的连线。不认识这种格式的应用，显示的也是读得懂的文字。
+
+[English](README.md) · 简体中文
+
+[网站](https://handy.md/zh/board) · [在线试画](https://handy.md/board/playground) · [规范（英文）](SPEC.md) · [示例（英文）](examples/README.md)
+
+<br>
 
 <table>
 <tr>
@@ -30,7 +40,7 @@ fix -> ship color=yellow
 </tr>
 </table>
 
-画板（board）是 Markdown 文件里的一个代码块，一行写一样东西：形状、便签、图片、手写笔迹、思维导图，以及它们之间的连线。不认识这种格式的应用，显示的也是读得懂的文字。
+</div>
 
 > **状态：第 1 版草案。** Markdown 笔记应用 [handy.md](https://handy.md) 能读、写和画这种格式。仓库提供 JavaScript 读取器，以及把画板画成 SVG 的渲染器。第 1 版正式发布前，细节仍可能改动。
 

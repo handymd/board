@@ -1,8 +1,18 @@
+<div align="center">
+
+<img src="images/icon.svg" width="96" height="96" alt="">
+
 # Board
 
 **An open plain-text format for diagrams that you write as text and then arrange by hand.**
 
-English | [简体中文](README.zh-Hans.md)
+A board is a fenced block in a Markdown file, with one item a line: shapes, sticky notes, pictures, handwriting, mind maps and the lines between them. An app that doesn't know the format shows readable text.
+
+English · [简体中文](README.zh-Hans.md)
+
+[Website](https://handy.md/board) · [Playground](https://handy.md/board/playground) · [Specification](SPEC.md) · [Examples](examples/README.md)
+
+<br>
 
 <table>
 <tr>
@@ -30,7 +40,7 @@ fix -> ship color=yellow
 </tr>
 </table>
 
-A board is a fenced block in a Markdown file, with one item a line: shapes, sticky notes, pictures, handwriting, mind maps and the lines between them. An app that doesn't know the format shows readable text.
+</div>
 
 > **Status: draft of version 1.** [handy.md](https://handy.md), a Markdown notes app, reads, writes and draws it. This repository includes a JavaScript reader and a renderer that draws a board as an SVG. Details can change until version 1 is published.
 
