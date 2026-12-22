@@ -7,6 +7,9 @@
 // stubs' ends, a stub's distance round each box, halfway between the boxes and
 // a frame round it all. Through its via= turns it goes in order.
 //
+// A line that this would take through a node it doesn't join goes round it
+// instead (around.mjs), where the board leaves its way open.
+//
 // A curve leaves a side along its normal and goes smoothly through its turns.
 import {
   KAPPA, clamp, plus, minus, times, length, unit, isZero, rect, center, polyline,
@@ -18,6 +21,10 @@ export const STUB = 24;
 const RADIUS = 8, // of an elbow's corners, at most
   TURN = 1000, // what a turn costs, as a length
   NUDGE = 0.01, // what being off the preferred lines costs: it settles ties
+  TIGHT = 1500, // what an end with no room for its head costs
+  CLEAR = 10, // how far a line stays from a box it goes round
+  APART = 6, // how near another line is the same place
+  CROSS = 60, // what crossing a line costs, as a length
   PULL = 0.4; // how far a curve's control points are out, as a share of its length
 const { abs, min, max, SQRT2 } = Math;
 const dot = (p, q) => p.x * q.x + p.y * q.y;
@@ -54,7 +61,7 @@ function facing(a, b) {
 
 // shown is an edge with the sides and turns the layout gave it, where its own
 // line names none.
-function shown(e) {
+export function shown(e) {
   const h = e.hint;
   if (!h) return e;
   if (h.at) return { ...e, from: { at: h.at[0] }, to: { at: h.at[1] }, via: h.via ?? [], route: "straight" };
@@ -63,7 +70,7 @@ function shown(e) {
 }
 // ends finds where a line starts and ends, choosing the sides left to choose.
 // nodeOf gives the node, or the part of a mind map, that an end names.
-function ends(e, nodeOf) {
+export function ends(e, nodeOf) {
   const nf = e.from.at ? null : nodeOf(e.from),
     nt = e.to.at ? null : nodeOf(e.to);
   if (nf === undefined || nt === undefined) return null;
@@ -95,9 +102,20 @@ export function edgeShape(edge, nodeOf) {
     return { path, points, dirs, label: halfway(path) };
   }
   const points = e.route === "straight" ? simplify([a.at, ...e.via, b.at]) : elbow(a, b, e.via);
+  return shapeOfLine(e, a, b, points, edge.via.length ? null : edge.hint?.label);
+}
+function shapeOfLine(e, a, b, points, label) {
   const path = e.route === "elbow" ? rounded(points) : polyline(points);
-  const label = edge.via.length ? null : edge.hint?.label;
   return { path, points, dirs: endDirs(points, a, b), label: label ?? halfway(path) };
+}
+// shapeAround is a line's geometry between two ends clear of what is in its
+// way, and what it costs; null where there is no way.
+export function shapeAround(e, [a, b], way) {
+  const points = ortho(a, b, true, way);
+  if (!points) return null;
+  // An end wants room for its head.
+  const tight = stubs(a, b).filter((s, i) => s && short([a, b][i], s, way.near) < STUB / 2).length;
+  return { ...shapeOfLine(e, a, b, simplify(points)), cost: points.cost + TIGHT * tight };
 }
 
 function elbow(a, b, via) {
@@ -112,14 +130,16 @@ function elbow(a, b, via) {
   return simplify(points);
 }
 // ortho is a right-angled line from a to b, out of their boxes when avoid is
-// set.
-function ortho(a, b, avoid) {
-  const [sa, sb] = stubs(a, b);
+// set. way says what else is there: boxes to keep out of, lines and borders not
+// to lie on, and near, every box a stub must stop short of. With it there may be no line.
+function ortho(a, b, avoid, way) {
+  let [sa, sb] = stubs(a, b);
+  if (way) [sa, sb] = [short(a, sa, way.near), short(b, sb, way.near)];
   const pa = a.node ? out(a, sa) : a.at,
     pb = b.node ? out(b, sb) : b.at;
   const g = {
     from: pa, to: pb, head: heading(a.dir), lean: ANY, arrive: ANY, back: a.turn,
-    prefX: [], prefY: [], avoid: [],
+    prefX: [], prefY: [], avoid: [], way: !!way, lines: way?.lines ?? [], borders: way?.borders ?? [], limit: way?.limit ?? Infinity,
   };
   // A free end goes first along the way it has further to go.
   if (g.head === ANY) g.lean = heading(minus(pb, pa));
@@ -139,6 +159,16 @@ function ortho(a, b, avoid) {
     my = middle(a.box.y, a.box.h, b.box.y, b.box.h);
   if (mx !== null) xs.push(mx), g.prefX.push(mx);
   if (my !== null) ys.push(my), g.prefY.push(my);
+  // There is room for two lines beside a box, or for one where the boxes are
+  // many, which keeps the grid small.
+  const beside = way?.boxes.length > 8 ? [CLEAR] : [CLEAR, 2 * CLEAR];
+  for (const r of way?.boxes ?? []) {
+    for (const d of beside) {
+      xs.push(r.x - d, r.x + r.w + d);
+      ys.push(r.y - d, r.y + r.h + d);
+    }
+    g.avoid.push(rect(r.x - CLEAR, r.y - CLEAR, r.w + 2 * CLEAR, r.h + 2 * CLEAR));
+  }
   const grid = (v) => {
     v.push(min(...v) - 2 * STUB, max(...v) + 2 * STUB);
     v.sort((p, q) => p - q);
@@ -148,7 +178,9 @@ function ortho(a, b, avoid) {
   };
   g.xs = grid(xs);
   g.ys = grid(ys);
+  if (way) way.work.left -= g.xs.length * g.ys.length;
   let points = search(g);
+  if (way) return points && Object.assign([a.at, ...points, b.at], { cost: points.cost });
   if (!points && g.avoid.length) {
     // A stub ends in the other box, as where the two overlap.
     const inside = (r, p) => p.x > r.x + 1e-6 && p.x < r.x + r.w - 1e-6 && p.y > r.y + 1e-6 && p.y < r.y + r.h - 1e-6;
@@ -183,6 +215,17 @@ function stubs(a, b) {
   };
   return [one(a, b), one(b, a)];
 }
+// short is a stub that stops halfway to a box in front of it.
+function short(e, s, boxes) {
+  if (!e.node) return s;
+  const { at, dir } = e;
+  for (const r of boxes) {
+    const facing = dir.x ? at.y > r.y - CLEAR && at.y < r.y + r.h + CLEAR : at.x > r.x - CLEAR && at.x < r.x + r.w + CLEAR,
+      g = ahead(e, r);
+    if (facing && g > 0) s = min(s, max(g - CLEAR, g / 2));
+  }
+  return s;
+}
 function out({ at, box, dir }, s) {
   switch (heading(dir)) {
     case RIGHT: return { x: max(at.x, box.x + box.w) + s, y: at.y };
@@ -198,6 +241,19 @@ export function blocked(p, q, boxes) {
     x0 = min(p.x, q.x), x1 = max(p.x, q.x), y0 = min(p.y, q.y), y1 = max(p.y, q.y);
   return boxes.some((r) => x1 > r.x + e && x0 < r.x + r.w - e && y1 > r.y + e && y0 < r.y + r.h - e);
 }
+// shared is what a stretch costs for lying on other lines or crossing them.
+function shared(p, q, lines, crossing) {
+  const flat = p.y === q.y,
+    [k, o] = flat ? ["x", "y"] : ["y", "x"],
+    lo = min(p[k], q[k]), hi = max(p[k], q[k]);
+  let cost = 0;
+  for (const [a, b] of lines) {
+    if (abs(a[o] - b[o]) < 1e-6) {
+      if (abs(a[o] - p[o]) < APART) cost += 6 * max(0, min(hi, max(a[k], b[k])) - max(lo, min(a[k], b[k])));
+    } else if (a[k] >= lo && a[k] < hi && min(a[o], b[o]) < p[o] && max(a[o], b[o]) > p[o]) cost += crossing;
+  }
+  return cost;
+}
 // search is Dijkstra's over the grid's points and the way the line is going at
 // each. Of equals, the first found stays, so a line always goes the same way.
 function search(g) {
@@ -207,6 +263,7 @@ function search(g) {
   const nearest = (lines, v) => lines.reduce((best, l, i) => (abs(l - v) < abs(lines[best] - v) ? i : best), 0);
   const cell = (p) => nearest(ys, p.y) * nx + nearest(xs, p.x);
   const cost = new Float64Array(nx * ny * 5).fill(Infinity),
+    closed = new Float64Array(nx * ny * 5).fill(Infinity),
     prev = new Int32Array(nx * ny * 5).fill(-1);
   const start = cell(g.from) * 5 + g.head,
     last = cell(g.to);
@@ -234,14 +291,52 @@ function search(g) {
   };
   const preferred = (d, p) =>
     d === DOWN || d === UP ? g.prefX.some((l) => abs(l - p.x) <= 1e-6) : g.prefY.some((l) => abs(l - p.y) <= 1e-6);
+  // Going round boxes, the grid is large. What lies near a row or a column is
+  // found once, and so is what a stretch of it costs, Infinity where a box is in
+  // the way; and the search heads for its end (left).
+  const rows = [],
+    known = g.way && new Float64Array(2 * nx * ny).fill(-1);
+  const price = (i, j, ni, nj, p, to) => {
+    const flat = j === nj,
+      key = (flat ? 0 : 1) + 2 * (flat ? j * nx + min(i, ni) : min(j, nj) * nx + i);
+    if (known[key] >= 0) return known[key];
+    const row = flat ? j : ny + i,
+      [o, size] = flat ? ["y", "h"] : ["x", "w"],
+      at = p[o];
+    let near = rows[row];
+    if (!near) {
+      const by = (lines) => lines.filter(([a, b]) => min(a[o], b[o]) < at + APART && max(a[o], b[o]) > at - APART);
+      near = rows[row] = { lines: by(g.lines), borders: by(g.borders), boxes: g.avoid.filter((b) => at > b[o] && at < b[o] + b[size]) };
+    }
+    return (known[key] = blocked(p, to, near.boxes) ? Infinity : shared(p, to, near.lines, CROSS) + shared(p, to, near.borders, 0));
+  };
+  // left is the least a line at a point, going a way, still costs.
+  const left = !g.way
+    ? () => 0
+    : (i, j, d) => {
+        const v = { x: xs[last % nx] - xs[i], y: ys[Math.floor(last / nx)] - ys[j] },
+          far = abs(v.x) + abs(v.y);
+        if (d === ANY) return far;
+        const ahead = (w) => STEP[w][0] * v.x + STEP[w][1] * v.y,
+          straight = ahead(d) === far;
+        if (g.arrive === ANY) return far + (straight ? 0 : TURN);
+        if (d === g.arrive) return far + (straight ? 0 : 2 * TURN);
+        if (d === (g.arrive + 2) % 4) return far + 2 * TURN;
+        return far + (ahead(d) >= 0 && ahead(g.arrive) >= 0 ? TURN : 3 * TURN);
+      };
   cost[start] = 0;
   push(start, 0);
+  let done = Infinity;
   while (heap.length) {
-    const [s, c] = pop();
-    if (c > cost[s]) continue;
+    const [s, f] = pop();
+    if (f >= done) break;
     const h = s % 5,
       at = (s - h) / 5,
-      i = at % nx,
+      c = cost[s];
+    if (closed[s] <= c) continue;
+    closed[s] = c;
+    if (g.way && at === last && (g.arrive === ANY || h !== (g.arrive + 2) % 4)) done = min(done, c + (g.arrive === ANY || h === ANY || h === g.arrive ? 0 : TURN));
+    const i = at % nx,
       j = (at - i) / nx,
       p = { x: xs[i], y: ys[j] };
     for (let d = 0; d < 4; d++) {
@@ -257,13 +352,18 @@ function search(g) {
       } else if (d !== h) step += TURN;
       if (d !== h && !preferred(d, p)) step += NUDGE;
       const to = { x: xs[ni], y: ys[nj] };
-      if (blocked(p, to, g.avoid)) continue;
       step += abs(to.x - p.x) + abs(to.y - p.y);
+      if (g.way) {
+        step += price(i, j, ni, nj, p, to);
+        if (step === Infinity) continue;
+      } else if (blocked(p, to, g.avoid)) continue;
+      const rest = left(ni, nj, d);
+      if (c + step + rest >= g.limit) continue;
       const ns = (nj * nx + ni) * 5 + d;
       if (c + step < cost[ns]) {
         cost[ns] = c + step;
         prev[ns] = s;
-        push(ns, c + step);
+        push(ns, c + step + rest);
       }
     }
   }
@@ -284,7 +384,7 @@ function search(g) {
     const at = Math.floor(s / 5);
     points.push({ x: xs[at % nx], y: ys[Math.floor(at / nx)] });
   }
-  return points.reverse();
+  return Object.assign(points.reverse(), { cost: least });
 }
 
 // simplify leaves out repeated points and points on the way between others.

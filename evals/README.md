@@ -27,7 +27,7 @@ All three formats did 99% or more of the edits right, with side effects in 1% or
 
 ## What the marks don't show
 
-- **Lines through boxes.** Frames need positions, and a line between placed nodes can run through a box it doesn't join: half of the framed boards have one (`through.mjs`). Excalidraw had none on the new tasks. Mermaid isn't measured.
+- **Lines through boxes.** `through.mjs` counts them. When the answers were given, half of the framed boards had a line through a box it doesn't join, as frames need positions and the renderer kept out of the two ends only. It now goes round what is in the way, and the same answers have none. Excalidraw had none on the new tasks. Mermaid isn't measured.
 - **Looks.** Nothing says whether a diagram is pleasant to read.
 - **The tasks and the format have the same authors.**
 

@@ -14,6 +14,7 @@ const get = (file) => readFileSync(file, "utf8");
 const cover = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
 const run = (...args) => execFileSync(process.execPath, args, { stdio: "inherit" });
 run("tests/vocabulary.mjs", "--check");
+run("tests/around.mjs");
 function boards(dir) {
   const files = readdirSync(dir);
   const names = (ext) =>

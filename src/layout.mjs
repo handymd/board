@@ -11,6 +11,7 @@ import { layer } from "./flow.mjs";
 import { sequence } from "./sequence.mjs";
 import { arrange } from "./arrange.mjs";
 import { edgeShape } from "./route.mjs";
+import { goAround } from "./around.mjs";
 import { readData } from "./pictures.mjs";
 
 const PICTURE = 480; // how long a picture is, at the most, that has no size
@@ -101,6 +102,7 @@ export function boardOf(source, options = {}) {
     e.shape = edgeShape(e, nodeOf);
     if (e.shape && e.label) e.words = labelText(e.label, e.shape.label, e.hint?.wide);
   }
+  goAround(board, nodeOf);
   board.order.push(...(board.lifelines ?? []));
   board.order = board.order.filter((x) => x.id !== undefined || x.shape);
   return { board, warnings };
