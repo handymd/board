@@ -79,6 +79,7 @@ rect b "Post the letter" fill=yellow-soft
 rect c "Mend the shelf"
 ```
 
+- Their names are never shown. The title of a column is a text of its own, first in its column, with a name of its own.
 - `row name: a b` sets members side by side, `column name: a b` one under another, and `grid name 3: a b c d e f` in three columns, row by row. A `.` is an empty place.
 - The colon is needed. Members are the names of nodes, or of other rows, columns and grids. Each belongs to one only.
 - They draw no frame.
@@ -101,6 +102,19 @@ rect b3 52x144 "" fill=blue
 text m1 "Jan"
 text m2 "Feb"
 text m3 "Mar"
+```
+
+### Frames
+
+A frame round some nodes, such as a network or a team, is a `rect` with the title and `valign=top`, written before what stands in it. No frame fits itself, so give every node of the board a position and a size. What belongs in the frame lies wholly inside it, at least 40 under its top, and everything else lies outside.
+
+```board
+rect office 260,0 200x240 "Office" valign=top dashed
+actor guest 0,50 70x68 "Guest"
+rect desk 290,56 140x56 "Front desk"
+cylinder files 290,164 140x56 "Files"
+guest -> desk
+desk -> files
 ```
 
 ### Sequence diagrams
