@@ -1,6 +1,6 @@
 export const words = {
   en: {
-    title: "Board · Playground",
+    title: "Board playground: draw a diagram from text",
     examples: "Examples",
     source: "The board's text",
     prompt: "Copy AI prompt",
@@ -27,7 +27,7 @@ export const words = {
     nopng: "The picture could not be made.",
   },
   zh: {
-    title: "Board · 试用",
+    title: "Board 试用页：写几行文字，马上出图",
     examples: "示例",
     source: "画板的文本",
     prompt: "复制 AI 提示词",
