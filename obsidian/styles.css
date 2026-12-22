@@ -1,0 +1,16 @@
+.board-block {
+  overflow-x: auto;
+  background-color: var(--background-primary);
+}
+.board-block svg {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.board-block-notes {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}

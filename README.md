@@ -46,6 +46,8 @@ node gallery/serve.mjs
 
 Open the [read-only gallery](http://127.0.0.1:4173/) to compare the SVG preview with handy.md's reference pictures. The CLI also reads Board text from standard input. See [test coverage and limitations](tests/README.md).
 
+For Obsidian, there is a free [read-only plugin](obsidian/README.md) that shows boards with this renderer.
+
 **Use it:** [one board in three steps](#one-board-in-three-steps) · [what it can draw](#what-it-can-draw) · [the format in short](#the-format-in-short) · [when to use something else](#when-to-use-it-and-when-not)<br>
 **Build on it:** [specification](SPEC.md) · [implementing it](#implementing-it) · [tests](tests) · [how it changes](#how-the-format-changes)
 

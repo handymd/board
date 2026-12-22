@@ -1,0 +1,8 @@
+{
+  "name": "board",
+  "private": true,
+  "scripts": {
+    "build": "node obsidian/build.mjs",
+    "test": "node tests/check.mjs && node tests/obsidian.mjs"
+  }
+}
