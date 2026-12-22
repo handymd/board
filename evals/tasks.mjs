@@ -4,7 +4,7 @@
 // `f` are the fields of a table, `in` what stands in which frame or column,
 // `either` are arrows the request leaves open to point either way, and
 // `says` words that must be somewhere in the diagram.
-import { later } from "./new-tasks.mjs";
+import { later, classes } from "./new-tasks.mjs";
 const T = (id, kind, lang, size, ask, key) => ({ id, kind, lang, size, ask, ...key });
 
 export const drawings = [
@@ -92,6 +92,7 @@ export const drawings = [
   T("wall6", "wall", "en", "L", `A kanban wall for a conference, with six columns. "Backlog": "Pick a theme", "Swag ideas", "Photo booth", "Live captions". "Waiting": "Venue contract", "Sponsor logos". "This week": "Open ticket sales", "Invite speakers", "Book caterer", "Plan B for rain". "Doing": "Website copy", "Badge design", "Budget v2". "Review": "Code of conduct", "Press release". "Done": "Choose date", "Hire AV crew", "Set up email", "Reserve hotel rooms (40)".`,
     { n: { a: "Pick a theme", b: "Swag ideas", c: "Photo booth", d: "Live captions", e: "Venue contract", f: "Sponsor logos", g: "Open ticket sales", h: "Invite speakers", i: "Book caterer", j: "Plan B for rain", k: "Website copy", l: "Badge design", m: "Budget v2", o: "Code of conduct", p: "Press release", q: "Choose date", r: "Hire AV crew", s: "Set up email", t: "Reserve hotel rooms (40)" }, in: { Backlog: "a b c d", Waiting: "e f", "This week": "g h i j", Doing: "k l m", Review: "o p", Done: "q r s t" } }),
   ...later,
+  ...classes,
 ];
 
 // What is changed in a diagram that is already there: 24 edits of 8 originals,

@@ -27,3 +27,19 @@ export const later = [
   T("newframe6", "arch", "zh", "L", "画三个框。“前端”框里有“网页”、“小程序”；“服务”框里有“网关”、“登录”、“订单”、“库存”；“数据”框里有“主库”、“缓存”、“日志”。框外有“用户”和“短信平台”。箭头：用户指向网页；用户指向小程序；网页指向网关；小程序指向网关；网关指向登录；网关指向订单；订单指向库存；登录指向短信平台，写“验证码”；登录指向缓存；订单指向主库；库存指向主库；网关指向日志。",
     { n: { a: "网页", b: "小程序", c: "网关", d: "登录", e: "订单", f: "库存", g: "主库", h: "缓存", i: "日志", j: "用户", k: "短信平台" }, e: "j>a j>b a>c b>c c>d c>e e>f d>k:验证码 d>h e>g f>g c>i", in: { 前端: "a b", 服务: "c d e f", 数据: "g h i" }, outside: "j k" }),
 ];
+
+// Class diagrams written before the prompt was changed for inheritance.
+export const classes = [
+  T("newclass1", "class", "en", "S", `A class diagram. "Shape" has the attribute "color". "Circle" has "radius" and "Square" has "side". Circle and Square inherit from Shape.`,
+    { n: { a: "Shape", b: "Circle", c: "Square" }, f: { a: "color", b: "radius", c: "side" }, e: "b>a c>a" }),
+  T("newclass2", "class", "zh", "S", "画类图：“乐器”有属性“音域”，“钢琴”有“键数”，“小提琴”有“弦数”。钢琴和小提琴都继承自乐器。",
+    { n: { a: "乐器", b: "钢琴", c: "小提琴" }, f: { a: "音域", b: "键数", c: "弦数" }, e: "b>a c>a" }),
+  T("newclass3", "class", "en", "M", `A class diagram for a bank. "Account" has "number" and "balance". "Savings" is a subclass of Account and has "rate". "Checking" is a subclass of Account and has "limit". "Customer" has "name" and "email", and is joined to Account by a plain line labelled "owns". "Branch" has "city", and is joined to Account by a plain line labelled "keeps".`,
+    { n: { a: "Account", b: "Savings", c: "Checking", d: "Customer", e: "Branch" }, f: { a: "number balance", b: "rate", c: "limit", d: "name email", e: "city" }, e: "b>a c>a d-a:owns e-a:keeps" }),
+  T("newclass4", "class", "zh", "M", "画一张动物园的类图。“动物”有属性“名字”和“年龄”。“鸟”和“鱼”是动物的子类，鸟有“翼展”，鱼有“水温”。“企鹅”是鸟的子类，有“潜水深度”。“饲养员”有“工号”，和动物之间用一条普通连线，写“照顾”。",
+    { n: { a: "动物", b: "鸟", c: "鱼", d: "企鹅", e: "饲养员" }, f: { a: "名字 年龄", b: "翼展", c: "水温", d: "潜水深度", e: "工号" }, e: "b>a c>a d>b e-a:照顾" }),
+  T("newclass5", "class", "en", "L", `A class diagram of a media library. "Item" has "title" and "added". "Audio", "Video" and "Photo" extend Item: Audio has "bitrate", Video has "duration" and Photo has "camera". "Song" and "Podcast" extend Audio: Song has "album" and Podcast has "episode". "Film" extends Video and has "director". "Playlist" has "label" and is joined to Item by a plain line labelled "lists". "User" has "nickname" and is joined to Playlist by a plain line labelled "makes".`,
+    { n: { a: "Item", b: "Audio", c: "Video", d: "Photo", e: "Song", f: "Podcast", g: "Film", h: "Playlist", i: "User" }, f: { a: "title added", b: "bitrate", c: "duration", d: "camera", e: "album", f: "episode", g: "director", h: "label", i: "nickname" }, e: "b>a c>a d>a e>b f>b g>c h-a:lists i-h:makes" }),
+  T("newclass6", "class", "zh", "L", "画支付系统的类图。“支付方式”有属性“名称”、“限额”。“银行卡”、“电子钱包”、“礼品卡”继承支付方式：银行卡有“卡号”，电子钱包有“账号”，礼品卡有“面值”。“信用卡”和“借记卡”继承银行卡：信用卡有“账单日”，借记卡有“开户行”。“订单”有“单号”，和支付方式之间用一条普通连线，写“使用”。“退款”有“原因”，和订单之间用一条普通连线，写“对应”。“买家”有“昵称”，和订单之间用一条普通连线，写“提交”。",
+    { n: { a: "支付方式", b: "银行卡", c: "电子钱包", d: "礼品卡", e: "信用卡", f: "借记卡", g: "订单", h: "退款", i: "买家" }, f: { a: "名称 限额", b: "卡号", c: "账号", d: "面值", e: "账单日", f: "开户行", g: "单号", h: "原因", i: "昵称" }, e: "b>a c>a d>a e>b f>b g-a:使用 h-g:对应 i-g:提交" }),
+];
