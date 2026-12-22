@@ -1,0 +1,10 @@
+{
+  "id": "board-blocks",
+  "name": "Board Blocks",
+  "version": "0.1.0",
+  "minAppVersion": "1.0.0",
+  "description": "Show board code blocks, diagrams written as plain text, as read-only pictures.",
+  "author": "handy.md",
+  "authorUrl": "https://handy.md",
+  "isDesktopOnly": false
+}

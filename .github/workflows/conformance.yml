@@ -11,5 +11,6 @@ jobs:
         with:
           node-version: 22
       - run: node tests/check.mjs
+      - run: node tests/obsidian.mjs
       - run: node examples/make-readme.mjs
       - run: git diff --exit-code
