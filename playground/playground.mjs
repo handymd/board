@@ -12,6 +12,7 @@ const root = document.documentElement,
   numbers = $("#numbers"),
   drawing = $("#drawing");
 const FIRST = "feedback"; // the example a new visitor sees
+const EXAMPLES = new URL("../examples/", import.meta.url); // beside this file, whatever the page's address
 const LINE = 22; // a line's height in the editor, as style.css has it
 
 // What a visitor chose and wrote is kept in this browser alone. Storage can be
@@ -122,7 +123,7 @@ async function load(text) {
   for (const src of new Set(read(text).items.map((i) => i.node?.src))) {
     if (!/^pictures\/[\w-]+\.\w+$/.test(src ?? "") || pictures.has(src)) continue;
     try {
-      const file = await fetch("../examples/" + src);
+      const file = await fetch(new URL(src, EXAMPLES));
       if (file.ok) pictures.set(src, readPicture(new Uint8Array(await file.arrayBuffer())));
     } catch {}
   }
@@ -131,7 +132,7 @@ const known = families.flatMap((f) => f[4]);
 async function example(id) {
   if (!known.some((s) => s[2] === id)) return null;
   try {
-    const res = await fetch("../examples/" + id + ".board");
+    const res = await fetch(new URL(id + ".board", EXAMPLES));
     if (!res.ok) return null;
     const text = await res.text();
     await load(text);

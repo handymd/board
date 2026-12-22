@@ -263,3 +263,11 @@ ol .error b {
     font-size: 16px;
   }
 }
+header a {
+  color: inherit;
+  opacity: 0.6;
+  text-decoration: none;
+}
+header a:hover {
+  opacity: 1;
+}
