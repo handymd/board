@@ -61,6 +61,7 @@ export const prompt = `Draw a diagram as a "board": plain text with one item on 
 The lines:
 - A node: kind name "text". The name is one word (letters, digits, - and _) and is used once. \\n in the text starts a new line, and \\" is a quote.
 - A line between nodes: a -> b "label". The label is optional. Others: a <- b, a <-> b, a -- b (no arrowhead).
+- In a class diagram, inheritance has an open triangle at the parent: child -> parent end=triangle-open.
 - Say what there is and what joins what. Leave positions and sizes out: they are worked out. Only a frame needs them (below).
 - Options come last: fill=yellow-soft, color=red, bold, dashed, size=18.
 - A comment starts with #.

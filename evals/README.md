@@ -6,7 +6,7 @@ These programs ask a model to draw and edit diagrams as a board, as Mermaid and 
 
 Claude Haiku 5.5 at medium effort, five answers to each task, December 2026. It is one small model: nothing here says how other models do.
 
-- **48 drawings**: flowcharts, architecture, sequence, entity relationship and class diagrams, mind maps and kanban walls, half in Chinese and half in English. Twelve of them, walls and frames in `new-tasks.mjs`, were written after the prompt was changed for walls and frames, and before it was tried on them.
+- **48 drawings**, and six added later (below): flowcharts, architecture, sequence, entity relationship and class diagrams, mind maps and kanban walls, half in Chinese and half in English. Twelve of them, walls and frames in `new-tasks.mjs`, were written after the prompt was changed for walls and frames, and before it was tried on them.
 - **24 edits** that change one thing, and **8 edits** of a diagram with positions.
 
 Inheritance needs a triangle for its head. An answer is right when it can be read, and its nodes, lines, directions, labels, fields, frames and columns are those of the request. An edit has a side effect when anything else changed.
@@ -21,7 +21,16 @@ Inheritance needs a triangle for its head. An answer is right when it can be rea
 
 The first 36 tasks include the walls and frames the prompt was changed for, so the 94% flatters it. The 12 new ones are the fair test of the change, and there the prompt now does as well as Mermaid, not better.
 
-What the board prompt still gets wrong is the class diagram: all ten answers drew inheritance as a plain arrow, because the prompt doesn't mention `end=triangle-open`. The skill does.
+The prompt in the table drew inheritance as a plain arrow in all ten answers that needed it, because it didn't mention `end=triangle-open`. It has a line on that now. Six more class diagrams (`classes` in `new-tasks.mjs`), written before the line was tried on them, five answers each:
+
+| | 6 new class diagrams | The 48 drawings above | The 32 edits |
+| --- | --- | --- | --- |
+| Board, the prompt in the table | 0% | 95% | 100% |
+| Board, with the line on inheritance | 100% | 100% | 100% |
+| Mermaid, with a prompt or none | 100% | | |
+| Excalidraw | 100% | | |
+
+Again, the two among the 48 with inheritance are the ones that showed what was missing. No answer to another kind of diagram used the triangle.
 
 All three formats did 99% or more of the edits right, with side effects in 1% or fewer.
 

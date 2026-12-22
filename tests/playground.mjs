@@ -65,6 +65,13 @@ assert.deepEqual(problems(example), []);
 const sample = (from) => prompt.slice(prompt.indexOf("\n" + from) + 1).split(/\n(?:\n|A table)/)[0];
 const wall = sample("row wall:"), frame = sample("rect office");
 for (const text of [wall, frame, "grid prices 3: a b c d e f"]) assert.deepEqual(problems(text), []);
+{
+  // Its line for inheritance is read, and has the head it says.
+  const [line] = prompt.match(/child -> parent end=[\w-]+/),
+    [item] = read(line).items;
+  assert.equal(item.edge.end, "triangle-open");
+  assert.ok(!item.ignored);
+}
 assert.ok(prompt.includes("grid prices 3: a b c d e f"));
 const place = (text) => Object.fromEntries(render(text).drawn.filter((d) => d.node).map((d) => [d.node, d.box]));
 const at = place(wall), box = place(frame);
