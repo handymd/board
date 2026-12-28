@@ -3,7 +3,7 @@ import { read } from "../src/read.mjs";
 import { render } from "../src/render.mjs";
 import { readPicture } from "../src/pictures.mjs";
 import { problems } from "../src/problems.mjs";
-import { pack, unpack, fence, unfence } from "./link.mjs";
+import { pack, unpack, fence, unfence, toArrange } from "./link.mjs";
 import { words, prompt, correction } from "./words.mjs";
 
 const $ = (s) => document.querySelector(s);
@@ -146,6 +146,7 @@ function translate() {
   root.lang = language === "zh" ? "zh-Hans" : "en";
   document.title = t("title");
   for (const e of document.querySelectorAll("[data-text]")) e.textContent = t(e.dataset.text);
+  for (const e of document.querySelectorAll("[data-title]")) e.title = t(e.dataset.title);
   for (const e of document.querySelectorAll("[data-label]")) e.setAttribute("aria-label", t(e.dataset.label));
   $("#language").textContent = t("other");
   $("#size").textContent = t(fit ? "full" : "fit");
@@ -232,6 +233,19 @@ $("#share").onclick = async () => {
   const packed = await pack(source.value);
   if (packed === null) say(t("long"));
   else copy(location.href.split("#")[0] + "#b=" + packed, t("linked"));
+};
+$("#arrange").onclick = async () => {
+  if (!source.value.trim()) return say(t("empty"));
+  // The tab opens in the click itself: after the wait, a browser may refuse it.
+  const tab = window.open("", "_blank"),
+    address = await toArrange(source.value);
+  if (address === null) {
+    tab?.close();
+    return say(t("long"));
+  }
+  if (!tab) return location.assign(address);
+  tab.opener = null;
+  tab.location.replace(address);
 };
 $("#size").onclick = () => {
   fit = !fit;

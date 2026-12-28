@@ -240,13 +240,16 @@ ol .error b {
 #said.on {
   opacity: 1;
 }
-@media (max-width: 860px) {
+/* What to do with the board has a row of its own. */
+@media (max-width: 1130px) {
   header {
     flex-wrap: wrap;
   }
   .gap {
-    display: none;
+    flex-basis: 100%;
   }
+}
+@media (max-width: 860px) {
   main {
     grid-template-columns: 100%;
     grid-template-rows: 1fr 1fr;
