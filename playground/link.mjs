@@ -51,3 +51,10 @@ export function unfence(text) {
   const m = text.match(/^[ \t]*(`{3,}|~{3,})[ \t]*board\b[^\n]*\n([\s\S]*?)^[ \t]*\1[ \t]*$/m);
   return m ? m[2] : text;
 }
+
+// toArrange is the address that opens a board as a new note in handy.md on the
+// web, where its shapes are dragged. The note is in the address, as in a link.
+export async function toArrange(source) {
+  const packed = await pack(fence(source));
+  return packed === null ? null : "https://app.handy.md/app#new=" + packed;
+}

@@ -276,7 +276,7 @@ node src/cli.mjs --background examples/feedback.board > feedback.svg
 
 `--dark` draws it for a dark page, and `--page=#ffffff` sets the page's color, which also lies behind the labels of lines. A line that can't be read is reported as `file:line: error: why`. In a browser or a program, call `render(source, options)` from [`src/render.mjs`](src/render.mjs).
 
-To try boards in a browser, run `node gallery/serve.mjs` and open <http://127.0.0.1:4173/playground/>: a board is drawn as you type, with what is wrong with each line, and is saved as an SVG or a PNG or shared as a link that holds the whole board.
+To try boards in a browser, run `node gallery/serve.mjs` and open <http://127.0.0.1:4173/playground/>: a board is drawn as you type, with what is wrong with each line, and is saved as an SVG or a PNG or shared as a link that holds the whole board. **Arrange by hand** opens it as a new note in [handy.md on the web](https://app.handy.md/app), where shapes are dragged; it needs no account.
 
 ### Implementations
 

@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { read } from "../src/read.mjs";
 import { problems } from "../src/problems.mjs";
-import { pack, unpack, fence, unfence } from "../playground/link.mjs";
+import { pack, unpack, fence, unfence, toArrange } from "../playground/link.mjs";
 import { render } from "../src/render.mjs";
 import { words, prompt, correction } from "../playground/words.mjs";
 
@@ -56,6 +56,13 @@ assert.equal(await unpack(Buffer.from(await new Response(bomb).arrayBuffer()).to
 for (const source of ["rect a\n", 'text a "```"\n', "```\nrect a\n", ""]) assert.equal(unfence(fence(source)).trim(), source.trim());
 assert.equal(unfence("Here:\n\n```board\nrect a\n```\nDone"), "rect a\n");
 assert.equal(unfence("rect a"), "rect a");
+
+// The address that arranges a board by hand holds it as a Markdown file would.
+for (const source of [...boards, "文字 👩‍👩‍👧"]) {
+  const [, packed] = (await toArrange(source)).match(/^https:\/\/app\.handy\.md\/app#new=([\w-]+)$/);
+  assert.equal(await unpack(packed), fence(source));
+}
+assert.equal(await toArrange("x".repeat(200_001)), null);
 
 const example = unfence(prompt.slice(prompt.indexOf("An example:")));
 assert.ok(read(example).items.length > 6);
