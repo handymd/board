@@ -60,6 +60,7 @@ if (failures) process.exitCode = 1;
 if (!input) {
   run("tests/random.mjs");
   run("tests/playground.mjs");
+  run("tests/mindmap.mjs");
   const examples = families.flatMap((f) => f[4].map((s) => s[2]));
   assert.deepEqual(
     [...examples].sort(),
