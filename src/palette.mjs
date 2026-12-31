@@ -119,14 +119,22 @@ export function palette(dark = false, page) {
       return c && [c, (n.highlight ? (dark ? 0.35 : 0.4) : 1) * (n.opacity ?? 1)];
     },
     map(n) {
-      const fill = resolve(n.fill);
+      const fill = resolve(n.fill),
+        root = fill ?? [dark ? "#f5bc3f" : "#ffc53d", 1],
+        rootText = [fill ? on(n.fill, fill) : INK, 1],
+        card = [dark ? INK : "#fffefb", 1],
+        text = resolve(n.color) ?? [base.ink, 1];
+      // A description is its title's ink, let through to what it is on.
+      const faint = ([c, a], much, ground) => [over([c, a * much], ground[0]), 1];
       return {
-        root: fill ?? [dark ? "#f5bc3f" : "#ffc53d", 1],
-        rootText: [fill ? on(n.fill, fill) : INK, 1],
-        card: [dark ? INK : "#fffefb", 1],
+        root,
+        rootText,
+        rootDesc: faint(rootText, 0.8, root),
+        card,
         border: dark ? ["#ffffff", 0.16] : [INK, 0.14],
         shadow: dark ? ["#000000", 0.21] : ["#3a2a10", 0.0126],
-        text: resolve(n.color) ?? [base.ink, 1],
+        text,
+        desc: faint(text, 0.64, card),
         edge: resolve(n.stroke) ?? (dark ? ["#ffffff", 0.28] : [INK, 0.26]),
         check: [dark ? "#6e6c68" : "#9a948a", 1],
       };

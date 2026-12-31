@@ -132,8 +132,7 @@ function drawMap(n, c) {
     out.push(tag("path", { d: n.map.elbows.map((e) => pathData(move(e, dx, dy))).join(""), ...stroke(c.edge, 1.5) }));
   for (const p of n.map.items) {
     const root = p.depth === 0,
-      b = partBox(n, p),
-      ink = root ? c.rootText : c.text;
+      b = partBox(n, p);
     if (root) c.root && out.push(tag("rect", { ...boxed(b), rx: p.level.h / 2, ...fill(c.root) }));
     else
       out.push(
@@ -151,15 +150,16 @@ function drawMap(n, c) {
         out.push(tag("circle", { ...at, r, ...fill(box) }), tag("path", { d: pathData(polyline(tick)), ...stroke(mark, 1.5) }));
       } else out.push(tag("circle", { ...at, r: r - 0.75, ...stroke(root ? c.rootText : c.check, 1.5) }));
     }
-    if (!ink) continue;
     p.lines.forEach((line, i) => {
       if (!line.runs.some((r) => r.text)) return;
+      const ink = i < p.title ? (root ? c.rootText : c.text) : root ? c.rootDesc : c.desc,
+        lead = p.left !== undefined;
       const runs = line.runs.map((r) =>
         tag(
           "tspan",
           {
-            "font-size": r.size === p.level.size ? undefined : r.size,
-            "font-weight": r.weight === p.level.weight ? undefined : r.weight,
+            "font-size": r.size === line.size ? undefined : r.size,
+            "font-weight": r.weight === line.weight ? undefined : r.weight,
             "font-style": r.italic ? "italic" : undefined,
             "font-family": r.mono ? MONO : undefined,
             "text-decoration": r.strike ? "line-through" : undefined,
@@ -171,8 +171,8 @@ function drawMap(n, c) {
         tag(
           "text",
           {
-            x: middleOfText(p) + dx, y: middleOfLine(p, i) + dy + p.level.size * 0.37, "text-anchor": "middle",
-            "font-size": p.level.size, "font-weight": p.level.weight === 400 ? undefined : p.level.weight, ...fill(ink), "xml:space": "preserve",
+            x: lead ? b.x + p.left : middleOfText(p) + dx, y: middleOfLine(p, i) + dy + line.size * 0.37, "text-anchor": lead ? undefined : "middle",
+            "font-size": line.size, "font-weight": line.weight === 400 ? undefined : line.weight, ...fill(ink), "xml:space": "preserve",
           },
           runs.join(""),
         ),

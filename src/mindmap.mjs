@@ -1,7 +1,8 @@
 // A mind map: a Markdown list laid out as a tree. The root is a pill and the
 // other items cards, every subtree in the middle beside its parent, with
-// elbows between them.
-import { layoutText, pieces } from "./text.mjs";
+// elbows between them. An item's first line is its title, and the lines after
+// it a description, set smaller and fainter under it.
+import { layoutText, closing, opening } from "./text.mjs";
 import { rect, bounds, polyline } from "./geometry.mjs";
 
 const PAD = 6, // round the map
@@ -16,6 +17,8 @@ const levels = [
   { size: 14, weight: 400, pad: 12, h: 30, gap: 8, out: 30 },
 ];
 const levelOf = (depth) => levels[Math.min(depth, 2)];
+const DESC = { size: 12, weight: 400 }; // how a description is set
+const highOf = ({ size }) => size * 1.4; // from one line to the next
 
 // inline reads the marks in an item's text: its runs, each with how it is set.
 export function inline(source, style = {}) {
@@ -98,28 +101,69 @@ function setRuns(runs, { size, weight }) {
     x += block.adv;
     return run;
   });
-  return { runs: set, w };
+  return { runs: set, w, size, weight };
+}
+// cut is the runs from one place in their text to another, without the spaces
+// at its ends.
+function cut(runs, text, from, to) {
+  const part = text.slice(from, to);
+  from += part.length - part.trimStart().length;
+  to = from + part.trim().length;
+  const out = [];
+  let at = 0;
+  for (const r of runs) {
+    const t = r.text.slice(Math.max(from - at, 0), Math.max(to - at, 0));
+    if (t) out.push({ text: t, style: r.style });
+    at += r.text.length;
+  }
+  return out;
+}
+const spaceless = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\u3000-\u303f\uff00-\uffef]/u;
+const HELD = 8; // how many breaks in a row marks take away
+// tokens splits a text where its line may break: before a space, and beside a
+// letter of a script written without them, but not before a mark that closes
+// nor after one that opens. A long run of such marks breaks all the same. It
+// is the text of the whole line, as a mark may be in another run than the
+// letter it stands by.
+function tokens(text) {
+  const out = [];
+  let part = "",
+    last = "",
+    held = 0;
+  for (const c of text) {
+    let breaks = c === " ";
+    if (!breaks && part && (spaceless.test(c) || spaceless.test(last)))
+      breaks = last === " " || !(closing.test(c) || opening.test(last)) || ++held > HELD;
+    if (part && breaks) {
+      out.push(part);
+      part = "";
+      held = 0;
+    }
+    part += c;
+    last = c;
+  }
+  if (part) out.push(part);
+  return out;
 }
 // wrap breaks a line of runs into lines no wider than an item's text goes.
-function wrap(runs, level) {
-  const whole = setRuns(runs, level);
-  if (whole.w <= MAX_TEXT) return [whole];
+function wrap(runs, how) {
+  const whole = runs.map((r) => r.text).join("");
+  runs = cut(runs, whole, 0, whole.length);
+  const text = whole.trim(),
+    line = (from, to) => setRuns(cut(runs, text, from, to), how);
+  const one = line(0, text.length);
+  if (one.w <= MAX_TEXT) return [one];
   const lines = [];
-  let line = [];
-  const join = (list, text, style) => {
-    const last = list.at(-1);
-    return last?.style === style ? [...list.slice(0, -1), { text: last.text + text, style }] : [...list, { text, style }];
-  };
-  const tidy = (list) => list.map((r, i) => (i === list.length - 1 ? { ...r, text: r.text.trimEnd() } : r));
-  for (const { text, style } of runs)
-    for (const piece of pieces(text)) {
-      const next = join(line, piece, style);
-      if (line.length && setRuns(next, level).w > MAX_TEXT) {
-        lines.push(setRuns(tidy(line), level));
-        line = [{ text: piece.trimStart(), style }];
-      } else line = next;
+  let from = 0,
+    to = 0;
+  for (const token of tokens(text)) {
+    if (to > from && line(from, to + token.length).w > MAX_TEXT) {
+      lines.push(line(from, to));
+      from = to + token.length - token.trimStart().length;
     }
-  if (line.length) lines.push(setRuns(tidy(line), level));
+    to += token.length;
+  }
+  lines.push(line(from, to));
   return lines;
 }
 const span = (kids, gap) => kids.reduce((sum, k) => sum + k.room + gap, kids.length ? -gap : 0);
@@ -160,17 +204,25 @@ export function layoutMap(text, way = "right", split) {
     elbows = [];
   const build = (item, depth) => {
     const level = levelOf(depth),
-      lines = item.lines.flatMap((runs) => wrap(runs, level));
-    if (!lines.length) lines.push({ runs: [], w: 0 });
+      lines = [];
+    // The title is the first line that says something, wrapped.
+    let title = 0;
+    for (const runs of item.lines.length ? item.lines : [[]]) {
+      lines.push(...wrap(runs, title ? DESC : level));
+      if (!title && lines.at(-1).runs.length) title = lines.length;
+    }
+    title ||= lines.length;
     let w = Math.max(...lines.map((l) => l.w));
     if (depth > 0 && !w) w = EMPTY;
     if (item.todo) w += CHECK_ROOM;
-    const lineH = level.size * 1.4;
     const n = {
-      depth, lines, lineH, level, x: 0, y: 0, todo: item.todo, checked: item.checked,
+      depth, lines, title, level, x: 0, y: 0, todo: item.todo, checked: item.checked,
       w: Math.ceil(w) + 2 * level.pad,
-      h: level.h + (lines.length - 1) * lineH,
+      h: level.h + (title - 1) * highOf(level) + (lines.length - title) * highOf(DESC),
     };
+    // Lines over a description start at the item's left, as its own do. The
+    // root keeps them in its middle.
+    if (depth > 0 && title < lines.length) n.left = level.pad + (item.todo ? CHECK_ROOM : 0);
     items.push(n);
     n.kids = item.in.map((k) => build(k, depth + 1));
     n.room = Math.max(upright ? n.w : n.h, span(n.kids, level.gap));
@@ -214,6 +266,10 @@ export function layoutMap(text, way = "right", split) {
     box: rect(all.x - PAD, all.y - PAD, Math.ceil(all.w + 2 * PAD), Math.ceil(all.h + 2 * PAD)),
   };
 }
-export const middleOfLine = (n, i) => n.y + n.h / 2 + (i - (n.lines.length - 1) / 2) * n.lineH;
+export function middleOfLine(n, i) {
+  const [high, small] = [highOf(n.level), highOf(DESC)],
+    top = n.y + (n.h - n.title * high - (n.lines.length - n.title) * small) / 2;
+  return i < n.title ? top + (i + 0.5) * high : top + n.title * high + (i - n.title + 0.5) * small;
+}
 export const middleOfText = (n) => n.x + (n.w + (n.todo ? CHECK_ROOM : 0)) / 2;
 export const checkAt = (n) => ({ x: n.x + n.level.pad + CHECK / 2, y: middleOfLine(n, 0) });

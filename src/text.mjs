@@ -44,8 +44,8 @@ export function useMeasure(fn = tableMeasure) {
 // A line may break after a space or a hyphen, and beside a square letter, but
 // not before a mark that closes nor after one that opens. Korean breaks at its
 // spaces.
-const closing = /^[\p{Pe}\p{Pf}、。，．：；！？!?,.:;%…‥・ー〜～」』】》〉）ぁぃぅぇぉっゃゅょァィゥェォッャュョ々]/u;
-const opening = /[\p{Ps}\p{Pi}「『【《〈（$¥￥]$/u;
+export const closing = /^[\p{Pe}\p{Pf}、。，．：；！？!?,.:;%…‥・ー〜～」』】》〉）ぁぃぅぇぉっゃゅょァィゥェォッャュョ々]/u;
+export const opening = /[\p{Ps}\p{Pi}「『【《〈（$¥￥]$/u;
 const hangul = /[\uac00-\ud7a3]/;
 export function pieces(text) {
   const out = [],

@@ -814,9 +814,16 @@ mindmap name [x,y] "list" [layout=WAY] [split=N] [option ...]
 mindmap trip 40,40 "- Trip\n  - Tickets\n  - Hotel\n    - Kyoto"
 ```
 
-A mind map's text is a Markdown list, one item a line, nested by indentation. An item can have a name, for lines between nodes (section 15.1).
+A mind map's text is a Markdown list, nested by indentation. An item can have a description on the lines under it, and a name, for lines between nodes (section 15.1).
 
 - **The root** is the list's one top-level item. If there are several, the root is empty and they are its children. A text that isn't a list is a root alone.
+- **An item's first line is its title, and the lines after it are its description.** Those are the lines that begin no item of their own, indented as far as the item's text. The same goes for the lines of a root that isn't a list.
+
+  ```board
+  mindmap trip 40,40 "- Trip\n  Five days in spring\n  - Tickets\n    Book by March\n  - Hotel"
+  ```
+
+  A renderer SHOULD draw the description under the title, smaller and fainter. handy.md sets it at size 12, in regular weight. The title and the description both start at the node's left, and the root keeps both in its middle.
 - **An item's text is Markdown**, unlike the text of other nodes (section 6.2), so that a list can be moved between a note and a board:
 
   | In the item | What is shown |
